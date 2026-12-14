@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك النقابة | البنك الملكي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+        
+        :root { 
+            --bg: #08080a; --card: #121216; --card-hover: #1a1a20;
+            --gold: #D4AF37; --text-main: #EDEDED; --text-muted: #8A8A93; --border: rgba(255, 255, 255, 0.06);
+            --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-main); font-family: 'IBM Plex Sans Arabic', sans-serif; min-height: 100vh; padding-bottom: 80px; }
+        
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: var(--bg); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        .back-btn { color: var(--text-muted); text-decoration: none; font-size: 20px; transition: 0.3s; }
+        .back-btn:hover { color: var(--gold); }
+        .page-title { font-size: 18px; font-weight: 700; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+        .guild-icon-header { font-size: 24px; }
+
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+
+        /* بطاقة بنك النقابة */
+        .bank-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 30px 24px; position: relative; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 30px;
+            text-align: center;
+        }
+        .bank-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .card-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .card-balance { font-size: 38px; font-weight: 700; color: var(--gold); }
+        .card-balance span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+
+        /* قائمة الأعضاء */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .section-title { font-size: 16px; font-weight: 700; }
+        
+        .members-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        /* بطاقة العضو */
+        .member-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+            text-decoration: none; color: inherit; transition: all 0.3s var(--spring);
+        }
+        .member-card:hover { background: var(--card-hover); border-color: rgba(212, 175, 55, 0.3); transform: translateY(-3px); }
+        .member-card:active { transform: scale(0.96); }
+
+        .member-avatar {
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #1a1a20; border: 2px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; overflow: hidden;
+        }
+        .member-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .member-name { font-size: 14px; font-weight: 600; text-align: center; }
+        .member-role { font-size: 10px; color: var(--gold); background: rgba(212, 175, 55, 0.1); padding: 2px 8px; border-radius: 10px; }
+
+        /* الشريط السفلي */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(8, 8, 10, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-decoration: none; font-size: 10px; font-weight: 500; transition: 0.3s; }
+        .nav-item.active { color: var(--gold); }
+        .nav-item span { font-size: 20px; }
+
+        @media (min-width: 768px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="guilds.html" class="back-btn">⬅</a>
+        <div class="page-title">
+            <span class="guild-icon-header" id="header-icon">🏦</span>
+            <span id="guild-name-display">جاري التحميل...</span>
+        </div>
+        <div style="width: 20px;"></div> <!-- للتوازن -->
+    </div>
+
+    <div class="container">
+        <!-- بطاقة الخزينة -->
+        <div class="bank-card">
+            <div class="card-label">خزينة النقابة</div>
+            <div class="card-balance" id="guild-treasury">
+                <div class="skeleton" style="width: 150px; height: 40px; margin: 0 auto;"></div>
+            </div>
+        </div>
+
+        <!-- قائمة الأعضاء -->
+        <div class="section-header">
+            <h3 class="section-title">أعضاء النقابة</h3>
+        </div>
+        
+        <div class="members-grid" id="members-container">
+            <!-- سيتم تعبئة الأعضاء هنا -->
+        </div>
+    </div>
+
+    <!-- الشريط السفلي -->
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span>🏠</span>
+            الرئيسية
+        </a>
+        <a href="guilds.html" class="nav-item active">
+            <span>🏦</span>
+            الخزائن
+        </a>
+        <a href="#" class="nav-item" onclick="alert('التحويلات قيد التأسيس')">
+            <span>💸</span>
+            التحويلات
+        </a>
+        <a href="#" class="nav-item" onclick="alert('حسابك الشخصي قريباً')">
+            <span>👤</span>
+            حسابي
+        </a>
+    </div>
+
+    <script>
+        // 1. قراءة اسم النقابة من الرابط
+        const urlParams = new URLSearchParams(window.location.search);
+        const guildName = urlParams.get('g') || 'غير محدد';
+        
+        // تحديث اسم النقابة في العنوان
+        document.getElementById('guild-name-display').innerText = `نقابة ${guildName}`;
+
+        // بيانات تجريبية (لاحقاً سيتم جلبها من Firebase)
+        const mockData = {
+            'Akami': { icon: '❄️', treasury: '12,500,000', members: [
+                { name: 'Kira', role: 'اللورد', img: '' },
+                { name: 'Light', role: 'نائب', img: '' },
+                { name: 'Misa', role: 'عضو', img: '' }
+            ]},
+            'Hellsing': { icon: '🩸', treasury: '8,300,000', members: [
+                { name: 'Alucard', role: 'اللورد', img: '' },
+                { name: 'Integra', role: 'مشرف', img: '' }
+            ]},
+            'Valyria': { icon: '🧭', treasury: '24,180,000', members: [
+                { name: 'ميساكي', role: 'اللورد', img: '' },
+                { name: 'وائل', role: 'وزير', img: '' },
+                { name: 'توجي', role: 'مشرف', img: '' },
+                { name: 'آرثر', role: 'عضو', img: '' }
+            ]},
+            // ... يمكن إضافة الباقي
+        };
+
+        // 2. جلب بيانات النقابة (محاكاة لجلب البيانات)
+        const guildData = mockData[guildName] || { icon: '🏦', treasury: '0', members: [] };
+        
+        document.getElementById('header-icon').innerText = guildData.icon;
+        document.getElementById('guild-treasury').innerHTML = `${guildData.treasury} <span>🪙</span>`;
+
+        // 3. عرض الأعضاء
+        const membersContainer = document.getElementById('members-container');
+        
+        if (guildData.members.length === 0) {
+            membersContainer.innerHTML = '<p style="color:var(--text-muted); text-align:center; grid-column: 1/-1;">لا يوجد أعضاء مسجلون حالياً.</p>';
+        } else {
+            guildData.members.forEach(member => {
+                // رابط صفحة العضو (بدون كلمة مرور، فقط بالاسم)
+                const profileLink = `profile.html?name=${encodeURIComponent(member.name)}`;
+                
+                const avatarHTML = member.img 
+                    ? `<img src="${member.img}" alt="${member.name}">` 
+                    : member.name.charAt(0); // الحرف الأول إذا لم توجد صورة
+
+                const card = `
+                    <a href="${profileLink}" class="member-card">
+                        <div class="member-avatar">${avatarHTML}</div>
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-role">${member.role}</div>
+                    </a>
+                `;
+                membersContainer.innerHTML += card;
+            });
+        }
+    </script>
+</body>
+</html>
