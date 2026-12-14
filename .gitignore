@@ -6,3 +6,10 @@ auth_info_baileys/
 creds.json
 logs/
 *.log
+*.apk
+.env
+*.env
+node_modules/
+auth_info_baileys/
+*.m4a
+*.ogg
