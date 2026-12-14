@@ -1,0 +1,8 @@
+
+.env
+.env.*
+auth_info_baileys/
+*.session
+creds.json
+logs/
+*.log
