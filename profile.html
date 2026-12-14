@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البطاقة الشخصية | البنك الملكي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+        
+        :root { 
+            --bg: #08080a; --card: #121216; --card-hover: #1a1a20;
+            --gold: #D4AF37; --text-main: #EDEDED; --text-muted: #8A8A93; --border: rgba(255, 255, 255, 0.06);
+            --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-main); font-family: 'IBM Plex Sans Arabic', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: var(--bg); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        .back-btn { color: var(--text-muted); text-decoration: none; font-size: 20px; transition: 0.3s; }
+        .back-btn:hover { color: var(--gold); }
+        .page-title { font-size: 16px; font-weight: 700; color: var(--text-muted); }
+
+        .container { padding: 30px 20px; max-width: 500px; margin: auto; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+        /* بطاقة العضو الملكية */
+        .profile-card {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 1px solid var(--border); border-radius: 24px;
+            padding: 40px 20px; text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6); position: relative;
+            overflow: hidden;
+        }
+        .profile-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        
+        .avatar-box {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: var(--card); border: 3px solid var(--gold);
+            margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 700; color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); overflow: hidden;
+        }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .member-name { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .member-role { font-size: 14px; color: var(--gold); background: rgba(212, 175, 55, 0.1); padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 20px; border: 1px solid rgba(212, 175, 55, 0.2); }
+
+        .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+        /* الرصيد */
+        .balance-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .balance-value { font-size: 38px; font-weight: 700; color: var(--text-main); text-shadow: 0 0 15px rgba(255,255,255,0.1); }
+        .balance-value span { font-size: 18px; color: var(--gold); }
+
+        /* تفاصيل إضافية */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
+        .info-box { background: var(--card); padding: 15px; border-radius: 12px; border: 1px solid var(--border); }
+        .info-box .label { font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+        .info-box .value { font-size: 14px; font-weight: 600; color: var(--text-main); }
+
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="#" onclick="history.back()" class="back-btn">⬅</a>
+        <div class="page-title">بطاقة العضو</div>
+        <div style="width: 20px;"></div>
+    </div>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="avatar-box" id="p-avatar">؟</div>
+            <div class="member-name" id="p-name">جاري التحميل...</div>
+            <div class="member-role" id="p-role">...</div>
+
+            <div class="divider"></div>
+
+            <div class="balance-label">الرصيد الحالي</div>
+            <div class="balance-value" id="p-balance">0 <span>🪙</span></div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="label">النقابة</div>
+                    <div class="value" id="p-guild">...</div>
+                </div>
+                <div class="info-box">
+                    <div class="label">الحالة</div>
+                    <div class="value" style="color: #00c851;">نشط ✅</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. قراءة اسم العضو من الرابط
+        const urlParams = new URLSearchParams(window.location.search);
+        const memberName = decodeURIComponent(urlParams.get('name')) || 'غير معروف';
+
+        // 2. قاعدة بيانات تجريبية (لاحقاً سنربطها بـ Firebase والبوت)
+        const mockDB = {
+            'وائل': { role: 'وزير', guild: 'Valyria', balance: '5,878,000', img: '' },
+            'ميساكي': { role: 'اللورد', guild: 'Valyria', balance: '24,180,000', img: '' },
+            'توجي': { role: 'مشرف', guild: 'Valyria', balance: '9,888,000', img: '' },
+            'آرثر': { role: 'عضو', guild: 'Valyria', balance: '855,000', img: '' },
+            'Kira': { role: 'اللورد', guild: 'Akami', balance: '12,500,000', img: '' },
+            'Alucard': { role: 'اللورد', guild: 'Hellsing', balance: '15,300,000', img: '' }
+        };
+
+        // 3. جلب بيانات العضو
+        const data = mockDB[memberName] || { role: 'عضو', guild: 'غير محدد', balance: '0', img: '' };
+
+        // 4. تحديث الصفحة
+        document.getElementById('p-name').innerText = memberName;
+        document.getElementById('p-role').innerText = data.role;
+        document.getElementById('p-guild').innerText = `نقابة ${data.guild}`;
+        document.getElementById('p-balance').innerHTML = `${data.balance} <span>🪙</span>`;
+
+        // 5. الصورة أو الحرف الأول
+        const avatarBox = document.getElementById('p-avatar');
+        if (data.img) {
+            avatarBox.innerHTML = `<img src="${data.img}" alt="${memberName}">`;
+        } else {
+            avatarBox.innerText = memberName.charAt(0); // الحرف الأول
+        }
+    </script>
+</body>
+</html>
