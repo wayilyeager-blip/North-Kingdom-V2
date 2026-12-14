@@ -1,1 +1,135 @@
-<h1>Welcome to North Kingdom V2</h1>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة نورث | North Kingdom</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        
+        :root { 
+            --bg: radial-gradient(circle at 50% 0%, #0a192f 0%, #020c1b 80%);
+            --card: rgba(20, 25, 35, 0.7);
+            --border: rgba(197, 160, 89, 0.3);
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.2);
+            --primary: #00e5ff; 
+            --text: #e6f1ff; 
+            --text-muted: #8892b0; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; background-attachment: fixed; }
+        
+        /* شريط التنقل */
+        nav { 
+            display: flex; flex-direction: column; align-items: center; gap: 15px; 
+            padding: 15px; background: rgba(5, 5, 10, 0.8); 
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); 
+            position: sticky; top: 0; z-index: 100; 
+        }
+        .logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; color: var(--gold); text-shadow: 0 0 10px var(--gold-glow); }
+        .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 700; font-size: 14px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); text-shadow: 0 0 8px var(--gold-glow); }
+        
+        /* الحاوية الرئيسية */
+        .container { padding: 30px 20px; max-width: 1000px; margin: auto; }
+        
+        /* الترحيب */
+        .hero { text-align: center; margin-bottom: 40px; margin-top: 20px; }
+        .hero h1 { font-size: 32px; margin-bottom: 10px; color: var(--text); }
+        .hero h1 span { color: var(--gold); text-shadow: 0 0 20px var(--gold-glow); }
+        .hero p { color: var(--text-muted); font-size: 16px; }
+        
+        /* شبكة الإحصائيات */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px; }
+        .stat-card { 
+            background: var(--card); padding: 20px; border-radius: 15px; text-align: center; 
+            border: 1px solid var(--border); position: relative; overflow: hidden;
+            backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        .stat-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+        .stat-card::before { content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 3px; background: var(--gold); }
+        .stat-card h3 { color: var(--text-muted); font-size: 13px; margin-bottom: 10px; font-weight: 600;}
+        .stat-card .value { font-size: 24px; font-weight: 900; color: var(--gold); }
+        
+        /* الأقسام السريعة */
+        .section-title { font-size: 20px; margin-bottom: 20px; border-right: 4px solid var(--gold); padding-right: 10px; color: var(--text); }
+        .quick-links { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .link-card {
+            background: var(--card); border-radius: 12px; padding: 20px;
+            display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit;
+            border: 1px solid var(--border); transition: 0.3s; backdrop-filter: blur(10px);
+        }
+        .link-card:hover { border-color: var(--primary); transform: scale(1.02); }
+        .link-icon { font-size: 24px; background: rgba(212, 175, 55, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--border); }
+        .link-info h4 { font-size: 18px; margin-bottom: 5px; color: var(--gold); }
+        .link-info p { color: var(--text-muted); font-size: 13px; }
+
+        @media (min-width: 768px) {
+            nav { flex-direction: row; justify-content: space-between; padding: 15px 40px; }
+            .hero h1 { font-size: 48px; }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .quick-links { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NORTH KINGDOM</div>
+        <div class="nav-links">
+            <a href="#" class="active">الرئيسية</a>
+            <a href="#">البنك</a>
+            <a href="#">النقابات</a>
+            <a href="#">المحكمة</a>
+            <a href="#">السجل التاريخي</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>مرحباً بك في مملكة <span>نورث</span></h1>
+            <p>حيث يقام العدل، وتُصنع التاريخ.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>خزينة المملكة</h3>
+                <div class="value">874M 🪙</div>
+            </div>
+            <div class="stat-card">
+                <h3>إجمالي الأعضاء</h3>
+                <div class="value">1,250</div>
+            </div>
+            <div class="stat-card">
+                <h3>النقابات النشطة</h3>
+                <div class="value">10</div>
+            </div>
+            <div class="stat-card">
+                <h3>آخر قرار ملكي</h3>
+                <div class="value" style="font-size: 16px;">ترقية ليفاي</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">أقسام المملكة</h2>
+        <div class="quick-links">
+            <a href="#" class="link-card">
+                <div class="link-icon">🏦</div>
+                <div class="link-info">
+                    <h4>البنك المركزي</h4>
+                    <p>إدارة الخزائن، الرواتب، والتحويلات المالية.</p>
+                </div>
+            </a>
+            <a href="#" class="link-card">
+                <div class="link-icon">⚔️</div>
+                <div class="link-info">
+                    <h4>النقابات والفيالق</h4>
+                    <p>استعراض الأعضاء، اللوردات، والمسؤولين.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
