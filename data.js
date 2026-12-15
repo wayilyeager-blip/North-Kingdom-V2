@@ -1,11 +1,7 @@
 window.NORTH_DATA = {
-  "kingdom": {
-    "name": "\u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b",
-    "motto": "\u0625\u0645\u0628\u0631\u0627\u0637\u0648\u0631\u064a\u0629 \u0644\u0627\u0633\u062a",
-    "treasury": 874258000,
-    "currency": "\u0631\u064a\u0627\u0644",
-    "botNumber": "966558421469"
-  },
+  "treasury": 874258000,
+  "botNumber": "966558421469",
+  "currency": "\u0631\u064a\u0627\u0644",
   "guilds": {
     "Akami": {
       "icon": "\u2744\ufe0f",
