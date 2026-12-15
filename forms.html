@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاستمارات | مملكة نورث</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#050811;--card:#0B1424;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--silver:#C9D6E3;--text:#EDEDED;--muted:#8A9BB0;--border:rgba(123,224,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:90px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(5,8,17,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border)}
+.back-btn{color:var(--muted);text-decoration:none;font-size:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--border)}
+.top-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--brand-bright)}
+.north-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-soft);background:#07111C}
+.north-logo-fallback{display:none;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:#0E2438;border:2px solid var(--brand-soft);font-size:15px}
+.top-spacer{width:34px}
+.container{padding:18px;max-width:680px;margin:auto;position:relative;z-index:2}
+.hero{background:linear-gradient(145deg,#0E2238,#07111C);border:1px solid rgba(123,224,255,.22);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.lore{font-size:12px;color:var(--brand-soft);text-align:center;line-height:1.8;margin-bottom:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:rgba(5,8,17,.55);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brand-bright);font-weight:700}
+.stat small{font-size:10px;color:var(--muted)}
+.panel{background:rgba(11,20,36,.65);border:1px solid var(--border);border-radius:18px;padding:14px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.filters select{background:#0B1424;border:1px solid rgba(123,224,255,.22);border-radius:12px;color:var(--text);font-family:inherit;font-size:12px;padding:10px}
+.form-card{background:rgba(5,8,17,.55);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+.form-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.form-title{font-size:15px;font-weight:700;color:var(--brand-bright)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:10px;font-weight:600;color:var(--brand-soft);background:rgba(0,212,255,.08);border:1px solid rgba(123,224,255,.25);padding:3px 8px;border-radius:8px}
+.badge.date{color:var(--silver);background:rgba(201,214,227,.06);border-color:rgba(201,214,227,.2)}
+.form-text{white-space:pre-wrap;word-break:break-word;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11px;line-height:2;color:#EDEDED;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.04);border-radius:12px;padding:12px;max-height:420px;overflow:auto}
+.status{font-size:10px;font-weight:700;margin-top:8px;color:#FFB86B}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,17,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0;z-index:1000}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);text-decoration:none;font-size:10px;font-weight:500}
+.nav-item.active{color:var(--brand-soft)}
+.nav-item span{font-size:20px}
+#royalParticles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#7BE0FF,#0E3A4F);border-radius:50%;box-shadow:0 0 8px #7BE0FF;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}12%{opacity:.6}88%{opacity:.6}100%{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="index.html" class="back-btn">&#11013;</a>
+  <div class="top-title">
+    <img src="logo.png" alt="" class="north-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <span class="north-logo-fallback">&#10052;&#65039;</span>
+    <span id="hdr"></span>
+  </div>
+  <div class="top-spacer"></div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="lore" id="lore"></div>
+    <div class="stats-grid" id="stats"></div>
+  </section>
+  <section class="panel">
+    <div class="filters">
+      <select id="fGuild"></select>
+      <select id="fType"></select>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item"><span>&#127968;</span>&#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;</a>
+  <a href="guilds.html" class="nav-item"><span>&#127974;</span>&#1575;&#1604;&#1582;&#1586;&#1575;&#1574;&#1606;</a>
+  <a href="#" class="nav-item"><span>&#128184;</span>&#1575;&#1604;&#1578;&#1581;&#1608;&#1610;&#1604;&#1575;&#1578;</a>
+  <a href="profile.html?name=%D9%88%D8%A7%D8%A6%D9%84" class="nav-item"><span>&#128100;</span>&#1581;&#1587;&#1575;&#1576;&#1610;</a>
+</nav>
+<script src="data.js?v=12"></script>
+<script src="forms-nav.js?v=12"></script>
+<script>
+(function(){
+  var T={title:'\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0644\u0643\u064a\u0629',lore:'\u0623\u0631\u0634\u064a\u0641 \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u0645\u0631\u0627\u0633\u064a\u0645 \u2014 \u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b',all:'\u0627\u0644\u0643\u0644',general:'\u0639\u0627\u0645',total:'\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a',pub:'\u0645\u0646\u0634\u0648\u0631\u0629',pend:'\u0642\u064a\u062f \u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631',fail:'\u0641\u0634\u0644 \u0627\u0644\u0631\u0641\u0639',none:'\u0644\u0627 \u062a\u0648\u062c\u062f \u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0645\u0637\u0627\u0628\u0642\u0629'};
+  var TYPE={bank_table:'\u062c\u062f\u0648\u0644 \u0627\u0644\u0628\u0646\u0643',warning_delete:'\u062d\u0630\u0641 \u0625\u0646\u0630\u0627\u0631',weekly_kings:'\u0645\u0644\u0648\u0643 \u0627\u0644\u0623\u0633\u0628\u0648\u0639',daily_interaction:'\u0627\u0644\u062a\u0641\u0627\u0639\u0644 \u0627\u0644\u064a\u0648\u0645\u064a',first_message:'\u0623\u0648\u0644 \u0631\u0633\u0627\u0644\u0629',quiz_announce:'\u0625\u0639\u0644\u0627\u0646 \u0645\u0633\u0627\u0628\u0642\u0629',quiz_end:'\u0646\u0647\u0627\u064a\u0629 \u0645\u0633\u0627\u0628\u0642\u0629',sudden_question:'\u0633\u0624\u0627\u0644 \u0645\u0641\u0627\u062c\u0626',question_end:'\u0646\u0647\u0627\u064a\u0629 \u0633\u0624\u0627\u0644',discussion_question:'\u0633\u0624\u0627\u0644 \u0646\u0642\u0627\u0634\u064a',discussion_end:'\u0646\u0647\u0627\u064a\u0629 \u0646\u0642\u0627\u0634',event_announce:'\u0625\u0639\u0644\u0627\u0646 \u0641\u0639\u0627\u0644\u064a\u0629',event_results:'\u0646\u062a\u0627\u0626\u062c \u0641\u0639\u0627\u0644\u064a\u0629',other:'\u0623\u062e\u0631\u0649'};
+  var D=window.NORTH_DATA||{},forms=Array.isArray(D.forms)?D.forms:[],gs=D.guilds||{};
+  document.getElementById('hdr').textContent=T.title;
+  document.getElementById('lore').textContent=T.lore;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function guildLabel(f){if(!f.guild||f.guild==='general')return T.general;var g=null;for(var k in gs){if(String(gs[k].slug||'').toLowerCase()===f.guild){g=gs[k];break;}}return (g?g.icon+' ':'')+(f.guildName||f.guild);}
+  var total=forms.length,pub=0,pend=0;forms.forEach(function(f){if(f.status==='published')pub++;else if(f.status==='pending')pend++;});
+  var fail=(D.formStats&&D.formStats.failed)||0;
+  var st=document.getElementById('stats');
+  function box(v,l){var b=el('div','stat');b.appendChild(el('b',null,String(v)));b.appendChild(el('small',null,l));return b;}
+  st.appendChild(box(total,T.total));st.appendChild(box(pub,T.pub));st.appendChild(box(pend,T.pend));st.appendChild(box(fail,T.fail));
+  var fg=document.getElementById('fGuild'),ft=document.getElementById('fType');
+  fg.appendChild(el('option',null,T.all));fg.lastChild.value='';
+  fg.appendChild(el('option',null,T.general));fg.lastChild.value='general';
+  var seen={};forms.forEach(function(f){var k=f.guild||'general';if(seen[k]||k==='general')return;seen[k]=1;var o=el('option',null,guildLabel(f));o.value=k;fg.appendChild(o);});
+  var params=new URLSearchParams(location.search),pg=params.get('g');if(pg){fg.value=pg;}
+  ft.appendChild(el('option',null,T.all));ft.lastChild.value='';
+  var seenT={};forms.forEach(function(f){if(seenT[f.type])return;seenT[f.type]=1;var o=el('option',null,TYPE[f.type]||f.type);o.value=f.type;ft.appendChild(o);});
+  var list=document.getElementById('list');
+  function render(){list.innerHTML='';var gv=fg.value,tv=ft.value;var arr=forms.filter(function(f){var gk=f.guild||'general';if(gv&&gk!==gv)return false;if(tv&&f.type!==tv)return false;return true;});if(!arr.length){list.appendChild(el('div','empty',T.none));return;}arr.forEach(function(f){var card=el('article','form-card');var head=el('div','form-head');head.appendChild(el('div','form-title',f.title||TYPE[f.type]||''));var badges=el('div','badges');badges.appendChild(el('span','badge',TYPE[f.type]||f.type||''));badges.appendChild(el('span','badge',guildLabel(f)));badges.appendChild(el('span','badge date',(f.date||'').slice(0,10)));head.appendChild(badges);card.appendChild(head);var pre=el('pre','form-text');pre.textContent=f.text||'';card.appendChild(pre);if(f.status&&f.status!=='published')card.appendChild(el('div','status',f.status==='pending'?T.pend:T.fail));list.appendChild(card);});}
+  fg.onchange=render;ft.onchange=render;render();
+  var c=document.createElement('div');c.id='royalParticles';document.body.appendChild(c);for(var i=0;i<12;i++){var p=document.createElement('div');p.className='royal-particle';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(Math.random()*9)+'s';c.appendChild(p);}
+})();
+</script>
+</body>
+</html>

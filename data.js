@@ -257,5 +257,14 @@ window.NORTH_DATA = {
     "tsukiyami",
     "blackmoon",
     "deathnote"
-  ]
+  ],
+  "forms": [],
+  "formStats": {
+    "attempts": 0,
+    "published": 0,
+    "failed": 0,
+    "pending": 0,
+    "byType": {},
+    "byGuild": {}
+  }
 };
