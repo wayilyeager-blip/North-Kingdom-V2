@@ -1,156 +1,103 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>النقابات | البنك الملكي</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-        
-        :root { 
-            --bg: #050811; --card: #0D1526; --card-hover: #16243D;
-            --gold: #7BE0FF; --text-main: #EDEDED; --text-muted: #8A8A93; --border: rgba(255, 255, 255, 0.06);
-            --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg); color: var(--text-main); font-family: 'IBM Plex Sans Arabic', sans-serif; min-height: 100vh; padding-bottom: 80px; }
-        
-        .top-bar { display: flex; justify-content: center; align-items: center; padding: 20px; background: var(--bg); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
-        .page-title { font-size: 18px; font-weight: 700; color: var(--gold); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مملكة نورث | النقابات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#050811; --card:#0B1424; --card-hover:#142238;
+  --brand:#00D4FF; --brand-soft:#7BE0FF; --brand-bright:#D6F7FF;
+  --silver:#C9D6E3; --gold:#7BE0FF;
+  --text-main:#EDEDED; --text-muted:#8A9BB0;
+  --border:rgba(123,224,255,.12);
+  --spring:cubic-bezier(0.175,0.885,0.32,1.275);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);color:var(--text-main);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:85px}
+.top-bar{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px 20px;background:rgba(5,8,17,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.north-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-soft);box-shadow:0 0 16px rgba(0,212,255,.45)}
+.north-logo-fallback{width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;background:#0E2438;border:2px solid var(--brand-soft);font-size:18px}
+.page-title{font-size:18px;font-weight:700;color:var(--brand-soft)}
+.container{padding:20px;max-width:620px;margin:auto;position:relative;z-index:2}
+.subtitle{color:var(--text-muted);font-size:13px;text-align:center;margin-bottom:18px}
+.hero-card{background:linear-gradient(145deg,#0E2238 0%,#07111C 100%);border:1px solid rgba(123,224,255,.22);border-radius:20px;padding:22px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--brand),var(--silver),transparent)}
+.hero-lore{font-size:12px;color:var(--brand-soft);text-align:center;margin-bottom:14px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-box{background:rgba(5,8,17,.55);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+.stat-label{font-size:11px;color:var(--text-muted);margin-bottom:6px}
+.stat-val{font-size:16px;font-weight:700;color:var(--brand-bright)}
+.stat-val span{font-size:11px;color:var(--text-muted);font-weight:400}
+.guilds-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guild-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit;overflow:hidden}
+.guild-card:hover{background:var(--card-hover);border-color:rgba(0,212,255,.45);transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.5)}
+.guild-card:active{transform:scale(.96)}
+.guild-icon{font-size:34px;filter:drop-shadow(0 0 10px rgba(123,224,255,.3))}
+.guild-name{font-size:16px;font-weight:700;letter-spacing:.5px;color:#fff}
+.guild-treasury{font-size:12px;font-weight:600;color:var(--brand-soft)}
+.guild-desc{font-size:10px;color:var(--text-muted)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,17,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0;z-index:1000}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);text-decoration:none;font-size:10px;font-weight:500}
+.nav-item.active{color:var(--brand-soft)}
+.nav-item span{font-size:20px}
+@media(min-width:768px){.guilds-grid{grid-template-columns:repeat(3,1fr)}}
 
-        .container { padding: 20px; max-width: 600px; margin: auto; }
-        .subtitle { color: var(--text-muted); font-size: 14px; text-align: center; margin-bottom: 30px; }
-
-        /* شبكة النقابات */
-        .guilds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        
-        .guild-card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-            padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-            text-decoration: none; color: inherit; transition: all 0.3s var(--spring);
-            position: relative; overflow: hidden;
-        }
-        
-        .guild-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%); opacity: 0; transition: 0.3s; }
-        .guild-card:hover { background: var(--card-hover); border-color: rgba(123, 224, 255, 0.4); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
-        .guild-card:hover::before { opacity: 1; }
-        .guild-card:active { transform: scale(0.96); }
-
-        .guild-icon { font-size: 36px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
-        .guild-name { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
-        .guild-desc { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-
-        /* زر العودة */
-        .back-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); text-decoration: none; font-size: 14px; margin-bottom: 20px; transition: 0.3s; }
-        .back-btn:hover { color: var(--gold); }
-
-        /* الشريط السفلي */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(8, 8, 10, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-decoration: none; font-size: 10px; font-weight: 500; transition: 0.3s; }
-        .nav-item.active { color: var(--gold); }
-        .nav-item span { font-size: 20px; }
-
-        @media (min-width: 768px) { .guilds-grid { grid-template-columns: repeat(3, 1fr); } }
-    
 /* ENHANCE_V2 */
-.rank-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.2;vertical-align:middle}
-.rank-lord{background:linear-gradient(135deg,#7BE0FF,#D6F3FF);color:#050811;box-shadow:0 4px 14px rgba(123,224,255,.5)}
-.rank-minister{background:rgba(123,224,255,.2);color:#7BE0FF;border:1px solid rgba(123,224,255,.45)}
-.rank-moderator{background:rgba(123,224,255,.12);color:#7BE0FF;border:1px solid rgba(123,224,255,.25)}
+.rank-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;line-height:1.2;vertical-align:middle}
+.rank-lord{background:linear-gradient(135deg,#00D4FF,#D6F7FF);color:#050811;box-shadow:0 4px 14px rgba(0,212,255,.45)}
+.rank-minister{background:rgba(0,212,255,.18);color:#7BE0FF;border:1px solid rgba(123,224,255,.45)}
+.rank-moderator{background:rgba(201,214,227,.12);color:#C9D6E3;border:1px solid rgba(201,214,227,.3)}
 .rank-member{background:rgba(255,255,255,.06);color:#EDEDED;border:1px solid rgba(255,255,255,.1)}
-#p-role.rank-lord{background:linear-gradient(135deg,#7BE0FF,#D6F3FF)!important;color:#050811!important;box-shadow:0 4px 14px rgba(123,224,255,.5);border:0}
-.account-card,.balance-card{transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .35s;will-change:transform}
-.account-card.tilting,.balance-card.tilting{box-shadow:0 18px 44px rgba(123,224,255,.18),0 10px 30px rgba(0,0,0,.6)}
+.account-card,.balance-card,.bank-card,.guild-card,.member-card{transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .35s;will-change:transform}
+.tilting{box-shadow:0 18px 44px rgba(0,212,255,.18),0 10px 30px rgba(0,0,0,.6)}
 #royalParticles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#7BE0FF,#1E4B6B);border-radius:50%;opacity:0;box-shadow:0 0 8px #7BE0FF;animation:floatUp linear infinite}
+.royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#7BE0FF,#0E3A4F);border-radius:50%;opacity:0;box-shadow:0 0 8px #7BE0FF;animation:floatUp linear infinite}
 @keyframes floatUp{0%{transform:translateY(0) scale(.4);opacity:0}12%{opacity:.6}88%{opacity:.6}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
-.guild-seal{position:absolute;top:-8px;right:-8px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7BE0FF,#1E4B6B);color:#050811;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(123,224,255,.55);border:2px solid #D6F3FF;z-index:3;pointer-events:none}
-.gcard,.guild-card,.transaction-item{position:relative}
+.guild-seal{position:absolute;top:-8px;left:-8px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#0E3A4F);color:#D6F7FF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,212,255,.5);border:2px solid #C9D6E3;z-index:3;pointer-events:none}
+.gcard,.guild-card,.transaction-item,.bank-card{position:relative}
 
 </style>
 </head>
 <body>
-    <div class="top-bar">
-        <div class="page-title">النقابات المسجلة</div>
+<div class="top-bar">
+  <img src="logo.png" alt="North Kingdom" class="north-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="north-logo-fallback" style="display:none">❄️♠️</span>
+  <div class="page-title">النقابات المسجلة</div>
+</div>
+
+<div class="container">
+  <p class="subtitle">❄️♠️ صقيع الشمال، وهيبة وجلال — لورد مملكة الشمال: لوفيالاندو</p>
+
+  <div class="hero-card" id="hero-card">
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-label">خزينة المملكة المركزية</div>
+        <div class="stat-val" id="central-treasury">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">مجموع خزائن النقابات</div>
+        <div class="stat-val" id="guilds-total">0</div>
+      </div>
     </div>
+  </div>
 
-    <div class="container">
-        <a href="index.html" class="back-btn">⬅ العودة للرئيسية</a>
-        <p class="subtitle">اختر النقابة للدخول إلى بوابتها المالية</p>
+  <div class="guilds-grid" id="guilds-grid"></div>
+</div>
 
-        <div class="guilds-grid">
-            <!-- Akami -->
-            <a href="guild.html?g=Akami" class="guild-card">
-                <span class="guild-icon">❄️</span>
-                <span class="guild-name">Akami</span>
-                <span class="guild-desc">Guild Bank</span>
-            </a>
-            
-            <!-- Hellsing -->
-            <a href="guild.html?g=Hellsing" class="guild-card">
-                <span class="guild-icon">🩸</span>
-                <span class="guild-name">Hellsing</span>
-                <span class="guild-desc">Guild Bank</span>
-            </a>
+<div class="bottom-nav">
+  <a href="index.html" class="nav-item"><span>🏠</span>الرئيسية</a>
+  <a href="guilds.html" class="nav-item active"><span>🏦</span>الخزائن</a>
+  <a href="#" class="nav-item"><span>💸</span>التحويلات</a>
+  <a href="#" class="nav-item"><span>👤</span>حسابي</a>
+</div>
 
-            <!-- Uranus -->
-            <a href="guild.html?g=Uranus" class="guild-card">
-                <span class="guild-icon">💠</span>
-                <span class="guild-name">Uranus</span>
-                <span class="guild-desc">Guild Bank</span>
-            </a>
+<script src="data.js"></script>
 
-            <!-- Koji -->
-            <a href="guild.html?g=Koji" class="guild-card">
-                <span class="guild-icon">📖</span>
-                <span class="guild-name">Koji</span>
-                <span class="guild-desc">Guild Bank</span>
-            </a>
-
-            <!-- Valyria -->
-            <a href="guild.html?g=Valyria" class="guild-card">
-                <span class="guild-icon">🧭</span>
-                <span class="guild-name">Valyria</span>
-                <span class="guild-desc">Guild Bank</span>
-            </a>
-
-            <!-- Kayo -->
-            <a href="guild.html?g=Kayo" class="guild-card">
-                <span class="guild-icon">⚜️</span>
-                <span class="guild-name">Kayo</span>
-                <span class="guild-desc">Guild Bank</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- الشريط السفلي -->
-    <div class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <span>🏠</span>
-            الرئيسية
-        </a>
-        <a href="guilds.html" class="nav-item active">
-            <span>🏦</span>
-            الخزائن
-        </a>
-        <a href="#" class="nav-item" onclick="alert('التحويلات قريباً')">
-            <span>💸</span>
-            التحويلات
-        </a>
-        <a href="#" class="nav-item" onclick="alert('الحساب قريباً')">
-            <span>👤</span>
-            حسابي
-        </a>
-    </div>
-<!-- ENHANCE_V2 -->
 <script>
-
 (function(){
   if (window.__ENHANCE_V2__) return;
   window.__ENHANCE_V2__ = 1;
-  var D = window.NORTH_DATA || {};
-
   window.__countUp = function(el, target, suffixHtml, dur){
     if (!el) return;
     dur = dur || 1300;
@@ -165,7 +112,6 @@
     }
     requestAnimationFrame(tick);
   };
-
   window.__attachTilt = function(el){
     if (!el || el.__tilt) return;
     el.__tilt = 1;
@@ -177,7 +123,7 @@
       var y = (e.clientY - r.top) / r.height - 0.5;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(function(){
-        el.style.transform = 'perspective(900px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg)';
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 6) + 'deg) rotateY(' + (x * 6) + 'deg)';
       });
     }
     function leave(){
@@ -189,33 +135,24 @@
     el.addEventListener('pointerleave', leave);
     el.addEventListener('pointercancel', leave);
   };
-
   window.__rankBadge = function(role){
     if (!role) return '';
-    var r = role.trim();
+    var r = String(role).trim();
     var L = {
-      '\u0627\u0644\u0644\u0648\u0631\u062f': ['\ud83d\udc51', 'rank-lord'],
-      '\u0648\u0632\u064a\u0631': ['\ud83c\udfdb\ufe0f', 'rank-minister'],
-      '\u0645\u0634\u0631\u0641': ['\ud83d\udee1\ufe0f', 'rank-moderator'],
-      '\u0639\u0636\u0648': ['\ud83c\udf96\ufe0f', 'rank-member']
+      'اللورد': ['\ud83d\udc51', 'rank-lord'],
+      'وزير': ['\ud83c\udfdb\ufe0f', 'rank-minister'],
+      'مشرف': ['\ud83d\udee1\ufe0f', 'rank-moderator'],
+      'عضو': ['\ud83c\udf96\ufe0f', 'rank-member']
     };
     var m = L[r] || ['\u2022', 'rank-member'];
     return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + r + '</span>';
   };
-
-  window.__receiptId = function(){
-    var y = new Date().getFullYear();
-    var r = Math.random().toString(36).substring(2, 7).toUpperCase();
-    return 'NRTH-' + y + '-' + r;
-  };
-
   window.__startRoyalParticles = function(){
     if (document.getElementById('royalParticles')) return;
     var c = document.createElement('div');
     c.id = 'royalParticles';
     document.body.appendChild(c);
-    var n = 14;
-    for (var i = 0; i < n; i++){
+    for (var i = 0; i < 12; i++){
       var p = document.createElement('div');
       p.className = 'royal-particle';
       p.style.left = (Math.random() * 100) + '%';
@@ -225,91 +162,90 @@
     }
   };
 })();
-
-(function(){
-  document.querySelectorAll('.gcard,.guild-card,[data-guild]').forEach(function(card){
-    if (card.querySelector('.guild-seal')) return;
-    var seal = document.createElement('div');
-    seal.className = 'guild-seal';
-    seal.textContent = '\ud83d\udc51';
-    card.appendChild(seal);
-  });
-  document.querySelectorAll('.transaction-item').forEach(function(item){
-    if (item.querySelector('.guild-seal')) return;
-    var seal = document.createElement('div');
-    seal.className = 'guild-seal';
-    seal.textContent = '\ud83d\udc51';
-    item.appendChild(seal);
-  });
-})();
-
 </script>
-<!-- NAV_FIX_V3 -->
-<script>
 
+<script>
 (function(){
-  // NAV_FIX_V3
+  var D = window.NORTH_DATA || {};
+  var currency = D.currency || 'ريال';
+  var centralEl = document.getElementById('central-treasury');
+  var totalEl = document.getElementById('guilds-total');
+  var grid = document.getElementById('guilds-grid');
+  var guilds = D.guilds || {};
+  var keys = Object.keys(guilds);
+  var totalGuilds = 0;
+  keys.forEach(function(k){ totalGuilds += Number((guilds[k] && guilds[k].treasury) || 0); });
+
+  if (centralEl) window.__countUp(centralEl, Number(D.treasury || 0), ' <span>' + currency + '</span>');
+  if (totalEl) window.__countUp(totalEl, totalGuilds, ' <span>' + currency + '</span>');
+
+  if (grid) {
+    grid.innerHTML = '';
+    if (!keys.length) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted)">لا توجد نقابات مسجلة</p>';
+    } else {
+      keys.forEach(function(k){
+        var g = guilds[k] || {};
+        var membersCount = (g.members || []).length;
+        var card = document.createElement('a');
+        card.href = 'guild.html?g=' + encodeURIComponent(k);
+        card.className = 'guild-card';
+        card.innerHTML =
+          '<span class="guild-icon">' + (g.icon || '❄️') + '</span>' +
+          '<span class="guild-name">' + k + '</span>' +
+          '<span class="guild-treasury">' + Number(g.treasury || 0).toLocaleString('en-US') + ' ' + currency + '</span>' +
+          '<span class="guild-desc">' + membersCount + ' عضو • بوابة الخزينة</span>';
+        var seal = document.createElement('div');
+        seal.className = 'guild-seal';
+        seal.textContent = '❄️';
+        card.appendChild(seal);
+        grid.appendChild(card);
+        window.__attachTilt(card);
+      });
+    }
+  }
+  window.__attachTilt(document.getElementById('hero-card'));
+  window.__startRoyalParticles();
+})();
+</script>
+
+<script>
+(function(){
   var D = window.NORTH_DATA || {};
   var bot = D.botNumber || '966558421469';
   var params = new URLSearchParams(location.search);
-  var currentName = params.get('name') || '\u0648\u0627\u0626\u0644';
-
+  var currentName = params.get('name') || 'وائل';
   function makeReceipt(){
     var y = new Date().getFullYear();
     var r = Math.random().toString(36).slice(2,7).toUpperCase();
     return 'NRTH-' + y + '-' + r;
   }
   function openBot(action){
-    var msg = action + ': ' + currentName + ' \u2014 ' + makeReceipt();
+    var msg = action + ': ' + currentName + ' — ' + makeReceipt();
     window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
   }
   window.__openBot = openBot;
-
   function fixNav(){
     var raw = document.querySelectorAll('.bottom-nav a');
     var arr = [];
-    for (var i=0;i<raw.length;i++){
-      if (arr.indexOf(raw[i]) === -1) arr.push(raw[i]);
-    }
+    for (var i=0;i<raw.length;i++){ if (arr.indexOf(raw[i]) === -1) arr.push(raw[i]); }
     if (!arr.length) return;
     if (arr[0]) { arr[0].setAttribute('href','index.html'); arr[0].onclick = null; }
     if (arr[1]) { arr[1].setAttribute('href','guilds.html'); arr[1].onclick = null; }
-    if (arr[2]) {
-      arr[2].setAttribute('href','#');
-      arr[2].onclick = function(e){ e.preventDefault(); openBot('\u062a\u062d\u0648\u064a\u0644'); };
-    }
-    if (arr[3]) {
-      arr[3].setAttribute('href','profile.html?name=' + encodeURIComponent(currentName));
-      arr[3].onclick = null;
-    }
-
+    if (arr[2]) { arr[2].setAttribute('href','#'); arr[2].onclick = function(e){ e.preventDefault(); openBot('تحويل'); }; }
+    if (arr[3]) { arr[3].setAttribute('href','profile.html?name=' + encodeURIComponent(currentName)); arr[3].onclick = null; }
     var path = location.pathname.split('/').pop() || 'index.html';
     for (var j=0;j<arr.length;j++) arr[j].classList.remove('active');
     if (path.indexOf('profile') !== -1 && arr[3]) arr[3].classList.add('active');
     else if (path.indexOf('guild') !== -1 && arr[1]) arr[1].classList.add('active');
     else if (arr[0]) arr[0].classList.add('active');
   }
-
-  function fixActions(){
-    document.querySelectorAll('.actions-grid .action-btn').forEach(function(a){
-      var p = a.querySelector('p');
-      var label = p ? p.textContent.trim() : '\u062a\u062d\u0648\u064a\u0644';
-      a.setAttribute('href','#');
-      a.onclick = function(e){ e.preventDefault(); openBot(label); };
-    });
-    document.querySelectorAll('.quick-actions .action-btn').forEach(function(a){
-      var el = a.querySelector('.action-text');
-      var label = el ? el.textContent.trim() : '\u062a\u062d\u0648\u064a\u0644';
-      a.onclick = function(e){ e.preventDefault(); openBot(label); };
-    });
-  }
-
-  function run(){ fixNav(); fixActions(); }
+  function run(){ fixNav(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   setTimeout(run, 300);
 })();
-
 </script>
+
 </body>
 </html>

@@ -1,545 +1,115 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حسابي | البنك الملكي</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-        
-        :root { 
-            --bg: #050811; --card: #0D1526; --card-hover: #16243D;
-            --gold: #7BE0FF; --text-main: #EDEDED; --text-muted: #8A8A93; --border: rgba(255, 255, 255, 0.06);
-            --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg); color: var(--text-main); font-family: 'IBM Plex Sans Arabic', sans-serif; min-height: 100vh; padding-bottom: 80px; }
-        
-        /* الشريط العلوي */
-        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: var(--bg); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
-        .back-btn { color: var(--text-muted); text-decoration: none; font-size: 20px; transition: 0.3s; }
-        .page-title { font-size: 16px; font-weight: 700; color: var(--text-muted); }
-
-        .container { padding: 20px; max-width: 600px; margin: auto; }
-
-        /* بطاقة العضو المطورة */
-        .profile-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
-        .avatar-box {
-            width: 70px; height: 70px; border-radius: 20px;
-            background: var(--card); border: 2px solid var(--gold);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 28px; font-weight: 700; color: var(--gold); overflow: hidden;
-            box-shadow: 0 0 15px rgba(123, 224, 255, 0.2);
-        }
-        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
-        .header-info h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-        .header-info p { font-size: 13px; color: var(--gold); background: rgba(123, 224, 255, 0.1); padding: 2px 10px; border-radius: 10px; display: inline-block; }
-
-        /* بطاقة الرصيد (بنكية) */
-        .balance-card {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-            border: 1px solid var(--border); border-radius: 20px; padding: 25px;
-            position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            margin-bottom: 20px;
-        }
-        .balance-card::before { content: ''; position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(123,224,255,0.1) 0%, transparent 70%); }
-        .balance-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-        .balance-value { font-size: 40px; font-weight: 700; color: var(--text-main); }
-        .balance-value span { font-size: 20px; color: var(--gold); }
-        .balance-footer { display: flex; justify-content: space-between; margin-top: 20px; font-size: 12px; color: var(--text-muted); }
-
-        /* الأزرار السريعة */
-        .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
-        .action-btn {
-            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-            padding: 15px; display: flex; flex-direction: column; align-items: center; gap: 8px;
-            color: var(--text-main); text-decoration: none; transition: 0.3s var(--spring);
-        }
-        .action-btn:hover { background: var(--card-hover); border-color: var(--gold); transform: translateY(-3px); }
-        .action-btn span { font-size: 20px; }
-        .action-btn p { font-size: 11px; font-weight: 500; }
-
-        /* السجل المالي */
-        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
-        .section-title::before { content: ''; display: block; width: 3px; height: 16px; background: var(--gold); border-radius: 3px; }
-        
-        .transaction-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 0; border-bottom: 1px solid var(--border);
-        }
-        .transaction-item:last-child { border-bottom: none; }
-        .trans-info { display: flex; align-items: center; gap: 12px; }
-        .trans-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; font-size: 18px; }
-        .trans-details h4 { font-size: 14px; font-weight: 600; }
-        .trans-details p { font-size: 11px; color: var(--text-muted); }
-        .trans-amount { font-size: 15px; font-weight: 700; }
-        .trans-amount.positive { color: #00c851; }
-        .trans-amount.negative { color: #ff4c4c; }
-
-        /* الشريط السفلي */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(8, 8, 10, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-decoration: none; font-size: 10px; font-weight: 500; }
-        .nav-item.active { color: var(--gold); }
-        .nav-item span { font-size: 20px; }
-
-    
-/* ENHANCE_V2 */
-.rank-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.2;vertical-align:middle}
-.rank-lord{background:linear-gradient(135deg,#7BE0FF,#D6F3FF);color:#050811;box-shadow:0 4px 14px rgba(123,224,255,.5)}
-.rank-minister{background:rgba(123,224,255,.2);color:#7BE0FF;border:1px solid rgba(123,224,255,.45)}
-.rank-moderator{background:rgba(123,224,255,.12);color:#7BE0FF;border:1px solid rgba(123,224,255,.25)}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسابي | مملكة نورث</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#050811;--card:#0B1424;--card-hover:#142238;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--silver:#C9D6E3;--gold:#7BE0FF;--text-main:#EDEDED;--text-muted:#8A9BB0;--border:rgba(123,224,255,.12);--border-strong:rgba(0,212,255,.35);--spring:cubic-bezier(.175,.885,.32,1.275)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text-main);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:90px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:rgba(5,8,17,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border)}
+.back-btn{color:var(--text-muted);text-decoration:none;font-size:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--border)}
+.top-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--brand-bright)}
+.north-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-soft);background:#07111C}
+.north-logo-fallback{display:none;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:#0E2438;border:2px solid var(--brand-soft);font-size:14px}
+.top-spacer{width:34px}
+.container{padding:18px;max-width:620px;margin:auto;position:relative;z-index:2}
+.profile-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.avatar-box{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#0E2238,#07111C);border:2px solid var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--brand-bright);overflow:hidden;box-shadow:0 0 18px rgba(0,212,255,.25);flex:0 0 auto}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
+.header-info h2{font-size:21px;font-weight:700;margin-bottom:6px}
+.badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guild-pill{font-size:11px;color:var(--silver);background:rgba(201,214,227,.08);border:1px solid rgba(201,214,227,.22);padding:3px 10px;border-radius:10px}
+.rank-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:12px;font-size:11px;font-weight:700}
+.rank-lord{background:linear-gradient(135deg,#00D4FF,#D6F7FF);color:#050811;box-shadow:0 4px 14px rgba(0,212,255,.45)}
+.rank-minister{background:rgba(0,212,255,.18);color:#7BE0FF;border:1px solid rgba(123,224,255,.45)}
+.rank-moderator{background:rgba(201,214,227,.12);color:#C9D6E3;border:1px solid rgba(201,214,227,.3)}
 .rank-member{background:rgba(255,255,255,.06);color:#EDEDED;border:1px solid rgba(255,255,255,.1)}
-#p-role.rank-lord{background:linear-gradient(135deg,#7BE0FF,#D6F3FF)!important;color:#050811!important;box-shadow:0 4px 14px rgba(123,224,255,.5);border:0}
-.account-card,.balance-card{transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .35s;will-change:transform}
-.account-card.tilting,.balance-card.tilting{box-shadow:0 18px 44px rgba(123,224,255,.18),0 10px 30px rgba(0,0,0,.6)}
-#royalParticles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#7BE0FF,#1E4B6B);border-radius:50%;opacity:0;box-shadow:0 0 8px #7BE0FF;animation:floatUp linear infinite}
-@keyframes floatUp{0%{transform:translateY(0) scale(.4);opacity:0}12%{opacity:.6}88%{opacity:.6}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
-.guild-seal{position:absolute;top:-8px;right:-8px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7BE0FF,#1E4B6B);color:#050811;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(123,224,255,.55);border:2px solid #D6F3FF;z-index:3;pointer-events:none}
-.gcard,.guild-card,.transaction-item{position:relative}
-
-</style>
-</head>
-<body>
-    <div class="top-bar">
-        <a href="#" onclick="history.back()" class="back-btn">⬅</a>
-        <div class="page-title">الحساب الشخصي</div>
-        <div style="width: 20px;"></div>
-    </div>
-
-    <div class="container">
-        
-        <!-- الهيدر -->
-        <div class="profile-header">
-            <div class="avatar-box" id="p-avatar">؟</div>
-            <div class="header-info">
-                <h2 id="p-name">جاري التحميل...</h2>
-                <p id="p-role">...</p>
-            </div>
-        </div>
-
-        <!-- بطاقة الرصيد -->
-        <div class="balance-card">
-            <div class="balance-label">الرصيد المتاح</div>
-            <div class="balance-value" id="p-balance">0 <span>🪙</span></div>
-            <div class="balance-footer">
-                <span>النقابة: <strong id="p-guild">...</strong></span>
-                <span>الحالة: <strong style="color:#00c851;">نشط</strong></span>
-            </div>
-        </div>
-
-        <!-- الأزرار السريعة (سيفتح الواتساب) -->
-        <div class="actions-grid">
-            <a href="#" onclick="sendToBot('تحويل')" class="action-btn">
-                <span>💸</span>
-                <p>تحويل</p>
-            </a>
-            <a href="#" onclick="sendToBot('سحب')" class="action-btn">
-                <span>💳</span>
-                <p>سحب</p>
-            </a>
-            <a href="#" onclick="sendToBot('كشف حساب')" class="action-btn">
-                <span>📄</span>
-                <p>كشف حساب</p>
-            </a>
-        </div>
-
-        <!-- السجل المالي -->
-        <h3 class="section-title">آخر العمليات</h3>
-        <div class="transaction-item">
-            <div class="trans-info">
-                <div class="trans-icon">🏦</div>
-                <div class="trans-details">
-                    <h4>إيداع راتب</h4>
-                    <p>من خزينة المملكة</p>
-                </div>
-            </div>
-            <div class="trans-amount positive">+ 500,000</div>
-        </div>
-        <div class="transaction-item">
-            <div class="trans-info">
-                <div class="trans-icon">⚔️</div>
-                <div class="trans-details">
-                    <h4>جائزة فعالية</h4>
-                    <p>من مجلس الإسبادا</p>
-                </div>
-            </div>
-            <div class="trans-amount positive">+ 15,000</div>
-        </div>
-
-    </div>
-
-    <!-- الشريط السفلي -->
-    <div class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <span>🏠</span>
-            الرئيسية
-        </a>
-        <a href="guilds.html" class="nav-item">
-            <span>🏦</span>
-            الخزائن
-        </a>
-        <a href="#" class="nav-item" onclick="alert('التحويلات قريباً')">
-            <span>💸</span>
-            التحويلات
-        </a>
-        <a href="#" class="nav-item active">
-            <span>👤</span>
-            حسابي
-        </a>
-    </div>
-
-    <script src="data.js"></script>
+.balance-card{background:linear-gradient(145deg,#0E2238 0%,#07111C 55%,#050811 100%);border:1px solid rgba(123,224,255,.22);border-radius:20px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55);margin-bottom:16px;transition:transform .35s var(--spring),box-shadow .35s}
+.balance-card.tilting{box-shadow:0 20px 46px rgba(0,212,255,.18),0 10px 30px rgba(0,0,0,.6)}
+.balance-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--brand),var(--silver),transparent)}
+.seal{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#0E3A4F);color:#D6F7FF;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--silver)}
+.balance-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted);margin-bottom:8px;padding-left:52px}
+.balance-value{font-size:38px;font-weight:700;color:var(--brand-bright);line-height:1.2}
+.balance-value span{font-size:18px;color:var(--brand-soft);font-weight:500}
+.balance-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:var(--text-muted)}
+.balance-footer strong{color:var(--silver)}.balance-footer .ok{color:#2ee6a6}
+.copy-id{margin-top:12px;width:100%;background:rgba(0,212,255,.08);border:1px solid var(--border-strong);color:var(--brand-soft);font-family:inherit;font-size:11px;font-weight:600;padding:9px;border-radius:11px;cursor:pointer}
 <script>
 (function(){
-  var D = window.NORTH_DATA || {};
-  var BOT_NUMBER = D.botNumber || "966558421469";
-  var urlParams = new URLSearchParams(window.location.search);
-  var memberName = urlParams.get('name') || '\u0648\u0627\u0626\u0644';
-  var data = { role: '\u0639\u0636\u0648', guild: '\u063a\u064a\u0631 \u0645\u062d\u062f\u062f', balance: '0', img: '' };
-  var gs = D.guilds || {};
-  for (var g in gs) {
-    var ms = gs[g].members || [];
-    for (var i=0;i<ms.length;i++) {
-      if (ms[i].name === memberName) {
-        data = { role: ms[i].role || '\u0639\u0636\u0648', guild: g, balance: (ms[i].balance||0).toLocaleString('en-US'), img: ms[i].avatar || '' };
-        break;
-      }
-    }
-  }
-  document.getElementById('p-name').innerText = memberName;
-  document.getElementById('p-role').innerText = data.role;
-  document.getElementById('p-guild').innerText = data.guild;
-  document.getElementById('p-balance').innerHTML = data.balance + ' <span>\ud83e\ude99</span>';
-  var avatarBox = document.getElementById('p-avatar');
-  if (data.img) { avatarBox.innerHTML = '<img src="'+data.img+'" alt="'+memberName+'">'; }
-  else { avatarBox.innerText = memberName.charAt(0); }
-  window.sendToBot = function(action){
-    var msg = action + ' [\u0627\u0644\u0645\u0628\u0644\u063a] \u0625\u0644\u0649 [\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u0644\u0645]';
-    var url = 'https://wa.me/' + BOT_NUMBER + '?text=' + encodeURIComponent(msg);
-    window.open(url, '_blank');
-  };
+  if(window.__NU__)return; window.__NU__=1;
+  window.__countUp=function(el,target,suf,dur){if(!el)return;dur=dur||1200;target=Number(target)||0;var s=performance.now();function tick(now){var p=Math.min(1,(now-s)/dur);var v=Math.round(target*(1-Math.pow(1-p,3)));el.innerHTML=v.toLocaleString("en-US")+(suf||"");if(p<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);};
+  window.__attachTilt=function(el){if(!el||el.__tilt)return;el.__tilt=1;var r;function mv(e){if(e.pointerType&&e.pointerType!=="mouse")return;var b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;cancelAnimationFrame(r);r=requestAnimationFrame(function(){el.style.transform="perspective(900px) rotateX("+(-y*6)+"deg) rotateY("+(x*6)+"deg)";});}function lv(){el.style.transform="";el.classList.remove("tilting");}el.addEventListener("pointermove",mv);el.addEventListener("pointerenter",function(){el.classList.add("tilting");});el.addEventListener("pointerleave",lv);};
+  window.__rankBadge=function(role){var r=String(role||"").trim();var L={"\u0627\u0644\u0644\u0648\u0631\u062f":["👑","rank-lord"],"\u0648\u0632\u064a\u0631":["🏛️","rank-minister"],"\u0645\u0634\u0631\u0641":["🛡️","rank-moderator"],"\u0639\u0636\u0648":["🎖️","rank-member"]};var m=L[r]||["•","rank-member"];return '<span class="rank-badge '+m[1]+'">'+m[0]+' '+r+'</span>';};
+  window.__receiptId=function(){return "NRTH-"+new Date().getFullYear()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();};
+  window.__memberId=function(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return "NRTH-VIP-"+String(100000+(h%900000));};
+  window.__startRoyalParticles=function(){if(document.getElementById("royalParticles"))return;var c=document.createElement("div");c.id="royalParticles";document.body.appendChild(c);for(var i=0;i<12;i++){var p=document.createElement("div");p.className="royal-particle";p.style.left=(Math.random()*100)+"%";p.style.animationDuration=(9+Math.random()*9)+"s";p.style.animationDelay=(Math.random()*9)+"s";c.appendChild(p);}};
+  window.__toast=function(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t);}t.textContent=m;t.classList.add("show");clearTimeout(t.__tm);t.__tm=setTimeout(function(){t.classList.remove("show");},2200);};
+})();
+(function(){
+  var D=window.NORTH_DATA||{},cur=D.currency||"\u0631\u064a\u0627\u0644",bot=D.botNumber||"966558421469";
+  var name=new URLSearchParams(location.search).get("name")||"\u0648\u0627\u0626\u0644";
+  var member=null,gName="",gIcon="",gs=D.guilds||{};
+  for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){member=ms[i];gName=g;gIcon=gs[g].icon||"";break;}}if(member)break;}
+  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+  var role=(member&&member.role)||"\u0639\u0636\u0648",bal=Number((member&&member.balance)||0);
+  document.getElementById("p-name").textContent=name;
+  var rEl=document.getElementById("p-role");rEl.innerHTML=window.__rankBadge(role);if(role==="اللورد")rEl.classList.add("rank-lord");
+  document.getElementById("p-guild").textContent=(gIcon?gIcon+" ":"")+(gName||"غير محدد");
+  window.__countUp(document.getElementById("p-balance"),bal,' <span>'+cur+'</span>');
+  var av=document.getElementById("p-avatar");if(member&&member.avatar)av.innerHTML='<img src="'+member.avatar+'">';else av.textContent=name.charAt(0);
+  var mid=window.__memberId(name);document.getElementById("p-member-id").textContent=mid;
+  document.getElementById("copyId").onclick=function(){function ok(){window.__toast("تم نسخ رقم العضوية");}if(navigator.clipboard){navigator.clipboard.writeText(mid).then(ok).catch(function(){window.__toast("انسخ يدوياً: "+mid);});}else window.__toast("رقمك: "+mid);};
+  function openBot(a){window.open("https://wa.me/"+bot+"?text="+encodeURIComponent(a+": "+name+" — "+window.__receiptId()),"_blank");}
+  document.querySelectorAll("[data-action]").forEach(function(el){el.onclick=function(e){e.preventDefault();openBot(el.getAttribute("data-action")||"تحويل");};});
+  var ops=(D.operations&&D.operations[name])||[],opEl=document.getElementById("ops-list");
+  if(!ops.length)opEl.innerHTML='<div class="empty">لا توجد عمليات مسجلة لهذا العضو</div>';
+  else ops.forEach(function(o){var pos=o.type==="in",d=document.createElement("div");d.className="transaction-item";d.innerHTML='<div class="trans-left"><div class="trans-icon">'+(pos?"🏦":"💸")+'</div><div class="trans-details"><h4>'+o.title+'</h4><p>'+(o.subtitle||"")+' • '+(o.date||"")+'</p><small class="receipt">'+(o.id||"")+' • '+(o.status||"مكتملة")+'</small></div></div><div class="trans-amount '+(pos?"positive":"")+'">'+(pos?"+ ":"- ")+fmt(o.amount)+' '+cur+'</div>';opEl.appendChild(d);});
+  window.__attachTilt(document.getElementById("balance-card"));window.__startRoyalParticles();
 })();
 </script>
-<!-- VIP_CARD_INJECTED -->
 <script>
 (function(){
-  if (window.__VIP_CARD__) return;
-  window.__VIP_CARD__ = 1;
-  var L = {"kingdom": "\u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b", "bank": "\u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064a", "vip": "\u0628\u0637\u0627\u0642\u0629 \u0639\u0636\u0648\u064a\u0629 VIP", "roleDefault": "\u0639\u0636\u0648", "guildLabel": "\u0627\u0644\u0646\u0642\u0627\u0628\u0629", "balanceLabel": "\u0627\u0644\u0631\u0635\u064a\u062f", "currency": "\u0631\u064a\u0627\u0644", "memberIdLabel": "\u0631\u0642\u0645 \u0627\u0644\u0639\u0636\u0648\u064a\u0629", "issuedLabel": "\u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0635\u062f\u0627\u0631", "footer": "\u0639\u0636\u0648\u064a\u0629 \u0645\u0639\u062a\u0645\u062f\u0629 \u2022 \u0644\u0644\u0639\u0631\u0636 \u0641\u0642\u0637", "button": "\ud83e\udeaa \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0639\u0636\u0648\u064a\u0629 VIP", "share": "\u0645\u0634\u0627\u0631\u0643\u0629", "save": "\u062d\u0641\u0638 \u0627\u0644\u0635\u0648\u0631\u0629", "close": "\u0625\u063a\u0644\u0627\u0642", "shareTitle": "\u0628\u0637\u0627\u0642\u0629 \u0639\u0636\u0648\u064a\u0629 VIP", "shareText": "\u0628\u0637\u0627\u0642\u0629 \u0639\u0636\u0648\u064a\u0629 VIP \u2014 \u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b", "defaultName": "\u0648\u0627\u0626\u0644"};
-  var D = window.NORTH_DATA || {};
-  var params = new URLSearchParams(location.search);
-  var name = params.get('name') || L.defaultName;
-  var profile = {name:name, role:L.roleDefault, balance:0, guild:'', icon:''};
-  var gs = D.guilds || {};
-  for (var g in gs) {
-    var ms = gs[g].members || [];
-    for (var i=0;i<ms.length;i++) {
-      if (ms[i].name === name) {
-        profile = {name:ms[i].name, role:ms[i].role||L.roleDefault, balance:ms[i].balance||0, guild:g, icon:gs[g].icon||''};
-        break;
-      }
-    }
-  }
-  var st = document.createElement('style');
-  st.textContent = "#vipBtn{display:block;width:100%;margin:0 0 24px;background:linear-gradient(135deg,#7BE0FF,#D6F3FF);color:#050811;border:0;border-radius:16px;padding:14px 18px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(123,224,255,.25);cursor:pointer;transition:0.3s}#vipBtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(123,224,255,.4)}#vipModal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}#vipModal.open{display:flex}.vip-box{background:#111114;border:1px solid rgba(123,224,255,.35);border-radius:20px;padding:14px;max-width:92vw;max-height:92vh;overflow:auto;text-align:center}.vip-box canvas{max-width:100%;height:auto;border-radius:14px;display:block;margin:0 auto 12px}.vip-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.vip-actions button{border:0;border-radius:12px;padding:10px 16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;cursor:pointer}.vip-share{background:#7BE0FF;color:#050811}.vip-save{background:#101A2E;color:#7BE0FF;border:1px solid #333!important}.vip-close{background:transparent;color:#8A8A93}";
-  document.head.appendChild(st);
-
-  var btn = document.createElement('button');
-  btn.id = 'vipBtn'; btn.textContent = L.button;
-  var ref = document.querySelector('.section-title');
-  if (ref && ref.parentNode) { ref.parentNode.insertBefore(btn, ref); } else { document.body.appendChild(btn); }
-
-  var modal = document.createElement('div');
-  modal.id = 'vipModal';
-  modal.innerHTML = '<div class="vip-box"><canvas id="vipCanvas" width="1080" height="1350"></canvas><div class="vip-actions"><button class="vip-share"></button><button class="vip-save"></button><button class="vip-close"></button></div></div>';
-  document.body.appendChild(modal);
-
-  var shareBtn = modal.querySelector('.vip-share');
-  var saveBtn = modal.querySelector('.vip-save');
-  var closeBtn = modal.querySelector('.vip-close');
-  shareBtn.textContent = L.share;
-  saveBtn.textContent = L.save;
-  closeBtn.textContent = L.close;
-
-  var canvas = document.getElementById('vipCanvas');
-
+  var D=window.NORTH_DATA||{},name=new URLSearchParams(location.search).get("name")||"\u0648\u0627\u0626\u0644",prof={name:name,role:"عضو",balance:0,guild:"",icon:""},gs=D.guilds||{};
+  for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){prof={name:ms[i].name,role:ms[i].role||"عضو",balance:ms[i].balance||0,guild:g,icon:gs[g].icon||""};break;}}}
+  var btn=document.getElementById("vipBtn");if(!btn)return;
+  var m=document.createElement("div");m.id="vipModal";m.innerHTML='<div class="vip-box"><canvas id="vipCanvas" width="1080" height="1350"></canvas><div class="vip-actions"><button class="vip-share">مشاركة</button><button class="vip-save">حفظ الصورة</button><button class="vip-close">إغلاق</button></div></div>';document.body.appendChild(m);
+  var cv=document.getElementById("vipCanvas");
   function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
-  function memberId(n){var h=0;for(var i=0;i<n.length;i++){h=(h*31+n.charCodeAt(i))>>>0;}return 'NRTH-VIP-'+String(100000+(h%900000));}
-
+  function loadImg(s){return new Promise(function(r){var i=new Image();i.onload=function(){r(i);};i.onerror=function(){r(null);};i.src=s;});}
+  var logo=null;
   async function draw(){
-    if(document.fonts && document.fonts.ready){try{await document.fonts.ready;}catch(e){}}
-    var c = canvas.getContext('2d');
-    var W = canvas.width, H = canvas.height;
-
-    var bg = c.createLinearGradient(0,0,W,H);
-    bg.addColorStop(0,'#16151a'); bg.addColorStop(.55,'#050811'); bg.addColorStop(1,'#0d0b07');
-    c.fillStyle = bg; c.fillRect(0,0,W,H);
-
-    var rg = c.createRadialGradient(W*.5,H*.27,20,W*.5,H*.27,W*.78);
-    rg.addColorStop(0,'rgba(123,224,255,.22)'); rg.addColorStop(1,'rgba(123,224,255,0)');
-    c.fillStyle = rg; c.fillRect(0,0,W,H);
-
-    c.strokeStyle='rgba(123,224,255,.85)'; c.lineWidth=10; rr(c,28,28,W-56,H-56,48); c.stroke();
-    c.strokeStyle='rgba(123,224,255,.25)'; c.lineWidth=2; rr(c,52,52,W-104,H-104,34); c.stroke();
-
-    c.direction='rtl'; c.textAlign='center'; c.textBaseline='middle';
-
-    c.beginPath(); c.arc(W/2,170,64,0,Math.PI*2); c.fillStyle='rgba(123,224,255,.12)'; c.fill(); c.strokeStyle='#7BE0FF'; c.lineWidth=4; c.stroke();
-    c.fillStyle='#7BE0FF'; c.font='700 62px "IBM Plex Sans Arabic",sans-serif'; c.fillText('N',W/2,174);
-
-    c.fillStyle='#7BE0FF'; c.font='700 54px "IBM Plex Sans Arabic",sans-serif'; c.fillText(L.kingdom,W/2,300);
-    c.fillStyle='#8A8A93'; c.font='500 30px "IBM Plex Sans Arabic",sans-serif'; c.fillText(L.bank,W/2,350);
-
-    c.font='700 30px "IBM Plex Sans Arabic",sans-serif';
-    var tw = c.measureText(L.vip).width; var pw = tw+80;
-    rr(c,W/2-pw/2,392,pw,58,29); c.fillStyle='rgba(123,224,255,.16)'; c.fill(); c.strokeStyle='rgba(123,224,255,.6)'; c.lineWidth=2; c.stroke();
-    c.fillStyle='#7BE0FF'; c.fillText(L.vip,W/2,423);
-
-    var av=150, ax=W/2-av/2, ay=510;
-    rr(c,ax,ay,av,av,30); c.fillStyle='#101A2E'; c.fill(); c.strokeStyle='rgba(123,224,255,.5)'; c.lineWidth=3; c.stroke();
-    c.fillStyle='#7BE0FF'; c.font='700 64px "IBM Plex Sans Arabic",sans-serif'; c.fillText((profile.name||'?').charAt(0),W/2,ay+av/2+4);
-
-    c.fillStyle='#EDEDED'; c.font='700 70px "IBM Plex Sans Arabic",sans-serif'; c.fillText(profile.name,W/2,735);
-
-    var role = profile.role || L.roleDefault;
-    c.font='700 28px "IBM Plex Sans Arabic",sans-serif';
-    var rw = c.measureText(role).width + 64;
-    rr(c,W/2-rw/2,785,rw,52,26); c.fillStyle='rgba(123,224,255,.14)'; c.fill(); c.strokeStyle='rgba(123,224,255,.4)'; c.lineWidth=2; c.stroke();
-    c.fillStyle='#7BE0FF'; c.fillText(role,W/2,812);
-
-    c.fillStyle='#8A8A93'; c.font='500 28px "IBM Plex Sans Arabic",sans-serif';
-    c.fillText(L.guildLabel + ' \u2022 ' + (profile.icon||'') + ' ' + (profile.guild||'-'),W/2,885);
-
-    c.fillStyle='#8A8A93'; c.font='500 26px "IBM Plex Sans Arabic",sans-serif'; c.fillText(L.balanceLabel,W/2,970);
-    c.fillStyle='#7BE0FF'; c.font='700 72px "IBM Plex Sans Arabic",sans-serif'; c.fillText((profile.balance||0).toLocaleString('en-US') + ' ' + L.currency,W/2,1040);
-
-    c.strokeStyle='rgba(123,224,255,.25)'; c.lineWidth=2; c.beginPath(); c.moveTo(220,1105); c.lineTo(W-220,1105); c.stroke();
-
-    c.fillStyle='#8A8A93'; c.font='500 26px "IBM Plex Sans Arabic",sans-serif';
-    c.fillText(L.memberIdLabel + ': ' + memberId(profile.name),W/2,1165);
-    c.fillText(L.issuedLabel + ': ' + new Date().toLocaleDateString('en-GB'),W/2,1215);
-
-    c.fillStyle='rgba(123,224,255,.75)'; c.font='500 24px "IBM Plex Sans Arabic",sans-serif'; c.fillText(L.footer,W/2,1285);
+    if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;}catch(e){}}
+    if(!logo)logo=await loadImg("logo.png");
+    var c=cv.getContext("2d"),W=cv.width,H=cv.height,bg=c.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,"#0A1A2E");bg.addColorStop(.5,"#07111C");bg.addColorStop(1,"#050811");c.fillStyle=bg;c.fillRect(0,0,W,H);
+    var rg=c.createRadialGradient(W/2,H*.2,20,W/2,H*.2,W*.8);rg.addColorStop(0,"rgba(0,212,255,.2)");rg.addColorStop(1,"rgba(0,212,255,0)");c.fillStyle=rg;c.fillRect(0,0,W,H);
+    c.strokeStyle="#00D4FF";c.lineWidth=10;rr(c,28,28,W-56,H-56,48);c.stroke();c.strokeStyle="rgba(201,214,227,.3)";c.lineWidth=2;rr(c,52,52,W-104,H-104,34);c.stroke();
+    c.textAlign="center";c.textBaseline="middle";var cx=W/2,cy=165,rad=64;
+    if(logo){c.save();c.beginPath();c.arc(cx,cy,rad,0,Math.PI*2);c.clip();var s=Math.max(rad*2/logo.width,rad*2/logo.height);c.drawImage(logo,cx-logo.width*s/2,cy-logo.height*s/2,logo.width*s,logo.height*s);c.restore();}else{c.beginPath();c.arc(cx,cy,rad,0,Math.PI*2);c.fillStyle="rgba(0,212,255,.12)";c.fill();c.fillStyle="#7BE0FF";c.font='700 62px "IBM Plex Sans Arabic",sans-serif';c.fillText("N",cx,cy+4);}
+    c.beginPath();c.arc(cx,cy,rad,0,Math.PI*2);c.strokeStyle="#00D4FF";c.lineWidth=4;c.stroke();
+    c.direction="rtl";c.fillStyle="#D6F7FF";c.font='700 54px "IBM Plex Sans Arabic",sans-serif';c.fillText("مملكة نورث",W/2,285);
+    c.fillStyle="#8A9BB0";c.font='500 26px "IBM Plex Sans Arabic",sans-serif';c.fillText("البنك المركزي • NORTH KINGDOM",W/2,332);
+    c.font='700 28px "IBM Plex Sans Arabic",sans-serif';var tw=c.measureText("بطاقة عضوية VIP").width+80;rr(c,W/2-tw/2,368,tw,56,28);c.fillStyle="rgba(0,212,255,.14)";c.fill();c.strokeStyle="rgba(123,224,255,.65)";c.stroke();c.fillStyle="#7BE0FF";c.fillText("بطاقة عضوية VIP",W/2,397);
+    rr(c,W/2-70,480,140,140,30);c.fillStyle="#0E2238";c.fill();c.strokeStyle="#C9D6E3";c.stroke();c.fillStyle="#7BE0FF";c.font='700 62px "IBM Plex Sans Arabic",sans-serif';c.fillText((prof.name||"?").charAt(0),W/2,554);
+    c.fillStyle="#EDEDED";c.font='700 68px "IBM Plex Sans Arabic",sans-serif';c.fillText(prof.name,W/2,695);
+    var rw=c.measureText(prof.role).width+64;rr(c,W/2-rw/2,738,rw,52,26);c.fillStyle="rgba(0,212,255,.14)";c.fill();c.fillStyle="#7BE0FF";c.fillText(prof.role,W/2,765);
+    c.fillStyle="#8A9BB0";c.font='500 28px "IBM Plex Sans Arabic",sans-serif';c.fillText("النقابة • "+(prof.icon||"")+" "+(prof.guild||"-"),W/2,842);
+    c.font='500 24px "IBM Plex Sans Arabic",sans-serif';c.fillText("الرصيد",W/2,915);c.fillStyle="#7BE0FF";c.font='700 66px "IBM Plex Sans Arabic",sans-serif';c.fillText(Number(prof.balance||0).toLocaleString("en-US")+" "+(D.currency||"ريال"),W/2,985);
+    c.strokeStyle="rgba(201,214,227,.22)";c.beginPath();c.moveTo(220,1048);c.lineTo(W-220,1048);c.stroke();
+    c.fillStyle="#C9D6E3";c.font='500 25px "IBM Plex Sans Arabic",sans-serif';c.fillText("رقم العضوية: "+window.__memberId(prof.name),W/2,1105);c.fillText("تاريخ الإصدار: "+new Date().toLocaleDateString("en-GB"),W/2,1150);
+    c.fillStyle="#7BE0FF";c.font='600 24px "IBM Plex Sans Arabic",sans-serif';c.fillText("عضوية معتمدة • للعرض فقط",W/2,1218);
+    c.fillStyle="#C9D6E3";c.font='500 20px "IBM Plex Sans Arabic",sans-serif';c.fillText("صقيع الشمال، وهيبة وجلال",W/2,1256);
   }
-
-  function toBlob(){return new Promise(function(res){canvas.toBlob(res,'image/png');});}
-
-  async function openCard(){ await draw(); modal.classList.add('open'); }
-
-  async function shareCard(){
-    var blob = await toBlob();
-    var file = new File([blob], 'North-VIP-' + profile.name + '.png', {type:'image/png'});
-    if (navigator.canShare) {
-      try {
-        if (navigator.canShare({files:[file]})) {
-          await navigator.share({files:[file], title:L.shareTitle, text:L.shareText});
-          return;
-        }
-      } catch(e){}
-    }
-    downloadCard();
-  }
-
-  function downloadCard(){
-    canvas.toBlob(function(b){
-      var a=document.createElement('a'); var u=URL.createObjectURL(b);
-      a.href=u; a.download='North-VIP-'+profile.name+'.png';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){URL.revokeObjectURL(u);},1000);
-    },'image/png');
-  }
-
-  btn.onclick = openCard;
-  shareBtn.onclick = shareCard;
-  saveBtn.onclick = downloadCard;
-  closeBtn.onclick = function(){modal.classList.remove('open');};
-  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  function dl(){cv.toBlob(function(b){var a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download="North-VIP-"+prof.name+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);},"image/png");}
+  btn.onclick=async function(){try{await draw();m.classList.add("open");}catch(e){window.__toast("تعذر إنشاء البطاقة");}};
+  m.querySelector(".vip-save").onclick=dl;
+  m.querySelector(".vip-close").onclick=function(){m.classList.remove("open");};
+  m.onclick=function(e){if(e.target===m)m.classList.remove("open");};
+  m.querySelector(".vip-share").onclick=async function(){cv.toBlob(async function(b){var f=new File([b],"North-VIP-"+prof.name+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"بطاقة عضوية VIP — مملكة نورث"});return;}catch(e){}}dl();},"image/png");};
 })();
-</script>
-<!-- ENHANCE_V2 -->
-<script>
-
-(function(){
-  if (window.__ENHANCE_V2__) return;
-  window.__ENHANCE_V2__ = 1;
-  var D = window.NORTH_DATA || {};
-
-  window.__countUp = function(el, target, suffixHtml, dur){
-    if (!el) return;
-    dur = dur || 1300;
-    target = Number(target) || 0;
-    var start = performance.now();
-    function tick(now){
-      var p = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var val = Math.round(target * eased);
-      el.innerHTML = val.toLocaleString('en-US') + (suffixHtml || '');
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  };
-
-  window.__attachTilt = function(el){
-    if (!el || el.__tilt) return;
-    el.__tilt = 1;
-    var raf;
-    function move(e){
-      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-      var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function(){
-        el.style.transform = 'perspective(900px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg)';
-      });
-    }
-    function leave(){
-      el.style.transform = '';
-      el.classList.remove('tilting');
-    }
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerenter', function(){ el.classList.add('tilting'); });
-    el.addEventListener('pointerleave', leave);
-    el.addEventListener('pointercancel', leave);
-  };
-
-  window.__rankBadge = function(role){
-    if (!role) return '';
-    var r = role.trim();
-    var L = {
-      '\u0627\u0644\u0644\u0648\u0631\u062f': ['\ud83d\udc51', 'rank-lord'],
-      '\u0648\u0632\u064a\u0631': ['\ud83c\udfdb\ufe0f', 'rank-minister'],
-      '\u0645\u0634\u0631\u0641': ['\ud83d\udee1\ufe0f', 'rank-moderator'],
-      '\u0639\u0636\u0648': ['\ud83c\udf96\ufe0f', 'rank-member']
-    };
-    var m = L[r] || ['\u2022', 'rank-member'];
-    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + r + '</span>';
-  };
-
-  window.__receiptId = function(){
-    var y = new Date().getFullYear();
-    var r = Math.random().toString(36).substring(2, 7).toUpperCase();
-    return 'NRTH-' + y + '-' + r;
-  };
-
-  window.__startRoyalParticles = function(){
-    if (document.getElementById('royalParticles')) return;
-    var c = document.createElement('div');
-    c.id = 'royalParticles';
-    document.body.appendChild(c);
-    var n = 14;
-    for (var i = 0; i < n; i++){
-      var p = document.createElement('div');
-      p.className = 'royal-particle';
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.animationDuration = (9 + Math.random() * 9) + 's';
-      p.style.animationDelay = (Math.random() * 9) + 's';
-      c.appendChild(p);
-    }
-  };
-})();
-
-(function(){
-  var D = window.NORTH_DATA || {};
-  var params = new URLSearchParams(location.search);
-  var name = params.get('name') || '\u0648\u0627\u0626\u0644';
-  var member = null;
-  var gs = D.guilds || {};
-  for (var g in gs){
-    var ms = gs[g].members || [];
-    for (var i = 0; i < ms.length; i++){
-      if (ms[i].name === name){ member = ms[i]; break; }
-    }
-    if (member) break;
-  }
-  var el = document.getElementById('p-balance');
-  if (el && member){
-    window.__countUp(el, member.balance || 0, ' <span>\ud83e\ude99</span>');
-  }
-  document.querySelectorAll('.balance-card').forEach(function(c){ window.__attachTilt(c); });
-  var roleP = document.getElementById('p-role');
-  if (roleP && member){
-    var role = member.role || '\u0639\u0636\u0648';
-    roleP.innerHTML = window.__rankBadge(role);
-    if (role === '\u0627\u0644\u0644\u0648\u0631\u062f') roleP.classList.add('rank-lord');
-  }
-  window.sendToBot = function(action){
-    var bot = D.botNumber || '966558421469';
-    var receipt = window.__receiptId();
-    var msg = action + ' [\u0627\u0644\u0645\u0628\u0644\u063a] \u0625\u0644\u0649 [\u0627\u0644\u0645\u0633\u062a\u0644\u0645] \u2014 ' + receipt;
-    window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
-  };
-})();
-
-</script>
-<!-- NAV_FIX_V3 -->
-<script>
-
-(function(){
-  // NAV_FIX_V3
-  var D = window.NORTH_DATA || {};
-  var bot = D.botNumber || '966558421469';
-  var params = new URLSearchParams(location.search);
-  var currentName = params.get('name') || '\u0648\u0627\u0626\u0644';
-
-  function makeReceipt(){
-    var y = new Date().getFullYear();
-    var r = Math.random().toString(36).slice(2,7).toUpperCase();
-    return 'NRTH-' + y + '-' + r;
-  }
-  function openBot(action){
-    var msg = action + ': ' + currentName + ' \u2014 ' + makeReceipt();
-    window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
-  }
-  window.__openBot = openBot;
-
-  function fixNav(){
-    var raw = document.querySelectorAll('.bottom-nav a');
-    var arr = [];
-    for (var i=0;i<raw.length;i++){
-      if (arr.indexOf(raw[i]) === -1) arr.push(raw[i]);
-    }
-    if (!arr.length) return;
-    if (arr[0]) { arr[0].setAttribute('href','index.html'); arr[0].onclick = null; }
-    if (arr[1]) { arr[1].setAttribute('href','guilds.html'); arr[1].onclick = null; }
-    if (arr[2]) {
-      arr[2].setAttribute('href','#');
-      arr[2].onclick = function(e){ e.preventDefault(); openBot('\u062a\u062d\u0648\u064a\u0644'); };
-    }
-    if (arr[3]) {
-      arr[3].setAttribute('href','profile.html?name=' + encodeURIComponent(currentName));
-      arr[3].onclick = null;
-    }
-
-    var path = location.pathname.split('/').pop() || 'index.html';
-    for (var j=0;j<arr.length;j++) arr[j].classList.remove('active');
-    if (path.indexOf('profile') !== -1 && arr[3]) arr[3].classList.add('active');
-    else if (path.indexOf('guild') !== -1 && arr[1]) arr[1].classList.add('active');
-    else if (arr[0]) arr[0].classList.add('active');
-  }
-
-  function fixActions(){
-    document.querySelectorAll('.actions-grid .action-btn').forEach(function(a){
-      var p = a.querySelector('p');
-      var label = p ? p.textContent.trim() : '\u062a\u062d\u0648\u064a\u0644';
-      a.setAttribute('href','#');
-      a.onclick = function(e){ e.preventDefault(); openBot(label); };
-    });
-    document.querySelectorAll('.quick-actions .action-btn').forEach(function(a){
-      var el = a.querySelector('.action-text');
-      var label = el ? el.textContent.trim() : '\u062a\u062d\u0648\u064a\u0644';
-      a.onclick = function(e){ e.preventDefault(); openBot(label); };
-    });
-  }
-
-  function run(){ fixNav(); fixActions(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
-  setTimeout(run, 300);
-})();
-
 </script>
 </body>
 </html>
