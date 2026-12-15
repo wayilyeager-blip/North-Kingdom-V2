@@ -1,88 +1,88 @@
 window.NORTH_DATA = {
   "treasury": 874258000,
   "botNumber": "966558421469",
-  "currency": "\u0631\u064a\u0627\u0644",
+  "currency": "ريال",
   "guilds": {
     "Akami": {
-      "icon": "\u2744\ufe0f",
+      "icon": "❄️",
       "treasury": 12500000,
       "members": [
         {
           "name": "Kira",
-          "role": "\u0627\u0644\u0644\u0648\u0631\u062f",
+          "role": "اللورد",
           "balance": 12500000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         }
       ]
     },
     "Hellsing": {
-      "icon": "\ud83e\ude78",
+      "icon": "🩸",
       "treasury": 83000000,
       "members": [
         {
           "name": "Alucard",
-          "role": "\u0627\u0644\u0644\u0648\u0631\u062f",
+          "role": "اللورد",
           "balance": 15300000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         }
       ]
     },
     "Uranus": {
-      "icon": "\ud83d\udca0",
+      "icon": "💠",
       "treasury": 0,
       "members": []
     },
     "Koji": {
-      "icon": "\ud83d\udcd6",
+      "icon": "📖",
       "treasury": 0,
       "members": []
     },
     "Valyria": {
-      "icon": "\ud83e\udded",
+      "icon": "🧭",
       "treasury": 24180000,
       "members": [
         {
-          "name": "\u0645\u064a\u0633\u0627\u0643\u064a",
-          "role": "\u0627\u0644\u0644\u0648\u0631\u062f",
+          "name": "ميساكي",
+          "role": "اللورد",
           "balance": 24180000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         },
         {
-          "name": "\u0648\u0627\u0626\u0644",
-          "role": "\u0648\u0632\u064a\u0631",
+          "name": "وائل",
+          "role": "وزير",
           "balance": 5878000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         },
         {
-          "name": "\u062a\u0648\u062c\u064a",
-          "role": "\u0645\u0634\u0631\u0641",
+          "name": "توجي",
+          "role": "مشرف",
           "balance": 9888000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         },
         {
-          "name": "\u0622\u0631\u062b\u0631",
-          "role": "\u0639\u0636\u0648",
+          "name": "آرثر",
+          "role": "عضو",
           "balance": 855000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         }
       ]
     },
     "Kayo": {
-      "icon": "\u269c\ufe0f",
+      "icon": "⚜️",
       "treasury": 20780000,
       "members": [
         {
-          "name": "\u0644\u064a\u0641\u0627\u064a",
-          "role": "\u0627\u0644\u0644\u0648\u0631\u062f",
+          "name": "ليفاي",
+          "role": "اللورد",
           "balance": 20780000,
           "avatar": "",
-          "status": "\u0646\u0634\u0637"
+          "status": "نشط"
         }
       ]
     }
