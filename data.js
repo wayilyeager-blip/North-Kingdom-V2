@@ -266,5 +266,15 @@ window.NORTH_DATA = {
     "pending": 0,
     "byType": {},
     "byGuild": {}
-  }
+  },
+  "claims": [],
+  "claimStats": {
+    "total": 0,
+    "pending": 0,
+    "paid": 0,
+    "rejected": 0
+  },
+  "collectLocks": {},
+  "weeklyCooldownDays": 7,
+  "collectApiUrl": ""
 };
