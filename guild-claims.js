@@ -93,7 +93,7 @@
     if(!token){ token=await askToken(); if(!token) return; }
     if(btn){ btn.disabled=true; btn.textContent='\u23f3 \u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0635\u064a\u0644...'; }
     try{
-      var r=await fetch(apiUrl + '/api/collect', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({token:token, guild:guildSlug})});
+      var r=await fetch(apiUrl + '/api/collect', {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8', 'X-Pinggy-No-Screen':'true'}, body: JSON.stringify({token:token, guild:guildSlug})});
       var j=await r.json();
       if(j.ok){
         var msg='\u2705 \u062a\u0645 \u0627\u0644\u062a\u062d\u0635\u064a\u0644 \u0628\u0646\u062c\u0627\u062d:\n' + (j.paid||[]).map(function(p){ return '\u2022 '+p.member+' \u2014 '+Number(p.amount||0).toLocaleString('en-US'); }).join('\n') + '\n\n\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a: ' + Number(j.total||0).toLocaleString('en-US');
