@@ -276,5 +276,5 @@ window.NORTH_DATA = {
   },
   "collectLocks": {},
   "weeklyCooldownDays": 7,
-  "collectApiUrl": ""
+  "collectApiUrl": "https://beige-glasses-jam.loca.lt"
 };
