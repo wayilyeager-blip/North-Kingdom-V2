@@ -41,6 +41,22 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 #royalParticles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#7BE0FF,#0E3A4F);border-radius:50%;box-shadow:0 0 8px #7BE0FF;animation:floatUp linear infinite;opacity:0}
 @keyframes floatUp{0%{transform:translateY(0);opacity:0}12%{opacity:.6}88%{opacity:.6}100%{transform:translateY(-110vh);opacity:0}}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar button{background:rgba(0,212,255,.12);border:1px solid rgba(123,224,255,.35);color:#D6F7FF;font-family:inherit;font-size:12px;font-weight:600;border-radius:12px;padding:10px 12px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:3000;background:rgba(2,5,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.modal-box{background:#07111C;border:1px solid rgba(0,212,255,.4);border-radius:20px;padding:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.modal-box h3{font-size:15px;color:#D6F7FF}
+.modal-box textarea{width:100%;min-height:200px;background:#0B1424;border:1px solid rgba(123,224,255,.25);border-radius:12px;color:#EDEDED;font-family:inherit;font-size:12px;padding:12px;direction:rtl}
+.modal-box select,.modal-box input{width:100%;background:#0B1424;border:1px solid rgba(123,224,255,.25);border-radius:12px;color:#EDEDED;font-family:inherit;font-size:12px;padding:10px}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.modal-actions button{border:0;border-radius:12px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
+#cmpSave{background:linear-gradient(135deg,#00D4FF,#7BE0FF);color:#050811}
+#cmpClose{background:#0E2238;color:#7BE0FF;border:1px solid rgba(123,224,255,.35)}
+.cmp-msg{font-size:11px;color:#FFB86B;min-height:16px}
+
 </style>
 </head>
 <body>
@@ -59,6 +75,11 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
     <div class="stats-grid" id="stats"></div>
   </section>
   <section class="panel">
+<div class="toolbar">
+  <button id="btnNewForm" type="button">➕ إضافة استمارة</button>
+  <button id="btnExportForms" type="button">⬇ تنزيل الاستمارات الجديدة</button>
+  <button id="btnClearLocal" type="button">🧹 حذف المحلي</button>
+</div>
     <div class="filters">
       <select id="fGuild"></select>
       <select id="fType"></select>
@@ -66,19 +87,44 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
     <div id="list"></div>
   </section>
 </main>
+<div id="composerModal" class="modal">
+  <div class="modal-box">
+    <h3>إضافة استمارة (لصق من واتساب)</h3>
+    <textarea id="cmpText" placeholder="الصق نص الاستمارة هنا..."></textarea>
+    <div class="modal-row">
+      <select id="cmpGuild"></select>
+      <select id="cmpType"></select>
+    </div>
+    <input id="cmpTitle" placeholder="العنوان (اختياري)">
+    <div class="modal-actions">
+      <button id="cmpSave" type="button">حفظ على الجهاز</button>
+      <button id="cmpClose" type="button">إغلاق</button>
+    </div>
+    <div id="cmpMsg" class="cmp-msg"></div>
+  </div>
+</div>
+
 <nav class="bottom-nav">
   <a href="index.html" class="nav-item"><span>&#127968;</span>&#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;</a>
   <a href="guilds.html" class="nav-item"><span>&#127974;</span>&#1575;&#1604;&#1582;&#1586;&#1575;&#1574;&#1606;</a>
   <a href="#" class="nav-item"><span>&#128184;</span>&#1575;&#1604;&#1578;&#1581;&#1608;&#1610;&#1604;&#1575;&#1578;</a>
   <a href="profile.html?name=%D9%88%D8%A7%D8%A6%D9%84" class="nav-item"><span>&#128100;</span>&#1581;&#1587;&#1575;&#1576;&#1610;</a>
 </nav>
-<script src="data.js?v=12"></script>
-<script src="forms-nav.js?v=12"></script>
+<script src="data.js?v=14"></script>
+<script src="avatars-store.js?v=14"></script>
+<script src="forms-nav.js?v=14"></script>
 <script>
 (function(){
   var T={title:'\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0644\u0643\u064a\u0629',lore:'\u0623\u0631\u0634\u064a\u0641 \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u0645\u0631\u0627\u0633\u064a\u0645 \u2014 \u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b',all:'\u0627\u0644\u0643\u0644',general:'\u0639\u0627\u0645',total:'\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a',pub:'\u0645\u0646\u0634\u0648\u0631\u0629',pend:'\u0642\u064a\u062f \u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631',fail:'\u0641\u0634\u0644 \u0627\u0644\u0631\u0641\u0639',none:'\u0644\u0627 \u062a\u0648\u062c\u062f \u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0645\u0637\u0627\u0628\u0642\u0629'};
   var TYPE={bank_table:'\u062c\u062f\u0648\u0644 \u0627\u0644\u0628\u0646\u0643',warning_delete:'\u062d\u0630\u0641 \u0625\u0646\u0630\u0627\u0631',weekly_kings:'\u0645\u0644\u0648\u0643 \u0627\u0644\u0623\u0633\u0628\u0648\u0639',daily_interaction:'\u0627\u0644\u062a\u0641\u0627\u0639\u0644 \u0627\u0644\u064a\u0648\u0645\u064a',first_message:'\u0623\u0648\u0644 \u0631\u0633\u0627\u0644\u0629',quiz_announce:'\u0625\u0639\u0644\u0627\u0646 \u0645\u0633\u0627\u0628\u0642\u0629',quiz_end:'\u0646\u0647\u0627\u064a\u0629 \u0645\u0633\u0627\u0628\u0642\u0629',sudden_question:'\u0633\u0624\u0627\u0644 \u0645\u0641\u0627\u062c\u0626',question_end:'\u0646\u0647\u0627\u064a\u0629 \u0633\u0624\u0627\u0644',discussion_question:'\u0633\u0624\u0627\u0644 \u0646\u0642\u0627\u0634\u064a',discussion_end:'\u0646\u0647\u0627\u064a\u0629 \u0646\u0642\u0627\u0634',event_announce:'\u0625\u0639\u0644\u0627\u0646 \u0641\u0639\u0627\u0644\u064a\u0629',event_results:'\u0646\u062a\u0627\u0626\u062c \u0641\u0639\u0627\u0644\u064a\u0629',other:'\u0623\u062e\u0631\u0649'};
-  var D=window.NORTH_DATA||{},forms=Array.isArray(D.forms)?D.forms:[],gs=D.guilds||{};
+  var D=window.NORTH_DATA||{},gs=D.guilds||{};
+  var baseForms=Array.isArray(D.forms)?D.forms:[];
+  var localForms=[]; try{ localForms=JSON.parse(localStorage.getItem('north_forms_local_v1')||'[]')||[]; }catch(e){ localForms=[]; }
+  var baseIds={}; baseForms.forEach(function(f){ if(f&&f.id) baseIds[f.id]=1; });
+  var filteredLocal=localForms.filter(function(f){ return f&&f.id&&!baseIds[f.id]&&f.text; });
+  if(filteredLocal.length!==localForms.length){ try{ localStorage.setItem('north_forms_local_v1',JSON.stringify(filteredLocal)); }catch(e){} }
+  var forms=baseForms.concat(filteredLocal);
+  window.__FORMS_LOCAL__=filteredLocal; window.__FT=T; window.__FType=TYPE;
   document.getElementById('hdr').textContent=T.title;
   document.getElementById('lore').textContent=T.lore;
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
@@ -99,6 +145,37 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   function render(){list.innerHTML='';var gv=fg.value,tv=ft.value;var arr=forms.filter(function(f){var gk=f.guild||'general';if(gv&&gk!==gv)return false;if(tv&&f.type!==tv)return false;return true;});if(!arr.length){list.appendChild(el('div','empty',T.none));return;}arr.forEach(function(f){var card=el('article','form-card');var head=el('div','form-head');head.appendChild(el('div','form-title',f.title||TYPE[f.type]||''));var badges=el('div','badges');badges.appendChild(el('span','badge',TYPE[f.type]||f.type||''));badges.appendChild(el('span','badge',guildLabel(f)));badges.appendChild(el('span','badge date',(f.date||'').slice(0,10)));head.appendChild(badges);card.appendChild(head);var pre=el('pre','form-text');pre.textContent=f.text||'';card.appendChild(pre);if(f.status&&f.status!=='published')card.appendChild(el('div','status',f.status==='pending'?T.pend:T.fail));list.appendChild(card);});}
   fg.onchange=render;ft.onchange=render;render();
   var c=document.createElement('div');c.id='royalParticles';document.body.appendChild(c);for(var i=0;i<12;i++){var p=document.createElement('div');p.className='royal-particle';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(Math.random()*9)+'s';c.appendChild(p);}
+})();
+</script>
+<script data-marker="COMPOSER_SCRIPT">
+(function(){
+  var D=window.NORTH_DATA||{}, gs=D.guilds||{};
+  var T=window.__FT||{}, TYPE=window.__FType||{};
+  var KEY='north_forms_local_v1';
+  function readLocal(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ return []; } }
+  function writeLocal(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} }
+  var modal=document.getElementById('composerModal'), txt=document.getElementById('cmpText'), selG=document.getElementById('cmpGuild'), selT=document.getElementById('cmpType'), titleIn=document.getElementById('cmpTitle');
+  var o0=document.createElement('option'); o0.value=''; o0.textContent=(T.general||'عام'); selG.appendChild(o0);
+  Object.keys(gs).forEach(function(k){ var g=gs[k]||{}; var o=document.createElement('option'); o.value=String(g.slug||k.toLowerCase()); o.textContent=(g.icon||'')+' '+k; selG.appendChild(o); });
+  Object.keys(TYPE).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=TYPE[k]; selT.appendChild(o); });
+  function extractTitle(text){ var lines=String(text||'').split(/\r?\n/); for(var i=0;i<lines.length;i++){ var l=lines[i]; if(l.indexOf('❲')===-1||l.indexOf('❳')===-1) continue; if(l.indexOf('♠')!==-1||l.indexOf('ادارة')!==-1) continue; var x=l.replace(/\*/g,' ').replace(/`/g,' ').trim(); var a=x.indexOf('❲')+1,b=x.indexOf('❳'); if(b>a) return x.slice(a,b).trim(); } return ''; }
+  var JP={'コウジ':'koji','アカミ':'akami','ヘルシング':'hellsing','ウラヌス':'uranus','ヴァレリア':'valyria','カヨ':'kayo','ツキヤミ':'tsukiyami','ブラックムーン':'blackmoon','デスノート':'deathnote'};
+  function findGuildByText(text){ var tail=String(text||'').split(/\r?\n/).slice(-4).join('\n').toLowerCase(); for(var jp in JP){ if(tail.indexOf(jp.toLowerCase())!==-1) return JP[jp]; } for(var k in gs){ var g=gs[k]||{}, slug=String(g.slug||k.toLowerCase()); if(g.icon&&tail.indexOf(String(g.icon).toLowerCase())!==-1) return slug; if(tail.indexOf(k.toLowerCase())!==-1||tail.indexOf(slug)!==-1) return slug; } return ''; }
+  txt.addEventListener('input',function(){ if(!titleIn.value.trim()){ var t=extractTitle(txt.value); if(t) titleIn.value=t; } var g=findGuildByText(txt.value); if(g) selG.value=g; });
+  document.getElementById('btnNewForm').onclick=function(){ modal.classList.add('open'); txt.focus(); };
+  document.getElementById('cmpClose').onclick=function(){ modal.classList.remove('open'); };
+  modal.onclick=function(e){ if(e.target===modal) modal.classList.remove('open'); };
+  document.getElementById('cmpSave').onclick=function(){
+    var text=txt.value.trim(); if(!text){ document.getElementById('cmpMsg').textContent='الصق نص الاستمارة أولاً'; return; }
+    var slug=selG.value, type=selT.value||'other', title=titleIn.value.trim()||extractTitle(text)||'استمارة';
+    var gName=(T.general||'عام'), gIcon='❄️';
+    if(slug){ for(var k in gs){ var g=gs[k]||{}; if(String(g.slug||k.toLowerCase())===slug){ gName=k; gIcon=g.icon||'❄️'; break; } } }
+    var id='FRM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var form={ id:id, type:type, title:title, guild:slug||'general', guildName:gName, guildIcon:gIcon, by:'manual', date:new Date().toISOString(), status:'published', text:text, chars:text.length };
+    var arr=readLocal(); arr.unshift(form); writeLocal(arr); location.reload();
+  };
+  document.getElementById('btnExportForms').onclick=function(){ var arr=window.__FORMS_LOCAL__||readLocal(); if(!arr.length){ alert('لا توجد استمارات محلية جديدة'); return; } var blob=new Blob([JSON.stringify(arr,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='forms.json'; document.body.appendChild(a); a.click(); a.remove(); };
+  document.getElementById('btnClearLocal').onclick=function(){ if(confirm('حذف الاستمارات المحفوظة محلياً؟')){ localStorage.removeItem(KEY); location.reload(); } };
 })();
 </script>
 </body>

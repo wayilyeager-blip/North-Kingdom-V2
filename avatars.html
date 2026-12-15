@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة صور الأعضاء | مملكة نورث</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#050811;--card:#0B1424;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--silver:#C9D6E3;--text:#EDEDED;--muted:#8A9BB0;--border:rgba(123,224,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:30px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(5,8,17,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border)}
+.back-btn{color:var(--muted);text-decoration:none;font-size:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--border)}
+.top-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--brand-bright)}
+.north-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-soft);background:#07111C}
+.container{padding:16px;max-width:700px;margin:auto}
+.info-card{background:linear-gradient(145deg,#0E2238,#07111C);border:1px solid rgba(123,224,255,.22);border-radius:18px;padding:14px;margin-bottom:12px;font-size:12px;line-height:1.9;color:var(--brand-soft)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar select,.toolbar button{background:#0B1424;border:1px solid rgba(123,224,255,.25);color:var(--text);font-family:inherit;font-size:12px;border-radius:12px;padding:10px 12px;cursor:pointer}
+.toolbar button{background:rgba(0,212,255,.12);color:var(--brand-bright);font-weight:600}
+.guild-sec{margin-bottom:18px}
+.guild-title{font-size:15px;color:var(--brand-bright);margin-bottom:10px}
+.members-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.member-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:.25s}
+.member-card:hover{background:#142238;border-color:rgba(0,212,255,.4)}
+.avatar-wrap{position:relative}
+.avatar-box{width:64px;height:64px;border-radius:50%;background:#0E2238;border:2px solid var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:var(--brand-bright);overflow:hidden}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
+.cam{position:absolute;bottom:-4px;left:-4px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#7BE0FF);display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #C9D6E3}
+.member-name{font-size:13px;font-weight:600;color:#fff;text-align:center}
+.member-role{font-size:10px;color:var(--brand-soft)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px;padding:10px}
+.cmd-card{background:rgba(11,20,36,.7);border:1px solid var(--border);border-radius:16px;padding:12px;margin-top:16px;font-size:11px;color:var(--muted);line-height:1.8}
+.cmd-card code{display:block;direction:ltr;text-align:left;background:#050811;border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0;color:var(--brand-bright);word-break:break-all;font-size:11px}
+.cmd-card button{background:#0E2238;border:1px solid rgba(123,224,255,.35);color:#7BE0FF;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:11px;cursor:pointer}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#0B1424;border:1px solid rgba(0,212,255,.35);color:#D6F7FF;padding:10px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:4000}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="profile.html?name=%D9%88%D8%A7%D8%A6%D9%84" class="back-btn">⬅</a>
+  <div class="top-title">
+    <img src="logo.png" alt="" class="north-logo" onerror="this.style.display='none'">
+    <span>إدارة صور الأعضاء</span>
+  </div>
+  <div style="width:34px"></div>
+</header>
+<main class="container">
+  <section class="info-card">اضغط على أي عضو لاختيار صورته من معرض الجوال. الصورة تنضغط تلقائياً وتنحفظ على جهازك وتثبت بعد التحديث. لما تبي تظهر للجميع: نزّل avatars.json ثم شغّل أمر Termux الموجود بالأسفل.</section>
+  <div class="toolbar">
+    <select id="gFilter"></select>
+    <button id="btnDownload" type="button">⬇ تنزيل avatars.json</button>
+    <button id="btnClear" type="button">🧹 مسح المحلي</button>
+  </div>
+  <div id="guilds"></div>
+  <div class="cmd-card">
+    أمر الرفع للجميع في Termux:
+    <code id="cmdText">node tools/apply_avatars.js ~/storage/downloads/avatars.json</code>
+    <button id="btnCopyCmd" type="button">نسخ الأمر</button>
+  </div>
+</main>
+<input type="file" id="picker" accept="image/*" style="display:none">
+<div id="toast"></div>
+<script src="data.js?v=14"></script>
+<script src="avatars-store.js?v=14"></script>
+<script>
+(function(){
+  var D=window.NORTH_DATA||{}, gs=D.guilds||{};
+  var picker=document.getElementById('picker'), current=null;
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t.__tm); t.__tm=setTimeout(function(){ t.classList.remove('show'); },2200); }
+  function avatarHTML(m){ return m.avatar ? '<img src="'+m.avatar+'" alt="">' : (m.name||'?').charAt(0); }
+  function render(){
+    var gf=document.getElementById('gFilter').value, wrap=document.getElementById('guilds'); wrap.innerHTML='';
+    Object.keys(gs).forEach(function(k){
+      var g=gs[k]||{}, slug=String(g.slug||k.toLowerCase());
+      if(gf && slug!==gf) return;
+      var sec=document.createElement('section'); sec.className='guild-sec';
+      var h=document.createElement('h3'); h.className='guild-title'; h.textContent=(g.icon||'❄️')+' '+k; sec.appendChild(h);
+      var grid=document.createElement('div'); grid.className='members-grid';
+      var ms=g.members||[];
+      if(!ms.length){ var e=document.createElement('div'); e.className='empty'; e.textContent='لا يوجد أعضاء'; grid.appendChild(e); }
+      ms.forEach(function(m){
+        var card=document.createElement('div'); card.className='member-card';
+        card.innerHTML='<div class="avatar-wrap"><div class="avatar-box">'+avatarHTML(m)+'</div><span class="cam">📷</span></div><div class="member-name">'+m.name+'</div><div class="member-role">'+(m.role||'')+'</div>';
+        card.onclick=function(){ current={ name:m.name, el:card.querySelector('.avatar-box') }; picker.click(); };
+        grid.appendChild(card);
+      });
+      sec.appendChild(grid); wrap.appendChild(sec);
+    });
+  }
+  var f=document.getElementById('gFilter');
+  var o0=document.createElement('option'); o0.value=''; o0.textContent='كل النقابات'; f.appendChild(o0);
+  Object.keys(gs).forEach(function(k){ var g=gs[k]||{}; var o=document.createElement('option'); o.value=String(g.slug||k.toLowerCase()); o.textContent=(g.icon||'')+' '+k; f.appendChild(o); });
+  var qp=new URLSearchParams(location.search).get('g'); if(qp) f.value=qp;
+  f.onchange=render;
+  picker.onchange=function(){
+    var file=picker.files&&picker.files[0]; if(!file||!current) return;
+    window.__avatars.resizeFile(file,256,0.78).then(function(dataUrl){
+      window.__avatars.set(current.name,dataUrl);
+      var D2=window.NORTH_DATA||{},gs2=D2.guilds||{};
+      for(var k in gs2){ (gs2[k].members||[]).forEach(function(m){ if(m.name===current.name) m.avatar=dataUrl; }); }
+      if(current.el) current.el.innerHTML='<img src="'+dataUrl+'" alt="">';
+      toast('تم حفظ صورة '+current.name+' على جهازك');
+    }).catch(function(){ toast('تعذر قراءة الصورة'); });
+    picker.value='';
+  };
+  document.getElementById('btnDownload').onclick=function(){
+    if(!Object.keys(window.__avatars.all()).length){ toast('ما فيه صور محفوظة محلياً'); return; }
+    window.__avatars.downloadJson(); toast('تم تنزيل avatars.json إلى التنزيلات');
+  };
+  document.getElementById('btnClear').onclick=function(){ if(confirm('مسح الصور المحفوظة على هذا الجهاز؟')) window.__avatars.clearLocal(); };
+  document.getElementById('btnCopyCmd').onclick=function(){ var t=document.getElementById('cmdText').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('تم نسخ الأمر'); }); };
+  render();
+})();
+</script>
+</body>
+</html>
