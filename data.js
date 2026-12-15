@@ -267,10 +267,25 @@ window.NORTH_DATA = {
     "byType": {},
     "byGuild": {}
   },
-  "claims": [],
+  "claims": [
+    {
+      "id": "CLM-TEST-HLL2",
+      "formId": "FRM-TEST",
+      "guild": "valyria",
+      "guildName": "Valyria",
+      "member": "توجي",
+      "memberRaw": "توجي",
+      "amount": 50000,
+      "reason": "اختبار التحصيل",
+      "status": "pending",
+      "createdAt": "2026-12-15T14:55:55.646Z",
+      "paidAt": "",
+      "paidBy": ""
+    }
+  ],
   "claimStats": {
-    "total": 0,
-    "pending": 0,
+    "total": 1,
+    "pending": 1,
     "paid": 0,
     "rejected": 0
   },
