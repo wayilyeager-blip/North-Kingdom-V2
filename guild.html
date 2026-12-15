@@ -70,7 +70,23 @@
         .nav-item span { font-size: 20px; }
 
         @media (min-width: 768px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
-    </style>
+    
+/* ENHANCE_V2 */
+.rank-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.2;vertical-align:middle}
+.rank-lord{background:linear-gradient(135deg,#D4AF37,#f5e6a8);color:#08080a;box-shadow:0 4px 14px rgba(212,175,55,.5)}
+.rank-minister{background:rgba(212,175,55,.2);color:#D4AF37;border:1px solid rgba(212,175,55,.45)}
+.rank-moderator{background:rgba(212,175,55,.12);color:#D4AF37;border:1px solid rgba(212,175,55,.25)}
+.rank-member{background:rgba(255,255,255,.06);color:#EDEDED;border:1px solid rgba(255,255,255,.1)}
+#p-role.rank-lord{background:linear-gradient(135deg,#D4AF37,#f5e6a8)!important;color:#08080a!important;box-shadow:0 4px 14px rgba(212,175,55,.5);border:0}
+.account-card,.balance-card{transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .35s;will-change:transform}
+.account-card.tilting,.balance-card.tilting{box-shadow:0 18px 44px rgba(212,175,55,.18),0 10px 30px rgba(0,0,0,.6)}
+#royalParticles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#D4AF37,#8a6f1f);border-radius:50%;opacity:0;box-shadow:0 0 8px #D4AF37;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) scale(.4);opacity:0}12%{opacity:.6}88%{opacity:.6}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+.guild-seal{position:absolute;top:-8px;right:-8px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#8a6f1f);color:#08080a;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(212,175,55,.55);border:2px solid #f5e6a8;z-index:3;pointer-events:none}
+.gcard,.guild-card,.transaction-item{position:relative}
+
+</style>
 </head>
 <body>
     <div class="top-bar">
@@ -180,5 +196,106 @@
             });
         }
     </script>
+<!-- ENHANCE_V2 -->
+<script>
+
+(function(){
+  if (window.__ENHANCE_V2__) return;
+  window.__ENHANCE_V2__ = 1;
+  var D = window.NORTH_DATA || {};
+
+  window.__countUp = function(el, target, suffixHtml, dur){
+    if (!el) return;
+    dur = dur || 1300;
+    target = Number(target) || 0;
+    var start = performance.now();
+    function tick(now){
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(target * eased);
+      el.innerHTML = val.toLocaleString('en-US') + (suffixHtml || '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  window.__attachTilt = function(el){
+    if (!el || el.__tilt) return;
+    el.__tilt = 1;
+    var raf;
+    function move(e){
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function(){
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg)';
+      });
+    }
+    function leave(){
+      el.style.transform = '';
+      el.classList.remove('tilting');
+    }
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerenter', function(){ el.classList.add('tilting'); });
+    el.addEventListener('pointerleave', leave);
+    el.addEventListener('pointercancel', leave);
+  };
+
+  window.__rankBadge = function(role){
+    if (!role) return '';
+    var r = role.trim();
+    var L = {
+      '\u0627\u0644\u0644\u0648\u0631\u062f': ['\ud83d\udc51', 'rank-lord'],
+      '\u0648\u0632\u064a\u0631': ['\ud83c\udfdb\ufe0f', 'rank-minister'],
+      '\u0645\u0634\u0631\u0641': ['\ud83d\udee1\ufe0f', 'rank-moderator'],
+      '\u0639\u0636\u0648': ['\ud83c\udf96\ufe0f', 'rank-member']
+    };
+    var m = L[r] || ['\u2022', 'rank-member'];
+    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + r + '</span>';
+  };
+
+  window.__receiptId = function(){
+    var y = new Date().getFullYear();
+    var r = Math.random().toString(36).substring(2, 7).toUpperCase();
+    return 'NRTH-' + y + '-' + r;
+  };
+
+  window.__startRoyalParticles = function(){
+    if (document.getElementById('royalParticles')) return;
+    var c = document.createElement('div');
+    c.id = 'royalParticles';
+    document.body.appendChild(c);
+    var n = 14;
+    for (var i = 0; i < n; i++){
+      var p = document.createElement('div');
+      p.className = 'royal-particle';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (9 + Math.random() * 9) + 's';
+      p.style.animationDelay = (Math.random() * 9) + 's';
+      c.appendChild(p);
+    }
+  };
+})();
+
+(function(){
+  document.querySelectorAll('.gcard,.guild-card,[data-guild]').forEach(function(card){
+    if (card.querySelector('.guild-seal')) return;
+    var seal = document.createElement('div');
+    seal.className = 'guild-seal';
+    seal.textContent = '\ud83d\udc51';
+    card.appendChild(seal);
+  });
+  document.querySelectorAll('.transaction-item').forEach(function(item){
+    if (item.querySelector('.guild-seal')) return;
+    var seal = document.createElement('div');
+    seal.className = 'guild-seal';
+    seal.textContent = '\ud83d\udc51';
+    item.appendChild(seal);
+  });
+})();
+
+</script>
 </body>
 </html>
