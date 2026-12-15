@@ -251,5 +251,24 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 })();
 </script>
 
+<script data-marker="FEMALE_BADGE">
+(function(){
+  try{
+    var D=window.NORTH_DATA||{},gs=D.guilds||{};
+    document.querySelectorAll('#guilds-grid a.guild-card').forEach(function(a){
+      var href=a.getAttribute('href')||'';
+      var m=href.match(/g=([^&]+)/); if(!m) return;
+      var key=decodeURIComponent(m[1]); var g=gs[key]; if(!g) return;
+      if(g.femaleOnly){
+        a.style.borderColor='rgba(255,130,200,.4)';
+        var b=document.createElement('span');
+        b.textContent='\uD83D\uDD12 \u062e\u0627\u0635\u0629';
+        b.style.cssText='position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;color:#FFD6E8;background:rgba(255,130,200,.15);border:1px solid rgba(255,130,200,.4);padding:2px 8px;border-radius:8px;letter-spacing:.5px';
+        a.appendChild(b);
+      }
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
