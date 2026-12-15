@@ -1,4 +1,5 @@
 window.NORTH_DATA = {
+  bankName: "\u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0644\u0643\u064a",
   kingdom: "مملكة نورث",
   motto: "صقيع الشمال، وهيبة وجلال",
   lord: "لوفيالاندو",
@@ -7,7 +8,7 @@ window.NORTH_DATA = {
   botNumber: "966558421469",
   currency: "ريال",
   guilds: {
-    "Akami": {
+    "Akami": { slug: "akami",
       icon: "❄️",
       treasury: 12500000,
       members: [
@@ -16,7 +17,7 @@ window.NORTH_DATA = {
         { name: "Misa", role: "عضو", balance: 2150000, avatar: "", status: "نشط" }
       ]
     },
-    "Hellsing": {
+    "Hellsing": { slug: "hellsing",
       icon: "🩸",
       treasury: 83000000,
       members: [
@@ -24,9 +25,9 @@ window.NORTH_DATA = {
         { name: "Integra", role: "مشرف", balance: 4200000, avatar: "", status: "نشط" }
       ]
     },
-    "Uranus": { icon: "💠", treasury: 0, members: [] },
-    "Koji": { icon: "📖", treasury: 0, members: [] },
-    "Valyria": {
+    "Uranus": { slug: "uranus", icon: "💠", treasury: 0, members: [] },
+    "Koji": { slug: "koji", icon: "📖", treasury: 0, members: [] },
+    "Valyria": { slug: "valyria",
       icon: "🧭",
       treasury: 24180000,
       members: [
@@ -36,18 +37,22 @@ window.NORTH_DATA = {
         { name: "آرثر", role: "عضو", balance: 855000, avatar: "", status: "نشط" }
       ]
     },
-    "Kayo": {
+    "Kayo": { slug: "kayo",
       icon: "⚜️",
       treasury: 20780000,
       members: [
         { name: "ليفاي", role: "اللورد", balance: 20780000, avatar: "", status: "نشط" }
       ]
-    }
+    },
+    "Avalon": { slug: "avalon", icon: "\ud83d\udee1\ufe0f", treasury: 0, members: [] },
+    "Fenrir": { slug: "fenrir", icon: "\ud83d\udc3a", treasury: 0, members: [] },
+    "Draco": { slug: "draco", icon: "\ud83d\udc09", treasury: 0, members: [] },
+    "Odin": { slug: "odin", icon: "\u2694\ufe0f", treasury: 0, members: [] }
   },
   announcements: [
     { icon: "❄️", title: "تأسيس مملكة نورث", text: "أُعلن رسمياً عن تأسيس مملكة نورث تحت راية صقيع الشمال." },
     { icon: "♠️", title: "شعار المملكة", text: "اختار لورد مملكة الشمال لوفيالاندو شعار الثلج والبستوني رمزاً للهيبة والجلال." },
-    { icon: "🏦", title: "البنك المركزي", text: "إطلاق بوابة العرض المالي لمملكة نورث — للقراءة فقط." }
+    { icon: "🏦", title: "البنك الملكي", text: "إطلاق بوابة العرض المالي لمملكة نورث — للقراءة فقط." }
   ],
   operations: {
     "وائل": [
