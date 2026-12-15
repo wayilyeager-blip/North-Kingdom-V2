@@ -291,5 +291,5 @@ window.NORTH_DATA = {
   },
   "collectLocks": {},
   "weeklyCooldownDays": 7,
-  "collectApiUrl": "https://stood-delivered-innocent-slight.trycloudflare.com"
+  "collectApiUrl": "https://ministers-donna-uri-pour.trycloudflare.com"
 };
