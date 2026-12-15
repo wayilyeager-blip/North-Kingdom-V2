@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>&#1581;&#1587;&#1575;&#1576;&#1610; | &#1605;&#1605;&#1604;&#1603;&#1577; &#1606;&#1608;&#1585;&#1579;</title>
 <style>
@@ -119,6 +122,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 </nav>
 <div id="toast"></div>
 <script src="data.js"></script>
+<script src="public-filter.js"></script>
 <script>
 (function(){
   if(window.__NU__)return; window.__NU__=1;
@@ -195,5 +199,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 </script>
 <script data-marker="back-to-guild">(function(){try{var p=new URLSearchParams(location.search),g=p.get("g");if(!g)return;var a=document.querySelector(".back-btn");if(a)a.setAttribute("href","guild.html?g="+encodeURIComponent(g));}catch(e){}})();</script>
 <script src="royal-seal-snow.js"></script>
+<script src="profile-guard.js"></script>
 </body>
 </html>

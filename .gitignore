@@ -13,3 +13,9 @@ node_modules/
 auth_info_baileys/
 *.m4a
 *.ogg
+.private/
+logs/
+auth.json
+.env
+*.bak
+vault.json
