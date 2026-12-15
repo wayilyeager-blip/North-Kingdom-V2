@@ -474,5 +474,72 @@
 })();
 
 </script>
+<!-- NAV_FIX_V3 -->
+<script>
+
+(function(){
+  // NAV_FIX_V3
+  var D = window.NORTH_DATA || {};
+  var bot = D.botNumber || '966558421469';
+  var params = new URLSearchParams(location.search);
+  var currentName = params.get('name') || '\u0648\u0627\u0626\u0644';
+
+  function makeReceipt(){
+    var y = new Date().getFullYear();
+    var r = Math.random().toString(36).slice(2,7).toUpperCase();
+    return 'NRTH-' + y + '-' + r;
+  }
+  function openBot(action){
+    var msg = action + ': ' + currentName + ' \u2014 ' + makeReceipt();
+    window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+  window.__openBot = openBot;
+
+  function fixNav(){
+    var raw = document.querySelectorAll('.bottom-nav a');
+    var arr = [];
+    for (var i=0;i<raw.length;i++){
+      if (arr.indexOf(raw[i]) === -1) arr.push(raw[i]);
+    }
+    if (!arr.length) return;
+    if (arr[0]) { arr[0].setAttribute('href','index.html'); arr[0].onclick = null; }
+    if (arr[1]) { arr[1].setAttribute('href','guilds.html'); arr[1].onclick = null; }
+    if (arr[2]) {
+      arr[2].setAttribute('href','#');
+      arr[2].onclick = function(e){ e.preventDefault(); openBot('\u062a\u062d\u0648\u064a\u0644'); };
+    }
+    if (arr[3]) {
+      arr[3].setAttribute('href','profile.html?name=' + encodeURIComponent(currentName));
+      arr[3].onclick = null;
+    }
+
+    var path = location.pathname.split('/').pop() || 'index.html';
+    for (var j=0;j<arr.length;j++) arr[j].classList.remove('active');
+    if (path.indexOf('profile') !== -1 && arr[3]) arr[3].classList.add('active');
+    else if (path.indexOf('guild') !== -1 && arr[1]) arr[1].classList.add('active');
+    else if (arr[0]) arr[0].classList.add('active');
+  }
+
+  function fixActions(){
+    document.querySelectorAll('.actions-grid .action-btn').forEach(function(a){
+      var p = a.querySelector('p');
+      var label = p ? p.textContent.trim() : '\u062a\u062d\u0648\u064a\u0644';
+      a.setAttribute('href','#');
+      a.onclick = function(e){ e.preventDefault(); openBot(label); };
+    });
+    document.querySelectorAll('.quick-actions .action-btn').forEach(function(a){
+      var el = a.querySelector('.action-text');
+      var label = el ? el.textContent.trim() : '\u062a\u062d\u0648\u064a\u0644';
+      a.onclick = function(e){ e.preventDefault(); openBot(label); };
+    });
+  }
+
+  function run(){ fixNav(); fixActions(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  setTimeout(run, 300);
+})();
+
+</script>
 </body>
 </html>
