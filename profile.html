@@ -174,45 +174,38 @@
         </a>
     </div>
 
-    <script>
-        // 1. رابط البوت (ضع رقم البوت هنا)
-        const BOT_NUMBER = "966500000000"; // ⚠️ غير الرقم لرقم بوتك
-
-        // 2. قراءة اسم العضو
-        const urlParams = new URLSearchParams(window.location.search);
-        const memberName = decodeURIComponent(urlParams.get('name')) || 'غير معروف';
-
-        // 3. قاعدة البيانات التجريبية
-        const mockDB = {
-            'وائل': { role: 'وزير', guild: 'Valyria', balance: '5,878,000', img: '' },
-            'ميساكي': { role: 'اللورد', guild: 'Valyria', balance: '24,180,000', img: '' },
-            'Kira': { role: 'اللورد', guild: 'Akami', balance: '12,500,000', img: '' }
-        };
-
-        const data = mockDB[memberName] || { role: 'عضو', guild: 'غير محدد', balance: '0', img: '' };
-
-        document.getElementById('p-name').innerText = memberName;
-        document.getElementById('p-role').innerText = data.role;
-        document.getElementById('p-guild').innerText = data.guild;
-        document.getElementById('p-balance').innerHTML = `${data.balance} <span>🪙</span>`;
-
-        const avatarBox = document.getElementById('p-avatar');
-        if (data.img) {
-            avatarBox.innerHTML = `<img src="${data.img}" alt="${memberName}">`;
-        } else {
-            avatarBox.innerText = memberName.charAt(0);
-        }
-
-        // 4. دالة الأزرار السريعة (ترسل أمر للبوت)
-        function sendToBot(action) {
-            // نقوم بتجهيز رسالة جاهزة للبوت
-            const message = encodeURIComponent(`${action} [المبلغ] إلى [اسم المستلم]`);
-            const url = `https://wa.me/${BOT_NUMBER}?text=${message}`;
-            window.open(url, '_blank');
-        }
-    </script>
-<script src="data.js"></script>
-
+    <script src="data.js"></script>
+<script>
+(function(){
+  var D = window.NORTH_DATA || {};
+  var BOT_NUMBER = D.botNumber || "966558421469";
+  var urlParams = new URLSearchParams(window.location.search);
+  var memberName = urlParams.get('name') || '\u0648\u0627\u0626\u0644';
+  var data = { role: '\u0639\u0636\u0648', guild: '\u063a\u064a\u0631 \u0645\u062d\u062f\u062f', balance: '0', img: '' };
+  var gs = D.guilds || {};
+  for (var g in gs) {
+    var ms = gs[g].members || [];
+    for (var i=0;i<ms.length;i++) {
+      if (ms[i].name === memberName) {
+        data = { role: ms[i].role || '\u0639\u0636\u0648', guild: g, balance: (ms[i].balance||0).toLocaleString('en-US'), img: ms[i].avatar || '' };
+        break;
+      }
+    }
+  }
+  document.getElementById('p-name').innerText = memberName;
+  document.getElementById('p-role').innerText = data.role;
+  document.getElementById('p-guild').innerText = data.guild;
+  document.getElementById('p-balance').innerHTML = data.balance + ' <span>\ud83e\ude99</span>';
+  var avatarBox = document.getElementById('p-avatar');
+  if (data.img) { avatarBox.innerHTML = '<img src="'+data.img+'" alt="'+memberName+'">'; }
+  else { avatarBox.innerText = memberName.charAt(0); }
+  window.sendToBot = function(action){
+    var msg = action + ' [\u0627\u0644\u0645\u0628\u0644\u063a] \u0625\u0644\u0649 [\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u0644\u0645]';
+    var url = 'https://wa.me/' + BOT_NUMBER + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  };
+})();
+</script>
 <!-- VIP_CARD_INJECTED -->
 <script>
 (function(){
@@ -234,12 +227,13 @@
     }
   }
   var st = document.createElement('style');
-  st.textContent = "#vipBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:2000;background:linear-gradient(135deg,#D4AF37,#f5e6a8);color:#08080a;border:0;border-radius:999px;padding:12px 18px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(212,175,55,.35);cursor:pointer}#vipModal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}#vipModal.open{display:flex}.vip-box{background:#111114;border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:14px;max-width:92vw;max-height:92vh;overflow:auto;text-align:center}.vip-box canvas{max-width:100%;height:auto;border-radius:14px;display:block;margin:0 auto 12px}.vip-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.vip-actions button{border:0;border-radius:12px;padding:10px 16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;cursor:pointer}.vip-share{background:#D4AF37;color:#08080a}.vip-save{background:#1a1a1e;color:#D4AF37;border:1px solid #333!important}.vip-close{background:transparent;color:#8A8A93}";
+  st.textContent = "#vipBtn{display:block;width:100%;margin:0 0 24px;background:linear-gradient(135deg,#D4AF37,#f5e6a8);color:#08080a;border:0;border-radius:16px;padding:14px 18px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(212,175,55,.25);cursor:pointer;transition:0.3s}#vipBtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,175,55,.4)}#vipModal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}#vipModal.open{display:flex}.vip-box{background:#111114;border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:14px;max-width:92vw;max-height:92vh;overflow:auto;text-align:center}.vip-box canvas{max-width:100%;height:auto;border-radius:14px;display:block;margin:0 auto 12px}.vip-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.vip-actions button{border:0;border-radius:12px;padding:10px 16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;cursor:pointer}.vip-share{background:#D4AF37;color:#08080a}.vip-save{background:#1a1a1e;color:#D4AF37;border:1px solid #333!important}.vip-close{background:transparent;color:#8A8A93}";
   document.head.appendChild(st);
 
   var btn = document.createElement('button');
   btn.id = 'vipBtn'; btn.textContent = L.button;
-  document.body.appendChild(btn);
+  var ref = document.querySelector('.section-title');
+  if (ref && ref.parentNode) { ref.parentNode.insertBefore(btn, ref); } else { document.body.appendChild(btn); }
 
   var modal = document.createElement('div');
   modal.id = 'vipModal';
