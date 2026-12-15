@@ -291,5 +291,5 @@ window.NORTH_DATA = {
   },
   "collectLocks": {},
   "weeklyCooldownDays": 7,
-  "collectApiUrl": "https://lzcvc-37-107-59-39.free.pinggy.net"
+  "collectApiUrl": "https://stood-delivered-innocent-slight.trycloudflare.com"
 };
