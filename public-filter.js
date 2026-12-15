@@ -2,7 +2,7 @@
   try{ if(window.top!==window.self){ window.top.location=window.self.location; } }catch(e){}
   var D=window.NORTH_DATA||{}, gs=D.guilds||{}, gone=[];
   for(var k in gs){
-    if(gs[k] && (gs[k].hidden || gs[k].locked)){
+    if(gs[k] && gs[k].hidden){
       var ms=gs[k].members||[];
       for(var i=0;i<ms.length;i++) gone.push(ms[i].name);
       delete gs[k];
