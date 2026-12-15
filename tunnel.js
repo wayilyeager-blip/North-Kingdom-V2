@@ -27,7 +27,7 @@ function run(name, args) {
     const s = d.toString();
     process.stdout.write(s);
     if (found) return;
-    const m = s.match(/https:\/\/(?:[a-zA-Z0-9-]+\.)+(?:lhr\.life|localhost\.run|pinggy\.link|pinggy\.online)/);
+    const m = s.match(/https:\/\/(?:[a-zA-Z0-9-]+\.)+(?:lhr\.life|localhost\.run|pinggy\.link|pinggy\.online|pinggy-free\.link|pinggy\.net)/);
     if (m) {
       found = true;
       console.log('\nTUNNEL_URL=' + m[0]);

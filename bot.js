@@ -15,7 +15,7 @@ function startApiServer(){
   const srv=http.createServer((req,res)=>{
     res.setHeader('Access-Control-Allow-Origin','*');
     res.setHeader('Access-Control-Allow-Methods','POST, GET, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization, X-API-Token, bypass-tunnel-reminder');
+    res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization, X-API-Token, bypass-tunnel-reminder, X-Pinggy-No-Screen');
     if(req.method==='OPTIONS'){res.writeHead(204);res.end();return;}
     if(req.method==='POST' && req.url==='/api/collect'){
       let body='';req.on('data',c=>{body+=c;if(body.length>2048)req.destroy();});
