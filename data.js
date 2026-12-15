@@ -291,5 +291,5 @@ window.NORTH_DATA = {
   },
   "collectLocks": {},
   "weeklyCooldownDays": 7,
-  "collectApiUrl": "https://stood-delivered-innocent-slight.tunnel.invalid.com"
+  "collectApiUrl": "https://ministers-donna-uri-pour.tunnel.invalid.com"
 };
