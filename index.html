@@ -136,7 +136,7 @@
                 <span>الحساب الرئيسي</span>
                 <span>🪙</span>
             </div>
-            <div class="account-balance">
+            <div class="account-balance" id="account-balance">
                 <div class="skeleton" style="width: 150px; height: 40px;"></div>
             </div>
             <div class="account-number">**** **** **** 2026</div>
@@ -177,7 +177,7 @@
                         <p>بانتظار ربط البيانات</p>
                     </div>
                 </div>
-                <div class="skeleton" style="width: 60px;"></div>
+                <div class="trans-amount" id="kingdom-treasury-amount" style="color: var(--gold);">&#8212;</div>
             </div>
             <div class="transaction-item">
                 <div class="trans-left">
@@ -187,7 +187,7 @@
                         <p>بانتظار ربط البيانات</p>
                     </div>
                 </div>
-                <div class="skeleton" style="width: 60px;"></div>
+                <div class="trans-amount" id="guilds-treasury-amount" style="color: var(--gold);">&#8212;</div>
             </div>
         </div>
 
@@ -213,11 +213,53 @@
         </a>
     </div>
 
+    <script src="data.js"></script>
     <script>
         function showAlert(msg) {
             // يمكنك تغيير هذا لاحقاً إلى نافذة منبثقة جميلة (Toast)
             alert('🔔 ' + msg);
         }
     </script>
+<script>
+(function(){
+  var D = window.NORTH_DATA || {};
+  var fmt = function(n){ return (n||0).toLocaleString('en-US'); };
+  var cur = D.currency || '\u0631\u064a\u0627\u0644';
+  var bot = D.botNumber || '';
+  function goBot(action){
+    var msg = action + ': \u0648\u0627\u0626\u0644';
+    location.href = 'https://wa.me/' + bot + '?text=' + encodeURIComponent(msg);
+  }
+  window.goBot = goBot;
+
+  var balEl = document.getElementById('account-balance');
+  if (balEl) balEl.innerHTML = fmt(D.treasury) + ' <span>' + cur + '</span>';
+
+  var kt = document.getElementById('kingdom-treasury-amount');
+  if (kt) kt.textContent = fmt(D.treasury);
+
+  var gt = document.getElementById('guilds-treasury-amount');
+  if (gt){
+    var sum = 0, g = D.guilds || {};
+    for (var k in g) sum += (g[k].treasury || 0);
+    gt.textContent = fmt(sum);
+  }
+
+  var ps = document.querySelectorAll('.transaction-item .trans-details p');
+  if (ps.length >= 2){
+    ps[0].textContent = '\u062e\u0632\u064a\u0646\u0629 \u0627\u0644\u0645\u0645\u0644\u0643\u0629';
+    ps[1].textContent = '\u0645\u062c\u0645\u0648\u0639 \u0627\u0644\u0646\u0642\u0627\u0628\u0627\u062a';
+  }
+
+  var btns = document.querySelectorAll('.action-btn');
+  if (btns[0]) btns[0].onclick = function(){ goBot('\u062a\u062d\u0648\u064a\u0644'); };
+  if (btns[1]) btns[1].onclick = function(){ goBot('\u0625\u064a\u062f\u0627\u0639'); };
+
+  var navs = document.querySelectorAll('.bottom-nav .nav-item');
+  if (navs[1]) { navs[1].href = 'guilds.html'; navs[1].onclick = null; }
+  if (navs[2]) { navs[2].onclick = function(e){ e.preventDefault(); goBot('\u062a\u062d\u0648\u064a\u0644'); }; }
+  if (navs[3]) { navs[3].href = 'profile.html?name=' + encodeURIComponent('\u0648\u0627\u0626\u0644'); navs[3].onclick = null; }
+})();
+</script>
 </body>
 </html>
