@@ -17,14 +17,7 @@ window.NORTH_DATA = {
           "name": "Kira",
           "role": "اللورد",
           "balance": 12500000,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Light",
-          "role": "نائب",
-          "balance": 6400000,
-          "avatar": "",
+          "avatar": "avatars/kira.jpg",
           "status": "نشط"
         },
         {
@@ -72,7 +65,7 @@ window.NORTH_DATA = {
     "Valyria": {
       "slug": "valyria",
       "icon": "🧭",
-      "treasury": 24180000,
+      "treasury": 25000000,
       "members": [
         {
           "name": "ميساكي",
@@ -84,8 +77,8 @@ window.NORTH_DATA = {
         {
           "name": "وائل",
           "role": "وزير",
-          "balance": 5878000,
-          "avatar": "",
+          "balance": 6000000,
+          "avatar": "avatars/wael.jpg",
           "status": "نشط"
         },
         {
