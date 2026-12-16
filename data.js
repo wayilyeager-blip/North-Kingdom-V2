@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-LQ2EA",
+      "type": "other",
+      "title": "🚫 طرد مؤبد 🚫",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:40:26.733Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ 🚫 طرد مؤبد 🚫 ❳ `•` `‏`*\n*◈┆العضو 👤「」*\n*◈┆السبب ❓「」*\n*◈┆الرقم 🔢「」*\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*◈┆المسؤول ˼👨🏻‍✈️「」*\n> • نتمنى من الكل قراءة القوانين ‼️\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 334
+    },
+    {
       "id": "FRM-2026-0HTEI",
       "type": "other",
       "title": "⭕ طرد تأديبي ⭕",
@@ -378,16 +391,16 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 9,
-    "published": 9,
+    "attempts": 10,
+    "published": 10,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 8,
+      "other": 9,
       "bank_table": 1
     },
     "byGuild": {
-      "koji": 9
+      "koji": 10
     }
   },
   "claims": [
