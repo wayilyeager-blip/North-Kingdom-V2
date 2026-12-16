@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-UW2GZ",
+      "type": "discussion_end",
+      "title": "⌛ نهاية النقاش ⌛",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:40:51.708Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ ⌛ نهاية النقاش ⌛ ❳ `•` `‏`*\n\n⌬┊المركز الأول🥇「」 \n> • الجائِزة💰┊50K\n\n⌬┊المركز الثاني🥈「」 \n> • الجائِزة💰┊30K\n\n⌬┊المركز الثالث🥉「」 \n> • الجائِزة💰┊10K\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n⌬┊المُـقَــدِّمْ 🎙️「」 \n> • مكافأة المقدم 💰┊50K\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 404
+    },
+    {
       "id": "FRM-2026-UDUM4",
       "type": "discussion_question",
       "title": "📚 سؤال نقاشي 📚",
@@ -508,8 +521,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 19,
-    "published": 19,
+    "attempts": 20,
+    "published": 20,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -522,10 +535,11 @@ window.NORTH_DATA = {
       "quiz_end": 1,
       "sudden_question": 1,
       "question_end": 1,
-      "discussion_question": 1
+      "discussion_question": 1,
+      "discussion_end": 1
     },
     "byGuild": {
-      "koji": 19
+      "koji": 20
     }
   },
   "claims": [
