@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-74WZD",
+      "type": "question_end",
+      "title": "⌛ نهاية السؤال ⌛",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:46.860Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲⌛ نهاية السؤال ⌛❳ `•` `‏`*\n\n*`˼⋄˹`┆الإجابة ❓「」*\n\n*`˼⋄˹`┆الفائز 🥇「」*\n\n*`˼⋄˹`┆الجائِزة💰「」*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 263
+    },
+    {
       "id": "FRM-2026-P7LA7",
       "type": "sudden_question",
       "title": "💢 سؤال مفاجئ 💢",
@@ -482,8 +495,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 17,
-    "published": 17,
+    "attempts": 18,
+    "published": 18,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -494,10 +507,11 @@ window.NORTH_DATA = {
       "first_message": 1,
       "quiz_announce": 1,
       "quiz_end": 1,
-      "sudden_question": 1
+      "sudden_question": 1,
+      "question_end": 1
     },
     "byGuild": {
-      "koji": 17
+      "koji": 18
     }
   },
   "claims": [
