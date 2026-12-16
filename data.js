@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-0HTEI",
+      "type": "other",
+      "title": "⭕ طرد تأديبي ⭕",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:24.539Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ ⭕ طرد تأديبي ⭕ ❳ `•` `‏`*\n*◈┆العضو 👤「」*\n*◈┆السبب ❓「」*\n*◈┆الرقم 🔢「」*\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*◈┆المسؤول ˼👨🏻‍✈️「」*\n*◈┆المدة ⏳「」*\n> • نتمنى من الكل قراءة القوانين ‼️\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 348
+    },
+    {
       "id": "FRM-2026-VDVZM",
       "type": "other",
       "title": "🛑 حذف إنـذار 🛑",
@@ -365,16 +378,16 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 8,
-    "published": 8,
+    "attempts": 9,
+    "published": 9,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 7,
+      "other": 8,
       "bank_table": 1
     },
     "byGuild": {
-      "koji": 8
+      "koji": 9
     }
   },
   "claims": [
