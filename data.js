@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-UDUM4",
+      "type": "discussion_question",
+      "title": "📚 سؤال نقاشي 📚",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:49.572Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ 📚 سؤال نقاشي 📚 ❳ `•` `‏`*\n\n*◞❄︎ موضوع النقاش 💬◜*\n> ◈ هل ثنيان الأفضل؟، ولماذا هو الأفضل برأيك؟ \n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n⌬┊المُـقَــدِّمْ 🎙️「」\n⌬┊الأنِمي 🇯🇵「」\n⌬┊الجائِزة 💰「50k」\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 363
+    },
+    {
       "id": "FRM-2026-74WZD",
       "type": "question_end",
       "title": "⌛ نهاية السؤال ⌛",
@@ -495,8 +508,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 18,
-    "published": 18,
+    "attempts": 19,
+    "published": 19,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -508,10 +521,11 @@ window.NORTH_DATA = {
       "quiz_announce": 1,
       "quiz_end": 1,
       "sudden_question": 1,
-      "question_end": 1
+      "question_end": 1,
+      "discussion_question": 1
     },
     "byGuild": {
-      "koji": 18
+      "koji": 19
     }
   },
   "claims": [
