@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-9BRYS",
+      "type": "other",
+      "title": "⛔ إنـــــذار ⛔",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:40:19.762Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ ⛔ إنـــــذار ⛔ ❳ `•` `‏`*\n\n*◈┆العضو 👤「」*\n*◈┆السبب ❓「」*\n*◈┆عدد الإنذارات ⭕「」*\n> • مجموع الإنذارات الكلي. \n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*◈┆المسؤول ˼👨🏻‍✈️「」*\n> • نتمنى من الكل قراءة القوانين ‼️\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 370
+    },
+    {
       "id": "FRM-2026-OQG80",
       "type": "other",
       "title": "🪦 تصفية الأصنام🪦",
@@ -339,16 +352,16 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 6,
-    "published": 6,
+    "attempts": 7,
+    "published": 7,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 5,
+      "other": 6,
       "bank_table": 1
     },
     "byGuild": {
-      "koji": 6
+      "koji": 7
     }
   },
   "claims": [
