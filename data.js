@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-P7LA7",
+      "type": "sudden_question",
+      "title": "💢 سؤال مفاجئ 💢",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:44.629Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲💢 سؤال مفاجئ 💢❳ `•` `‏`*\n\n*◞⋄ السُؤَال╎❔*\n> •┆من هو أفضل كاتب بالتاريخ ؟ \n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*`˼⋄˹`┆المُقَدم 👤「」*\n*`˼⋄˹`┆المستوى 📊「متوسط」*\n*`˼⋄˹`┆الجائِزة 💰「10K」*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 353
+    },
+    {
       "id": "FRM-2026-PNR7I",
       "type": "quiz_end",
       "title": "⌛ نهاية للمسابقة ⌛",
@@ -469,8 +482,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 16,
-    "published": 16,
+    "attempts": 17,
+    "published": 17,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -480,10 +493,11 @@ window.NORTH_DATA = {
       "daily_interaction": 1,
       "first_message": 1,
       "quiz_announce": 1,
-      "quiz_end": 1
+      "quiz_end": 1,
+      "sudden_question": 1
     },
     "byGuild": {
-      "koji": 16
+      "koji": 17
     }
   },
   "claims": [
