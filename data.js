@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-BV7ZW",
+      "type": "event_results",
+      "title": "نتائج الفعالية 🎖️",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:41:01.002Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲  نتائج الفعالية 🎖️ ❳ `•` `‏`*\n\n⌬┊المركز الأول🥇「 𓏺 @」 \n> • الجائِزة💰┊25K\n\n⌬┊المركز الثاني🥈「 𓏺 @」 \n> • الجائِزة💰┊15K\n\n⌬┊المركز الثالث🥉「 𓏺 @」 \n> • الجائِزة💰┊10K\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n🎗️┊بقية المشتركين「 5K  」\n𝟏┊「 𓏺 @」\n𝟐┊「 𓏺 @」\n𝟑┊「 𓏺 @」\n𝟒┊「 𓏺 @」\n𝟓┊「 𓏺 @」\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n⌬┊المُـقَــدِّمْ 🎙️「 𓏺 @」 \n> • مكافأة المقدم 💰┊50K\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 540
+    },
+    {
       "id": "FRM-2026-MYJVA",
       "type": "event_announce",
       "title": "فـعـالـيـة الـقـلـاع  🏰",
@@ -560,8 +573,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 23,
-    "published": 23,
+    "attempts": 24,
+    "published": 24,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -576,10 +589,11 @@ window.NORTH_DATA = {
       "question_end": 1,
       "discussion_question": 1,
       "discussion_end": 1,
-      "event_announce": 3
+      "event_announce": 3,
+      "event_results": 1
     },
     "byGuild": {
-      "koji": 23
+      "koji": 24
     }
   },
   "claims": [
