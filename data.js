@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-PNR7I",
+      "type": "quiz_end",
+      "title": "⌛ نهاية للمسابقة ⌛",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:40:41.848Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲⌛ نهاية للمسابقة ⌛❳ `•` `‏`*\n\n*`˼⋄˹`┆المركز الأول🥇「」*\n> • الجائِزة 💰┆30K\n\n*`˼⋄˹`┆المركز الثاني🥈「」*\n> • الجائِزة 💰┆20K\n\n*`˼⋄˹`┆المركز الثالث🥉「」*\n> • الجائِزة 💰┆10K\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*`˼⋄˹`┆بقية المشاركين 🀄*\n‏•   *『 اللقب - @』*  |  K\n‏•   *『 اللقب - @』*  |  K\n‏•   *『 اللقب - @』*  |  K\n‏•   *『 اللقب - @』*  |  K\n‏•   *『 اللقب - @』*  |  K\n*⎔ ⋅ ┈─┅┆˼‏‏˹┆┅─┈ ⋅ ⎔*\n`˼⋄˹`┆مُقَـدم المُسَابَقة🎙️ *˼‏‏ اللقب @˹*「K」\n`˼⋄˹`┆حاسب النقاط📝  *˼‏‏اللقب - @˹*「20K」\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 641
+    },
+    {
       "id": "FRM-2026-LUHRS",
       "type": "quiz_announce",
       "title": "📯 إعلان مسابقة 📯",
@@ -456,8 +469,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 15,
-    "published": 15,
+    "attempts": 16,
+    "published": 16,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -466,10 +479,11 @@ window.NORTH_DATA = {
       "weekly_kings": 1,
       "daily_interaction": 1,
       "first_message": 1,
-      "quiz_announce": 1
+      "quiz_announce": 1,
+      "quiz_end": 1
     },
     "byGuild": {
-      "koji": 15
+      "koji": 16
     }
   },
   "claims": [
