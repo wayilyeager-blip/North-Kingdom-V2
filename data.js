@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-X2IEM",
+      "type": "other",
+      "title": "أسـتـمـارة الـمـشـتـركـيـن 🧑‍🧒‍🧒",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:41:05.452Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ أسـتـمـارة الـمـشـتـركـيـن 🧑‍🧒‍🧒 ❳ `•` `‏`*\n『𝟏』┊「 اللقب 𓏺📓📓📓📓📓」\n『𝟐』┊「 اللقب 𓏺📓📓📓📓📓」\n『𝟑』┊「 اللقب 𓏺 📓📓📓📓📓」\n『𝟒』┊「 اللقب 𓏺📓📓📓📓📓」\n『𝟓』┊「 اللقب 𓏺📓📓📓📓📓」\n『𝟔』┊「 اللقب 𓏺📓📓📓📓📓」\n『𝟕』┊「 اللقب 𓏺📓📓📓📓📓」\n『𝟖』┊「 اللقب 𓏺📓📓📓📓📓」\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n⌬┊المُـقَــدِّمْ 🎙️「」\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 492
+    },
+    {
       "id": "FRM-2026-D6ZTO",
       "type": "other",
       "title": "أسـتـمـارة الـمـشـتـركـيـن 🧑‍🧒‍🧒",
@@ -586,12 +599,12 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 25,
-    "published": 25,
+    "attempts": 26,
+    "published": 26,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 11,
+      "other": 12,
       "bank_table": 1,
       "weekly_kings": 1,
       "daily_interaction": 1,
@@ -606,7 +619,7 @@ window.NORTH_DATA = {
       "event_results": 1
     },
     "byGuild": {
-      "koji": 25
+      "koji": 26
     }
   },
   "claims": [
