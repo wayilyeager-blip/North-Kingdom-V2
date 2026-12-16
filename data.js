@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-DR169",
+      "type": "daily_interaction",
+      "title": "📊 التفاعل اليومي 📊",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:34.414Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ 📊 التفاعل اليومي 📊 ❳ `•` `‏`*\n\n*◈┆ المـركز الأول 🥇『』*\n> • مجموع الرسائل 📊 ┆\n> • الجائزة 💰┆\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n *◈┆ المـركز الثاني 🥈『』*\n> • مجموع الرسائل 📊┆ \n> • الجائزة 💰┆\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*◈┆ المـركز الثالث 🥉『』*\n> • مجموع الرسائل 📊┆ \n> • الجائزة 💰┆\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 462
+    },
+    {
       "id": "FRM-2026-041X9",
       "type": "weekly_kings",
       "title": "👑 ملوك الأسبوع 👑",
@@ -417,17 +430,18 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 12,
-    "published": 12,
+    "attempts": 13,
+    "published": 13,
     "failed": 0,
     "pending": 0,
     "byType": {
       "other": 10,
       "bank_table": 1,
-      "weekly_kings": 1
+      "weekly_kings": 1,
+      "daily_interaction": 1
     },
     "byGuild": {
-      "koji": 12
+      "koji": 13
     }
   },
   "claims": [
