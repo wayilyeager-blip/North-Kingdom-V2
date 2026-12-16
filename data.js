@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-N5OSY",
+      "type": "event_announce",
+      "title": "فـعـالـيـة الـقـلـوب 💞",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:40:54.129Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ فـعـالـيـة الـقـلـوب 💞 ❳ `•` `‏`*\n\n*◞❄︎ شرح الفعالية  💬◜*\n> ◈ يحصل جميع المشتركين على 6 قلوب بالوان مختلفة ، يجهل كل مشترك لون قلبه ، ومن تنتهي قلوبه يكشف لقبه ويقصى من الفعالية،  اخر 3 مشتركين ياخذون المراكز الأولى بالترتيب\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n⌬┊المُـقَــدِّمْ 🎙️「」\n⌬┊الوقت 🕰️「」\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 469
+    },
+    {
       "id": "FRM-2026-UW2GZ",
       "type": "discussion_end",
       "title": "⌛ نهاية النقاش ⌛",
@@ -521,8 +534,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 20,
-    "published": 20,
+    "attempts": 21,
+    "published": 21,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -536,10 +549,11 @@ window.NORTH_DATA = {
       "sudden_question": 1,
       "question_end": 1,
       "discussion_question": 1,
-      "discussion_end": 1
+      "discussion_end": 1,
+      "event_announce": 1
     },
     "byGuild": {
-      "koji": 20
+      "koji": 21
     }
   },
   "claims": [
