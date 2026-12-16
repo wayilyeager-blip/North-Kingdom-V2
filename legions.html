@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#050811;--card:#0B1424;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--text:#EDEDED;--muted:#8A9BB0;--border:rgba(123,224,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:80px}
+.top-bar{display:flex;justify-content:center;align-items:center;padding:16px;background:rgba(5,8,17,.92);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+.back-btn{position:absolute;right:16px;color:var(--muted);text-decoration:none;font-size:20px}
+.page-title{font-size:18px;font-weight:700;color:var(--brand-soft)}
+.container{padding:18px;max-width:620px;margin:auto}
+.subtitle{color:var(--muted);font-size:13px;text-align:center;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px 14px;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px}
+.card:hover{border-color:rgba(0,212,255,.45);transform:translateY(-3px)}
+.ic{font-size:34px}
+.nm{font-size:15px;font-weight:700;color:#fff;text-align:center}
+.tr{font-size:12px;color:var(--brand-soft)}
+.sub{font-size:10px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar"><a href="index.html" class="back-btn">&#11013;</a><div class="page-title" id="ttl"></div></div>
+<div class="container">
+  <p class="subtitle" id="sub"></p>
+  <div class="grid" id="grid"></div>
+</div>
+<script src="data.js?v=26"></script>
+<script>
+(function(){
+  var D=window.NORTH_DATA||{}, cur=D.currency||'';
+  document.getElementById('ttl').textContent='\u0627\u0644\u0641\u064a\u0627\u0644\u0642';
+  document.getElementById('sub').textContent='\u0641\u064a\u0627\u0644\u0642 \u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b \u2014 \u0645\u0648\u0627\u0642\u0639 \u062a\u062c\u0645\u0639 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u062d\u0633\u0628 \u0627\u0644\u0627\u0647\u062a\u0645\u0627\u0645';
+  var grid=document.getElementById('grid'), L=D.legions||{};
+  Object.keys(L).forEach(function(k){
+    var g=L[k]||{}, a=document.createElement('a');
+    a.href='division.html?type=legion&s='+encodeURIComponent(g.slug||k);
+    a.className='card';
+    a.innerHTML='<div class="ic">'+(g.icon||'\u2744\ufe0f')+'</div><div class="nm">'+k+'</div><div class="tr">'+Number(g.treasury||0).toLocaleString('en-US')+' '+(cur||'')+'</div><div class="sub">'+((g.members||[]).length)+' \u0639\u0636\u0648 \u2022 '+(g.desc||'')+'</div>';
+    grid.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
