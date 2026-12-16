@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Division</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#050811;--card:#0B1424;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--silver:#C9D6E3;--text:#EDEDED;--muted:#8A9BB0;--border:rgba(123,224,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:80px}
+.top-bar{display:flex;justify-content:center;align-items:center;padding:16px;background:rgba(5,8,17,.92);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+.back-btn{position:absolute;right:16px;color:var(--muted);text-decoration:none;font-size:20px}
+.page-title{font-size:18px;font-weight:700;color:var(--brand-soft)}
+.container{padding:18px;max-width:620px;margin:auto}
+.hero{background:linear-gradient(145deg,#0E2238,#07111C);border:1px solid rgba(123,224,255,.22);border-radius:20px;padding:20px;margin-bottom:16px}
+.section-title{font-size:15px;font-weight:700;color:#fff;margin:14px 0 10px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';display:block;width:3px;height:15px;background:var(--brand);border-radius:3px}
+.member{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid rgba(255,255,255,.05);text-decoration:none;color:inherit}
+.member:hover{background:#142238;border-radius:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#0E2238;border:1px solid #7BE0FF;display:flex;align-items:center;justify-content:center;color:#D6F7FF;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top-bar"><a href="index.html" class="back-btn">&#11013;</a><div class="page-title" id="ttl"></div></div>
+<div class="container">
+  <section class="hero" id="hero"></section>
+  <h3 class="section-title" id="memTitle"></h3>
+  <div id="members"></div>
+</div>
+<script src="data.js?v=26"></script>
+<script>
+(function(){
+  var D=window.NORTH_DATA||{}, cur=D.currency||'';
+  var p=new URLSearchParams(location.search), type=p.get('type')||'legion', slug=p.get('s')||'';
+  var src = type==='council' ? (D.councils||{}) : (D.legions||{});
+  var key=null,g=null;
+  Object.keys(src).forEach(function(k){ var o=src[k]||{}; if(String(o.slug||'').toLowerCase()===String(slug).toLowerCase()){ key=k; g=o; } });
+  var ttl=document.getElementById('ttl'), hero=document.getElementById('hero'), members=document.getElementById('members'), mt=document.getElementById('memTitle');
+  if(!g){
+    ttl.textContent='\u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f';
+    hero.innerHTML='<div style="text-align:center;color:#8A9BB0;padding:30px">\u0627\u0644\u0642\u0633\u0645 \u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f</div>';
+    mt.style.display='none';
+    return;
+  }
+  ttl.textContent=key;
+  hero.innerHTML='<div style="font-size:44px;text-align:center;margin-bottom:8px">'+(g.icon||'\u2744\ufe0f')+'</div><div style="text-align:center;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px">'+key+'</div><div style="text-align:center;font-size:12px;color:#8A9BB0;line-height:1.8;margin-bottom:12px">'+(g.desc||'')+'</div><div style="display:flex;justify-content:center;gap:14px;font-size:12px;color:#7BE0FF"><span>\u0627\u0644\u062e\u0632\u064a\u0646\u0629: '+Number(g.treasury||0).toLocaleString('en-US')+' '+(cur||'')+'</span><span>\u0627\u0644\u0623\u0639\u0636\u0627\u0621: '+((g.members||[]).length)+'</span></div>';
+  mt.textContent='\u0627\u0644\u0623\u0639\u0636\u0627\u0621';
+  var ms=g.members||[];
+  if(!ms.length){ members.innerHTML='<div style="text-align:center;color:#8A9BB0;padding:18px">\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0639\u0636\u0627\u0621 \u062d\u0627\u0644\u064a\u0627\u064b</div>'; return; }
+  ms.forEach(function(m){
+    var a=document.createElement('a'); a.className='member'; a.href='profile.html?name='+encodeURIComponent(m.name||'');
+    a.innerHTML='<div style="display:flex;align-items:center;gap:10px"><div class="avatar">'+((m.name||'?').charAt(0))+'</div><div><div style="font-size:13px;font-weight:600;color:#fff">'+(m.name||'')+'</div><div style="font-size:10px;color:#8A9BB0">'+(m.role||'\u0639\u0636\u0648')+'</div></div></div><div style="font-size:12px;font-weight:700;color:#7BE0FF">'+Number(m.balance||0).toLocaleString('en-US')+' '+(cur||'')+'</div>';
+    members.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
