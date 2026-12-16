@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-MYJVA",
+      "type": "event_announce",
+      "title": "فـعـالـيـة الـقـلـاع  🏰",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:58.789Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ فـعـالـيـة الـقـلـاع  🏰 ❳ `•` `‏`*\n\n*◞❄︎ شرح الفعالية  💬◜*\n> ◈ للفعالية 4 افرقة ، لكل فريق 3  مشتركين على الاقل ، كل فريق يحصل على نقطتين متتالية يسقط قلعة من الفريق الاخر (من اختياره) واول فريق تنتهي قلاعه يقصى من الفعالية ، الفريق الاخير يحصل جميع اعضائه على المركز الاول\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n⌬┊المُـقَــدِّمْ 🎙️「」\n⌬┊الوقت 🕰️「」\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 518
+    },
+    {
       "id": "FRM-2026-PSTMI",
       "type": "event_announce",
       "title": "فـعـالـيـة ديـث نوت 📓",
@@ -547,8 +560,8 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 22,
-    "published": 22,
+    "attempts": 23,
+    "published": 23,
     "failed": 0,
     "pending": 0,
     "byType": {
@@ -563,10 +576,10 @@ window.NORTH_DATA = {
       "question_end": 1,
       "discussion_question": 1,
       "discussion_end": 1,
-      "event_announce": 2
+      "event_announce": 3
     },
     "byGuild": {
-      "koji": 22
+      "koji": 23
     }
   },
   "claims": [
