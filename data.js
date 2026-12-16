@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-A21DX",
+      "type": "other",
+      "title": "🀄 خروج مؤقت 🀄",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:28.984Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ 🀄 خروج مؤقت 🀄 ❳ `•` `‏`*\n*◈┆العضو 👤「」*\n*◈┆مدة الخروج ⏱️「」*\n*◈┆سبب الخروج ❓「」*\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n> • سيتم حذف لقبك في حال تأخرت عن المدة المحددة للخروج. \n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 343
+    },
+    {
       "id": "FRM-2026-LQ2EA",
       "type": "other",
       "title": "🚫 طرد مؤبد 🚫",
@@ -391,16 +404,16 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 10,
-    "published": 10,
+    "attempts": 11,
+    "published": 11,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 9,
+      "other": 10,
       "bank_table": 1
     },
     "byGuild": {
-      "koji": 10
+      "koji": 11
     }
   },
   "claims": [
