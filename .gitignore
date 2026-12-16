@@ -19,3 +19,13 @@ auth.json
 .env
 *.bak
 vault.json
+
+# Private bot & tools (local only)
+bot.js
+tunnel.js
+start.sh
+tools/
+package.json
+package-lock.json
+logs/
+backups/
