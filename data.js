@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-DGPGH",
+      "type": "bank_table",
+      "title": "🏦 بنك البيلي 🏦",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-16T06:40:14.148Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ 🏦 بنك البيلي 🏦 ❳ `•` `‏`*\n\nتم تحديث جدول البيلي الخاص بالنقابة يمكنك رؤية عدد البيلي خاصتك بـ دخول الرابط التالي \n\n*⌬ ┊جدول البنك 🏦 :-*\n•‏「 https://2u.pw 」\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*◞✠ ملاحظات┊⚠️◜*\n◦ إذا كان يوجد خطأ تواصل معي.\n◦ يتم تحديث الجدول كل فترة.\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 439
+    },
+    {
       "id": "FRM-2026-IM9VL",
       "type": "other",
       "title": "استمارة",
@@ -313,15 +326,16 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 4,
-    "published": 4,
+    "attempts": 5,
+    "published": 5,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 4
+      "other": 4,
+      "bank_table": 1
     },
     "byGuild": {
-      "koji": 4
+      "koji": 5
     }
   },
   "claims": [
