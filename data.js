@@ -260,6 +260,19 @@ window.NORTH_DATA = {
   ],
   "forms": [
     {
+      "id": "FRM-2026-IM9VL",
+      "type": "other",
+      "title": "استمارة",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "admin",
+      "date": "2026-12-16T06:40:11.476Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n\n*◈┆يُؤسفنا أن نُعلِن عَن تنازل :-*\n\n• *◞اللقب @◜*\n*◈┆من منصب ⥍ ❲ ❳*\n\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n> نُعبر عن خالص شكرنا وتقديرنا لجهوده الدؤوبة في دعم النقابة، فقد كان دائمًا ركيزة أساسية وسندًا لا غنى عنه ♥️\n\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 376
+    },
+    {
       "id": "FRM-2026-5XCXV",
       "type": "other",
       "title": "✨ تــرقــيــة ✨",
@@ -300,15 +313,15 @@ window.NORTH_DATA = {
     }
   ],
   "formStats": {
-    "attempts": 3,
-    "published": 3,
+    "attempts": 4,
+    "published": 4,
     "failed": 0,
     "pending": 0,
     "byType": {
-      "other": 3
+      "other": 4
     },
     "byGuild": {
-      "koji": 3
+      "koji": 4
     }
   },
   "claims": [
