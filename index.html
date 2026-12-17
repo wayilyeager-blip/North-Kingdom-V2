@@ -412,11 +412,12 @@ body{
 (function(){
   var D = window.NORTH_DATA || {};
   var currency = D.currency || "بيلي ¥";
-  var bot = D.botNumber || "966557113899";
+  var bot = D.botNumber || "";
 
   function fmt(n){ return Number(n || 0).toLocaleString("en-US"); }
 
   function openBot(action){
+    if(!bot){ if(window.__toast) window.__toast("رقم البوت غير متاح حالياً"); else alert("رقم البوت غير متاح حالياً"); return; }
     var msg = action + ": نورث — " + window.__receiptId();
     window.open("https://wa.me/" + bot + "?text=" + encodeURIComponent(msg), "_blank");
   }
