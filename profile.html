@@ -138,7 +138,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   window.__toast=function(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t);}t.textContent=m;t.classList.add("show");clearTimeout(t.__tm);t.__tm=setTimeout(function(){t.classList.remove("show");},2200);};
 })();
 (function(){
-  var D=window.NORTH_DATA||{},cur=D.currency||"\u0631\u064a\u0627\u0644",bot=D.botNumber||"966558421469";
+  var D=window.NORTH_DATA||{},cur=D.currency||"\u0628\u064a\u0644\u064a \u00a5",bot=D.botNumber||"966557113899";
   var name=new URLSearchParams(location.search).get("name")||"\u0646\u0648\u0631\u062b";
   var member=null,gName="",gIcon="",gs=D.guilds||{};
   for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){member=ms[i];gName=g;gIcon=gs[g].icon||"";break;}}if(member)break;}
@@ -191,7 +191,7 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
     c.fillStyle="#EDEDED";c.font='700 68px "IBM Plex Sans Arabic",sans-serif';c.fillText(prof.name,W/2,695);
     var rw=c.measureText(prof.role).width+64;rr(c,W/2-rw/2,738,rw,52,26);c.fillStyle="rgba(0,212,255,.14)";c.fill();c.fillStyle="#7BE0FF";c.fillText(prof.role,W/2,765);
     c.fillStyle="#8A9BB0";c.font='500 28px "IBM Plex Sans Arabic",sans-serif';c.fillText("\u0627\u0644\u0646\u0642\u0627\u0628\u0629 \u2022 "+(prof.icon||"")+" "+(prof.guild||"-"),W/2,842);
-    c.font='500 24px "IBM Plex Sans Arabic",sans-serif';c.fillText("\u0627\u0644\u0631\u0635\u064a\u062f",W/2,915);c.fillStyle="#7BE0FF";c.font='700 66px "IBM Plex Sans Arabic",sans-serif';c.fillText(Number(prof.balance||0).toLocaleString("en-US")+" "+(D.currency||"\u0631\u064a\u0627\u0644"),W/2,985);
+    c.font='500 24px "IBM Plex Sans Arabic",sans-serif';c.fillText("\u0627\u0644\u0631\u0635\u064a\u062f",W/2,915);c.fillStyle="#7BE0FF";c.font='700 66px "IBM Plex Sans Arabic",sans-serif';c.fillText(Number(prof.balance||0).toLocaleString("en-US")+" "+(D.currency||"\u0628\u064a\u0644\u064a \u00a5"),W/2,985);
     c.strokeStyle="rgba(201,214,227,.22)";c.beginPath();c.moveTo(220,1048);c.lineTo(W-220,1048);c.stroke();
     c.fillStyle="#C9D6E3";c.font='500 25px "IBM Plex Sans Arabic",sans-serif';c.fillText("\u0631\u0642\u0645 \u0627\u0644\u0639\u0636\u0648\u064a\u0629: "+window.__memberId(prof.name),W/2,1105);c.fillText("\u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0635\u062f\u0627\u0631: "+new Date().toLocaleDateString("en-GB"),W/2,1150);
     c.fillStyle="#7BE0FF";c.font='600 24px "IBM Plex Sans Arabic",sans-serif';c.fillText("\u0639\u0636\u0648\u064a\u0629 \u0645\u0639\u062a\u0645\u062f\u0629 \u2022 \u0644\u0644\u0639\u0631\u0636 \u0641\u0642\u0637",W/2,1218);

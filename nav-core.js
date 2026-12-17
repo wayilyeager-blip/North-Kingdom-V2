@@ -1,6 +1,6 @@
 (function(){
   var D=window.NORTH_DATA||{};
-  var bot=D.botNumber||'966558421469';
+  var bot=D.botNumber||'966557113899';
   var params=new URLSearchParams(location.search);
   var currentName=params.get('name')||'\u0646\u0648\u0631\u062b';
   function receipt(){var y=new Date().getFullYear();var r=Math.random().toString(36).slice(2,7).toUpperCase();return 'NRTH-'+y+'-'+r;}
