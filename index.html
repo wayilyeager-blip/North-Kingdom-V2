@@ -302,15 +302,16 @@ body{
 </main>
 
 <nav class="bottom-nav">
-  <a href="index.html" class="nav-item active"><span>🏠</span>الرئيسية</a>
-  <a href="guilds.html" class="nav-item"><span>🏦</span>الخزائن</a>
-  <a href="#" class="nav-item" data-action="تحويل"><span>💸</span>التحويلات</a>
-  <a href="profile.html?name=وائل" class="nav-item"><span>👤</span>حسابي</a>
+  <a href="index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
+  <a href="guilds.html" class="nav-item" data-nav="guilds"><span>🏦</span>الخزائن</a>
+  <a href="forms.html" class="nav-item" data-nav="forms"><span>📜</span>الاستمارات</a>
+  <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
+  <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
 </nav>
 
 <div id="toast"></div>
 
-<script src="data.js?v=26"></script>
+<script src="data.js?v=27"></script>
 <script src="avatars-store.js?v=14"></script>
 <script src="public-filter.js?v=14"></script>
 <script>
@@ -416,7 +417,7 @@ body{
   function fmt(n){ return Number(n || 0).toLocaleString("en-US"); }
 
   function openBot(action){
-    var msg = action + ": وائل — " + window.__receiptId();
+    var msg = action + ": نورث — " + window.__receiptId();
     window.open("https://wa.me/" + bot + "?text=" + encodeURIComponent(msg), "_blank");
   }
 
@@ -494,7 +495,6 @@ body{
 })();
 </script>
 <script src="royal-seal-snow.js"></script>
-<script src="forms-nav.js?v=14"></script>
-<script src="north-sections.js?v=26"></script>
+<script src="nav-core.js?v=27"></script>
 </body>
 </html>

@@ -116,13 +116,14 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   <div class="ops-list" id="ops-list"></div>
 </main>
 <nav class="bottom-nav">
-  <a href="index.html" class="nav-item"><span>&#127968;</span>&#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;</a>
-  <a href="guilds.html" class="nav-item"><span>&#127974;</span>&#1575;&#1604;&#1582;&#1586;&#1575;&#1574;&#1606;</a>
-  <a href="#" class="nav-item" data-action="&#1578;&#1581;&#1608;&#1610;&#1604;"><span>&#128184;</span>&#1575;&#1604;&#1578;&#1581;&#1608;&#1610;&#1604;&#1575;&#1578;</a>
-  <a href="profile.html?name=%D9%88%D8%A7%D8%A6%D9%84" class="nav-item active"><span>&#128100;</span>&#1581;&#1587;&#1575;&#1576;&#1610;</a>
+  <a href="index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
+  <a href="guilds.html" class="nav-item" data-nav="guilds"><span>🏦</span>الخزائن</a>
+  <a href="forms.html" class="nav-item" data-nav="forms"><span>📜</span>الاستمارات</a>
+  <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
+  <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
 </nav>
 <div id="toast"></div>
-<script src="data.js?v=26"></script>
+<script src="data.js?v=27"></script>
 <script src="avatars-store.js?v=14"></script>
 <script src="public-filter.js?v=14"></script>
 <script>
@@ -138,7 +139,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 })();
 (function(){
   var D=window.NORTH_DATA||{},cur=D.currency||"\u0631\u064a\u0627\u0644",bot=D.botNumber||"966558421469";
-  var name=new URLSearchParams(location.search).get("name")||"\u0648\u0627\u0626\u0644";
+  var name=new URLSearchParams(location.search).get("name")||"\u0646\u0648\u0631\u062b";
   var member=null,gName="",gIcon="",gs=D.guilds||{};
   for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){member=ms[i];gName=g;gIcon=gs[g].icon||"";break;}}if(member)break;}
   function fmt(n){return Number(n||0).toLocaleString("en-US");}
@@ -160,7 +161,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 </script>
 <script>
 (function(){
-  var D=window.NORTH_DATA||{},name=new URLSearchParams(location.search).get("name")||"\u0648\u0627\u0626\u0644",prof={name:name,role:"\u0639\u0636\u0648",balance:0,guild:"",icon:""},gs=D.guilds||{};
+  var D=window.NORTH_DATA||{},name=new URLSearchParams(location.search).get("name")||"\u0646\u0648\u0631\u062b",prof={name:name,role:"\u0639\u0636\u0648",balance:0,guild:"",icon:""},gs=D.guilds||{};
   for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){prof={name:ms[i].name,role:ms[i].role||"\u0639\u0636\u0648",balance:ms[i].balance||0,guild:g,icon:gs[g].icon||""};break;}}}
   var btn=document.getElementById("vipBtn");if(!btn)return;
   var m=document.createElement("div");m.id="vipModal";m.innerHTML='<div class="vip-box"><canvas id="vipCanvas" width="1080" height="1350"></canvas><div class="vip-actions"><button class="vip-share">\u0645\u0634\u0627\u0631\u0643\u0629</button><button class="vip-save">\u062d\u0641\u0638 \u0627\u0644\u0635\u0648\u0631\u0629</button><button class="vip-close">\u0625\u063a\u0644\u0627\u0642</button></div></div>';document.body.appendChild(m);
@@ -207,12 +208,11 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
 <script data-marker="back-to-guild">(function(){try{var p=new URLSearchParams(location.search),g=p.get("g");if(!g)return;var a=document.querySelector(".back-btn");if(a)a.setAttribute("href","guild.html?g="+encodeURIComponent(g));}catch(e){}})();</script>
 <script src="royal-seal-snow.js"></script>
 <script src="profile-guard.js"></script>
-<script src="forms-nav.js?v=14"></script>
 <script data-marker="AVATAR_PICKER_PATCH">
 (function(){
   function init(){
     var box=document.getElementById('p-avatar'); if(!box) return;
-    var name=new URLSearchParams(location.search).get('name')||'وائل';
+    var name=new URLSearchParams(location.search).get('name')|| 'نورث';
     var file=document.getElementById('avatarFile');
     if(!file){ file=document.createElement('input'); file.type='file'; file.accept='image/*'; file.id='avatarFile'; file.style.display='none'; document.body.appendChild(file); }
     box.style.position='relative'; box.style.cursor='pointer';
@@ -241,5 +241,6 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
+<script src="nav-core.js?v=27"></script>
 </body>
 </html>
