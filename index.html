@@ -235,6 +235,43 @@ body{
   .brand-text h1{font-size:14px}
   .account-balance{font-size:30px}
 }
+/* NORTH CARD V2 */
+.account-card{aspect-ratio:1.586/1;min-height:205px;max-width:460px;margin:0 auto 18px;padding:16px 18px;border-radius:20px;
+  background:linear-gradient(135deg,#1A2E4A 0%,#0D1F36 42%,#07111C 100%);
+  border:1px solid rgba(123,224,255,.38);
+  box-shadow:0 16px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.10);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+}
+.account-card::before{content:'';position:absolute;inset:0;height:auto;
+  background:linear-gradient(115deg,transparent 32%,rgba(214,247,255,.06) 44%,rgba(214,247,255,.18) 50%,rgba(214,247,255,.06) 56%,transparent 68%);
+  transform:translateX(-70%);animation:cardShine 7s ease-in-out infinite;pointer-events:none;z-index:0;
+}
+@keyframes cardShine{0%,55%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.account-card::after{content:'';position:absolute;inset:0;width:auto;height:220px;border-radius:0;top:0;left:0;
+  background:radial-gradient(circle at 88% 12%,rgba(0,212,255,.20),transparent 42%),radial-gradient(circle at 8% 92%,rgba(201,214,227,.12),transparent 46%);
+  pointer-events:none;z-index:0;
+}
+.account-card>*:not(.north-seal){position:relative;z-index:1}
+.card-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-brand{display:flex;align-items:center;gap:6px}
+.card-emblem{font-size:14px;letter-spacing:1px;filter:drop-shadow(0 0 6px rgba(0,212,255,.5))}
+.card-bank{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#D6F7FF;text-transform:uppercase}
+.card-type{font-size:10px;color:#7BE0FF;font-weight:600;background:rgba(0,212,255,.10);border:1px solid rgba(123,224,255,.3);padding:2px 8px;border-radius:8px}
+.card-mid{align-items:center}
+.card-chip{width:40px;height:30px}
+.card-chip svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.card-wifi{color:#C9D6E3;opacity:.85}
+.card-number{font-family:'Courier New',monospace;font-size:15px;letter-spacing:2.5px;color:#D6F7FF;font-weight:700;direction:ltr;text-align:left;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.card-bottom{align-items:flex-end}
+.card-field{display:flex;flex-direction:column;gap:1px}
+.card-field-end{text-align:left}
+.card-label{font-size:8px;letter-spacing:1px;color:#8A9BB0}
+.card-value{font-size:12px;font-weight:600;color:#EDEDED;letter-spacing:.5px}
+.card-balance{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+.account-balance{font-size:24px;font-weight:700;color:#D6F7FF;line-height:1.1;margin:0;direction:ltr}
+.account-balance span{font-size:11px;color:#7BE0FF;font-weight:500}
+.account-card .north-seal{opacity:.20;width:120px;height:120px;margin:-60px 0 0 -60px;left:auto;right:8px;top:auto;bottom:8px}
+
 </style>
 </head>
 <body>
@@ -260,16 +297,42 @@ body{
 <main class="container">
 
   <section class="account-card" id="hero-card">
-    <div class="seal">❄️</div>
-    <div class="account-type">
-      <span>خزينة المملكة المركزية</span>
-      <span class="emblem">❄️♠️</span>
+    <div class="card-row card-top">
+      <div class="card-brand">
+        <span class="card-emblem">❄️♠️</span>
+        <span class="card-bank">NORTH KINGDOM</span>
+      </div>
+      <span class="card-type">خزينة المملكة</span>
     </div>
-    <div class="account-balance" id="account-balance">0</div>
-    <div class="lore-line">صقيع الشمال، وهيبة وجلال — لورد مملكة الشمال: <strong>لوفيالاندو</strong></div>
-    <div class="account-footer">
-      <span>NORTH KINGDOM</span>
-      <span>**** **** **** 2026</span>
+    <div class="card-row card-mid">
+      <div class="card-chip">
+        <svg viewBox="0 0 44 32" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="chipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F7FC"/><stop offset="0.5" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA3BA"/></linearGradient></defs>
+          <rect x="1" y="1" width="42" height="30" rx="6" fill="url(#chipG)" stroke="#6E8299" stroke-width="1"/>
+          <path d="M14 1 V31 M30 1 V31 M1 11 H43 M1 21 H43" stroke="#7C90A6" stroke-width="0.8" fill="none" opacity="0.75"/>
+          <rect x="14" y="11" width="16" height="10" rx="2" fill="none" stroke="#7C90A6" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <svg class="card-wifi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M7 8.5a7.5 7.5 0 0 1 0 7"/>
+        <path d="M10.5 6.5a11 11 0 0 1 0 11"/>
+        <path d="M14 4.5a15 15 0 0 1 0 15"/>
+      </svg>
+    </div>
+    <div class="card-number">•••• •••• •••• 2026</div>
+    <div class="card-row card-bottom">
+      <div class="card-field">
+        <span class="card-label">حامل البطاقة</span>
+        <span class="card-value">وائل (هاري)</span>
+      </div>
+      <div class="card-field card-field-end">
+        <span class="card-label">الصلاحية</span>
+        <span class="card-value">12/28</span>
+      </div>
+    </div>
+    <div class="card-balance">
+      <span class="card-label">الرصيد</span>
+      <div class="account-balance" id="account-balance">0</div>
     </div>
   </section>
 
@@ -284,11 +347,6 @@ body{
     <div class="stat"><b id="stat-guilds">0</b><small>نقابة مسجلة</small></div>
     <div class="stat"><b id="stat-members">0</b><small>عضو مسجل</small></div>
     <div class="stat"><b id="stat-guild-total">0</b><small>خزائن النقابات</small></div>
-  </section>
-
-  <section class="panel">
-    <h3 class="section-title">المراسيم الملكية</h3>
-    <div id="announcements"></div>
   </section>
 
   <section class="panel">
@@ -446,16 +504,6 @@ body{
   if (sm) sm.textContent = membersTotal;
   var sgt = document.getElementById("stat-guild-total");
   if (sgt) window.__countUp(sgt, guildTotal, "");
-
-  var annEl = document.getElementById("announcements");
-  if (annEl){
-    (D.announcements || []).forEach(function(a){
-      var d = document.createElement("div");
-      d.className = "announce";
-      d.innerHTML = '<div class="announce-icon">' + (a.icon || "❄️") + '</div><div><h4>' + a.title + '</h4><p>' + a.text + '</p></div>';
-      annEl.appendChild(d);
-    });
-  }
 
   var ops = [];
   var allOps = D.operations || {};
