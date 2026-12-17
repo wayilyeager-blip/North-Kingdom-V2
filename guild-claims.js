@@ -114,5 +114,6 @@
       if(btn){ btn.disabled=false; btn.textContent='\u{1F4B0} \u062a\u062d\u0635\u064a\u0644 \u0627\u0644\u062c\u0645\u064a\u0639'; }
     }
   }
-  renderAll();
+  /* Deferred: claims/collect UI disabled until feature is activated */
+  /* renderAll(); */
 })();
