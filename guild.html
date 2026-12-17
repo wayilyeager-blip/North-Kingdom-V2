@@ -63,6 +63,35 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 .guild-seal{position:absolute;top:-8px;left:-8px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#0E3A4F);color:#D6F7FF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,212,255,.5);border:2px solid #C9D6E3;z-index:3;pointer-events:none}
 .gcard,.guild-card,.transaction-item,.bank-card{position:relative}
 
+
+/* GUILD REAL CARD */
+.bank-card.real-card{aspect-ratio:1.586/1;min-height:205px;max-width:460px;margin:0 auto 26px;padding:16px 18px;border-radius:20px;text-align:right;direction:rtl;background:linear-gradient(135deg,#1A2E4A 0%,#0D1F36 42%,#07111C 100%);border:1px solid rgba(123,224,255,.38);box-shadow:0 16px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.10);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;}
+.bank-card.real-card::before{content:'';position:absolute;inset:0;height:auto;background:linear-gradient(115deg,transparent 32%,rgba(214,247,255,.06) 44%,rgba(214,247,255,.18) 50%,rgba(214,247,255,.06) 56%,transparent 68%);transform:translateX(-70%);animation:cardShine 7s ease-in-out infinite;pointer-events:none;z-index:0;}
+@keyframes cardShine{0%,55%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.bank-card.real-card::after{content:'';position:absolute;inset:0;width:auto;height:220px;border-radius:0;top:0;left:0;background:radial-gradient(circle at 88% 12%,rgba(0,212,255,.20),transparent 42%),radial-gradient(circle at 8% 92%,rgba(201,214,227,.12),transparent 46%);pointer-events:none;z-index:0;}
+.bank-card.real-card>*:not(.north-seal){position:relative;z-index:1;}
+.g-card-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.g-card-brand{display:flex;align-items:center;gap:6px;}
+.g-card-emblem-north{font-size:14px;letter-spacing:1px;filter:drop-shadow(0 0 6px rgba(0,212,255,.5));}
+.g-card-bank{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#D6F7FF;text-transform:uppercase;}
+.g-card-type{font-size:10px;color:#7BE0FF;font-weight:600;background:rgba(0,212,255,.10);border:1px solid rgba(123,224,255,.3);padding:2px 8px;border-radius:8px;}
+.g-card-mid{align-items:center;}
+.g-card-chip{width:40px;height:30px;}
+.g-card-chip svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));}
+.g-card-wifi{color:#C9D6E3;opacity:.85;}
+.g-card-number{font-family:'Courier New',monospace;font-size:15px;letter-spacing:2.5px;color:#D6F7FF;font-weight:700;direction:ltr;text-align:left;text-shadow:0 1px 2px rgba(0,0,0,.6);}
+.g-card-bottom{align-items:flex-end;}
+.g-card-field{display:flex;flex-direction:column;gap:1px;}
+.g-card-field-end{text-align:left;}
+.g-card-label{font-size:8px;letter-spacing:1px;color:#8A9BB0;}
+.g-card-value{font-size:12px;font-weight:600;color:#EDEDED;letter-spacing:.5px;}
+.g-card-balance-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px;}
+.g-card-treasury{font-size:24px;font-weight:700;color:#D6F7FF;line-height:1.1;direction:ltr;}
+.g-card-treasury span{font-size:11px;color:#7BE0FF;font-weight:500;}
+.bank-card.real-card .guild-meta{display:none;}
+.bank-card.real-card .guild-seal{display:none;}
+.bank-card.real-card .north-seal{opacity:.18;width:120px;height:120px;margin:0;left:auto;right:8px;top:auto;bottom:8px;}
+
 </style>
 </head>
 <body>
@@ -76,10 +105,45 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 </div>
 
 <div class="container">
-  <div class="bank-card" id="bank-card">
-    <div class="card-label">خزينة النقابة</div>
-    <div class="card-balance" id="guild-treasury">0</div>
-  </div>
+    <section class="bank-card real-card" id="bank-card">
+    <div class="g-card-row g-card-top">
+      <div class="g-card-brand">
+        <span class="g-card-emblem-north">❄️♠️</span>
+        <span class="g-card-bank">NORTH KINGDOM</span>
+      </div>
+      <span class="g-card-type">خزينة النقابة</span>
+    </div>
+    <div class="g-card-row g-card-mid">
+      <div class="g-card-chip">
+        <svg viewBox="0 0 44 32" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="chipG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F7FC"/><stop offset="0.5" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA3BA"/></linearGradient></defs>
+          <rect x="1" y="1" width="42" height="30" rx="6" fill="url(#chipG2)" stroke="#6E8299" stroke-width="1"/>
+          <path d="M14 1 V31 M30 1 V31 M1 11 H43 M1 21 H43" stroke="#7C90A6" stroke-width="0.8" fill="none" opacity="0.75"/>
+          <rect x="14" y="11" width="16" height="10" rx="2" fill="none" stroke="#7C90A6" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <svg class="g-card-wifi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M7 8.5a7.5 7.5 0 0 1 0 7"/>
+        <path d="M10.5 6.5a11 11 0 0 1 0 11"/>
+        <path d="M14 4.5a15 15 0 0 1 0 15"/>
+      </svg>
+    </div>
+    <div class="g-card-number">•••• •••• •••• 2026</div>
+    <div class="g-card-row g-card-bottom">
+      <div class="g-card-field">
+        <span class="g-card-label">النقابة</span>
+        <span class="g-card-value"><span id="card-guild-icon">❄️</span> <span id="card-guild-name">—</span></span>
+      </div>
+      <div class="g-card-field g-card-field-end">
+        <span class="g-card-label">اللورد</span>
+        <span class="g-card-value" id="card-guild-lord">—</span>
+      </div>
+    </div>
+    <div class="g-card-balance-row">
+      <span class="g-card-label">الرصيد</span>
+      <div class="g-card-treasury" id="guild-treasury">0</div>
+    </div>
+  </section>
 
   <div class="section-header">
     <h3 class="section-title">أعضاء النقابة</h3>
@@ -210,6 +274,14 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 
   if (iconEl) iconEl.textContent = guildData.icon || '❄️';
   if (nameEl) nameEl.textContent = 'نقابة ' + guildName;
+  var _ci=document.getElementById('card-guild-icon'); if(_ci) _ci.textContent = guildData.icon || '❄️';
+  var _cn=document.getElementById('card-guild-name'); if(_cn) _cn.textContent = guildName;
+  var _cl=document.getElementById('card-guild-lord'); if(_cl){
+    var _lord='—';
+    (guildData.members||[]).forEach(function(m){ if((m.role||'').indexOf('اللورد')!==-1) _lord=m.name; });
+    _cl.textContent=_lord;
+  }
+
 
   if (treasuryEl) {
     var t = Number(guildData.treasury || 0);
