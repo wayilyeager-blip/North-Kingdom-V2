@@ -72,7 +72,10 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 <div class="container">
   <p class="subtitle">❄️♠️ صقيع الشمال، وهيبة وجلال — لورد مملكة الشمال: لوفيالاندو</p>
 
-  <div class="hero-card" id="hero-card">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px">
+  <a href="legions.html" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;background:#0B1424;border:1px solid rgba(123,224,255,.25);color:#D6F7FF;text-decoration:none;font-weight:700;font-size:13px;font-family:'IBM Plex Sans Arabic',sans-serif">🎖️ الفيالق</a>
+  <a href="councils.html" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;background:#0B1424;border:1px solid rgba(123,224,255,.25);color:#D6F7FF;text-decoration:none;font-weight:700;font-size:13px;font-family:'IBM Plex Sans Arabic',sans-serif">🏛️ المجالس</a>
+</div><div class="hero-card" id="hero-card">
     <div class="hero-stats">
       <div class="stat-box">
         <div class="stat-label">خزينة المملكة المركزية</div>
@@ -88,14 +91,15 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   <div class="guilds-grid" id="guilds-grid"></div>
 </div>
 
-<div class="bottom-nav">
-  <a href="index.html" class="nav-item"><span>🏠</span>الرئيسية</a>
-  <a href="guilds.html" class="nav-item active"><span>🏦</span>الخزائن</a>
-  <a href="#" class="nav-item"><span>💸</span>التحويلات</a>
-  <a href="#" class="nav-item"><span>👤</span>حسابي</a>
-</div>
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
+  <a href="guilds.html" class="nav-item" data-nav="guilds"><span>🏦</span>الخزائن</a>
+  <a href="forms.html" class="nav-item" data-nav="forms"><span>📜</span>الاستمارات</a>
+  <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
+  <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
+</nav>
 
-<script src="data.js?v=26"></script>
+<script src="data.js?v=27"></script>
 <script src="avatars-store.js?v=14"></script>
 <script src="public-filter.js?v=14"></script>
 
@@ -219,7 +223,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   var D = window.NORTH_DATA || {};
   var bot = D.botNumber || '966558421469';
   var params = new URLSearchParams(location.search);
-  var currentName = params.get('name') || 'وائل';
+  var currentName = params.get('name') || 'نورث';
   function makeReceipt(){
     var y = new Date().getFullYear();
     var r = Math.random().toString(36).slice(2,7).toUpperCase();
@@ -271,6 +275,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   }catch(e){}
 })();
 </script>
-<script src="forms-nav.js?v=14"></script>
+<script src="nav-core.js?v=27"></script>
 </body>
 </html>
