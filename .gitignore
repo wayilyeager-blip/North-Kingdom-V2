@@ -29,3 +29,4 @@ package.json
 package-lock.json
 logs/
 backups/
+cloudflared
