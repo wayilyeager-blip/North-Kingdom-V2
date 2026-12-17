@@ -5,7 +5,7 @@ window.NORTH_DATA = {
   "lord": "لوفيالاندو",
   "emblem": "❄️♠️",
   "treasury": 0,
-  "botNumber": "966558421469",
+  "botNumber": "966557113899",
   "currency": "بيلي ¥",
   "guilds": {
     "Akami": {
