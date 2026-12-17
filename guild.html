@@ -261,7 +261,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 <script>
 (function(){
   var D = window.NORTH_DATA || {};
-  var bot = D.botNumber || '966557113899';
+  var bot = D.botNumber || '';
   var params = new URLSearchParams(location.search);
   var currentName = params.get('name') || 'نورث';
   function makeReceipt(){
@@ -270,6 +270,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
     return 'NRTH-' + y + '-' + r;
   }
   function openBot(action){
+    if(!bot){ if(window.__toast) window.__toast("رقم البوت غير متاح حالياً"); else alert("رقم البوت غير متاح حالياً"); return; }
     var msg = action + ': ' + currentName + ' — ' + makeReceipt();
     window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
   }

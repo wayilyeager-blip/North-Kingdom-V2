@@ -138,7 +138,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   window.__toast=function(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t);}t.textContent=m;t.classList.add("show");clearTimeout(t.__tm);t.__tm=setTimeout(function(){t.classList.remove("show");},2200);};
 })();
 (function(){
-  var D=window.NORTH_DATA||{},cur=D.currency||"\u0628\u064a\u0644\u064a \u00a5",bot=D.botNumber||"966557113899";
+  var D=window.NORTH_DATA||{},cur=D.currency||"\u0628\u064a\u0644\u064a \u00a5",bot=D.botNumber||"";
   var name=new URLSearchParams(location.search).get("name")||"\u0646\u0648\u0631\u062b";
   var member=null,gName="",gIcon="",gs=D.guilds||{};
   for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){member=ms[i];gName=g;gIcon=gs[g].icon||"";break;}}if(member)break;}
@@ -151,7 +151,8 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   var av=document.getElementById("p-avatar");if(member&&member.avatar)av.innerHTML='<img src="'+member.avatar+'">';else av.textContent=name.charAt(0);
   var mid=window.__memberId(name);document.getElementById("p-member-id").textContent=mid;
   document.getElementById("copyId").onclick=function(){function ok(){window.__toast("\u062a\u0645 \u0646\u0633\u062e \u0631\u0642\u0645 \u0627\u0644\u0639\u0636\u0648\u064a\u0629");}if(navigator.clipboard){navigator.clipboard.writeText(mid).then(ok).catch(function(){window.__toast(mid);});}else window.__toast(mid);};
-  function openBot(a){window.open("https://wa.me/"+bot+"?text="+encodeURIComponent(a+": "+name+" \u2014 "+window.__receiptId()),"_blank");}
+  function openBot(a){
+    if(!bot){ if(window.__toast) window.__toast("رقم البوت غير متاح حالياً"); else alert("رقم البوت غير متاح حالياً"); return; }window.open("https://wa.me/"+bot+"?text="+encodeURIComponent(a+": "+name+" \u2014 "+window.__receiptId()),"_blank");}
   document.querySelectorAll("[data-action]").forEach(function(el){el.onclick=function(e){e.preventDefault();openBot(el.getAttribute("data-action")||"\u062a\u062d\u0648\u064a\u0644");};});
   var ops=(D.operations&&D.operations[name])||[],opEl=document.getElementById("ops-list");
   if(!ops.length)opEl.innerHTML='<div class="empty">\u0644\u0627 \u062a\u0648\u062c\u062f \u0639\u0645\u0644\u064a\u0627\u062a \u0645\u0633\u062c\u0644\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648</div>';
