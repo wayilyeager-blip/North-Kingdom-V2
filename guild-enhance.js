@@ -3,7 +3,7 @@
   var params=new URLSearchParams(location.search),key=params.get('g')||'',gs=D.guilds||{},g=gs[key];
   if(!g){for(var kk in gs){var sl=(gs[kk].slug||'').toLowerCase();if(sl===String(key).toLowerCase()){g=gs[kk];key=kk;break;}}}
   if(!g)return;
-  var slug=g.slug||String(key).toLowerCase(),bot=D.botNumber||'966558421469';
+  var slug=g.slug||String(key).toLowerCase(),bot=D.botNumber||'966557113899';
   var members=g.members||[],lord='-';
   members.forEach(function(m){if((m.role||'')==='\u0627\u0644\u0644\u0648\u0631\u062f')lord=m.name;});
   var st=document.createElement('style');
