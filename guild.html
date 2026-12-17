@@ -267,11 +267,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
     window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
   }
   window.__openBot = openBot;
-  function fixNav(){
-    var raw = document.querySelectorAll('.bottom-nav a');
-    var arr = [];
-    for (var i=0;i<raw.length;i++){ if (arr.indexOf(raw[i]) === -1) arr.push(raw[i]); }
-    if (!arr.length) return;
+      if (!arr.length) return;
     if (arr[0]) { arr[0].setAttribute('href','index.html'); arr[0].onclick = null; }
     if (arr[1]) { arr[1].setAttribute('href','guilds.html'); arr[1].onclick = null; }
     if (arr[2]) { arr[2].setAttribute('href','#'); arr[2].onclick = function(e){ e.preventDefault(); openBot('تحويل'); }; }
@@ -291,6 +287,15 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 
 <script src="guild-enhance.js?v=14"></script>
 <script src="royal-seal-snow.js"></script>
+<script data-marker="NO_DUP_PARTICLES">
+(function(){
+  if (window.__ROYAL_SEAL_SNOW__) {
+    var p = document.getElementById('royalParticles');
+    if (p) p.remove();
+  }
+})();
+</script>
+
 <script src="guild-claims.js?v=26"></script>
 <script src="nav-core.js?v=28"></script>
 </body>

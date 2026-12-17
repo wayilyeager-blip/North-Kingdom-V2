@@ -207,6 +207,15 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
 </script>
 <script data-marker="back-to-guild">(function(){try{var p=new URLSearchParams(location.search),g=p.get("g");if(!g)return;var a=document.querySelector(".back-btn");if(a)a.setAttribute("href","guild.html?g="+encodeURIComponent(g));}catch(e){}})();</script>
 <script src="royal-seal-snow.js"></script>
+<script data-marker="NO_DUP_PARTICLES">
+(function(){
+  if (window.__ROYAL_SEAL_SNOW__) {
+    var p = document.getElementById('royalParticles');
+    if (p) p.remove();
+  }
+})();
+</script>
+
 <script src="profile-guard.js"></script>
 <script data-marker="AVATAR_PICKER_PATCH">
 (function(){
