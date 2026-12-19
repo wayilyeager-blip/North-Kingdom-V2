@@ -61,9 +61,9 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 </head>
 <body>
 <header class="top-bar">
-  <a href="index.html" class="back-btn">&#11013;</a>
+  <a href="../index.html" class="back-btn">&#11013;</a>
   <div class="top-title">
-    <img src="logo.png" alt="" class="north-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <img src="../logo.png" alt="" class="north-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <span class="north-logo-fallback">&#10052;&#65039;</span>
     <span id="hdr"></span>
   </div>
@@ -105,13 +105,13 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 </div>
 
 <nav class="bottom-nav">
-  <a href="index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
+  <a href="../index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
   <a href="guilds.html" class="nav-item" data-nav="guilds"><span>🏦</span>الخزائن</a>
   <a href="forms.html" class="nav-item" data-nav="forms"><span>📜</span>الاستمارات</a>
   <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
   <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
 </nav>
-<script src="data.js?v=30"></script>
+<script src="data.js?v=31"></script>
 <script src="avatars-store.js?v=14"></script>
 <script>
 (function(){
@@ -178,6 +178,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   document.getElementById('btnClearLocal').onclick=function(){ if(confirm('حذف الاستمارات المحفوظة محلياً؟')){ localStorage.removeItem(KEY); location.reload(); } };
 })();
 </script>
-<script src="nav-core.js?v=28"></script>
+<script src="../nav-core.js?v=28"></script>
 </body>
 </html>
