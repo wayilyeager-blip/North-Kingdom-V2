@@ -5,20 +5,36 @@ window.NORTH_DATA = {
   "lord": "لوفيالاندو",
   "emblem": "❄️♠️",
   "treasury": 0,
-  "botNumber": "",
+  "botNumber": "966553125799",
   "currency": "بيلي ¥",
   "guilds": {
     "Akami": {
       "slug": "akami",
       "icon": "❄️",
       "treasury": 0,
-      "members": []
+      "members": [
+        {
+          "name": "وائل",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        }
+      ]
     },
     "Hellsing": {
       "slug": "hellsing",
       "icon": "🩸",
       "treasury": 0,
-      "members": []
+      "members": [
+        {
+          "name": "ميساكي",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        }
+      ]
     },
     "Uranus": {
       "slug": "uranus",
@@ -36,7 +52,15 @@ window.NORTH_DATA = {
       "slug": "valyria",
       "icon": "🧭",
       "treasury": 0,
-      "members": []
+      "members": [
+        {
+          "name": "توجي",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        }
+      ]
     },
     "Kayo": {
       "slug": "kayo",
