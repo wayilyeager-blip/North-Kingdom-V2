@@ -18,6 +18,20 @@ window.NORTH_DATA = {
           "balance": 0,
           "avatar": "",
           "status": "نشط"
+        },
+        {
+          "name": "إيرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "يرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
         }
       ]
     },
@@ -27,7 +41,21 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": [
         {
-          "name": "ميساكي",
+          "name": "هاري",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "ايرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "هااايي",
           "role": "عضو",
           "balance": 0,
           "avatar": "",
@@ -53,7 +81,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": [
         {
-          "name": "توجي",
+          "name": "يرين",
           "role": "عضو",
           "balance": 0,
           "avatar": "",
@@ -103,12 +131,16 @@ window.NORTH_DATA = {
   "operations": {},
   "forms": [],
   "formStats": {
-    "attempts": 0,
-    "published": 0,
+    "attempts": 2,
+    "published": 2,
     "failed": 0,
     "pending": 0,
-    "byType": {},
-    "byGuild": {}
+    "byType": {
+      "bank_table": 2
+    },
+    "byGuild": {
+      "koji": 2
+    }
   },
   "claims": [],
   "claimStats": {
