@@ -40,7 +40,29 @@ window.NORTH_DATA = {
       "slug": "hellsing",
       "icon": "🩸",
       "treasury": 0,
-      "members": []
+      "members": [
+        {
+          "name": "هاري",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "ايرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "هااايي",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        }
+      ]
     },
     "Uranus": {
       "slug": "uranus",
@@ -125,14 +147,32 @@ window.NORTH_DATA = {
     "blackmoon",
     "deathnote"
   ],
-  "forms": [],
+  "forms": [
+    {
+      "id": "FRM-2026-XWA7A",
+      "type": "bank_table",
+      "title": "🏦 بنك البيلي 🏦",
+      "guild": "koji",
+      "guildName": "Koji",
+      "guildIcon": "📖",
+      "by": "966598707268",
+      "date": "2026-12-19T10:42:52.709Z",
+      "status": "published",
+      "text": "*❲ ⋄ ⋅ ادارة نــورث ˼♠️˹ 歓迎‏‏ ❳*\n*⌬ ⋅ ┈───┅ ⋄‏ ❲♠️❳ ⋄ ┅───┈ ⋅ ⌬*\n*`‏` `•` ❲ 🏦 بنك البيلي 🏦 ❳ `•` `‏`*\n\nتم تحديث جدول البيلي الخاص بالنقابة يمكنك رؤية عدد البيلي خاصتك بـ دخول الرابط التالي \n\n*⌬ ┊جدول البنك 🏦 :-*\n•‏「 https://2u.pw 」\n*⎔ ⋅ ┈─┅┆˼‏‏ 𓏺 ♤ 𓏺 ˹┆┅─┈ ⋅ ⎔*\n*◞✠ ملاحظات┊⚠️◜*\n◦ إذا كان يوجد خطأ تواصل معي.\n◦ يتم تحديث الجدول كل فترة.\n*⌬ ⋅ ┈───┅ ⋄‏ ❲ ♠️ ❳ ⋄ ┅───┈ ⋅ ⌬* \n *「 ♠️ 王国 ⋄ Nᴏʀᴛʜ 𓏺 コウジ  」*\n         *`‏` `•‏` `ギルド` `•` `‏`*",
+      "chars": 439
+    }
+  ],
   "formStats": {
-    "attempts": 0,
-    "published": 0,
+    "attempts": 1,
+    "published": 1,
     "failed": 0,
     "pending": 0,
-    "byType": {},
-    "byGuild": {}
+    "byType": {
+      "bank_table": 1
+    },
+    "byGuild": {
+      "koji": 1
+    }
   },
   "claims": [],
   "claimStats": {
