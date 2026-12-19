@@ -19,6 +19,20 @@ window.NORTH_DATA = {
           "balance": 0,
           "avatar": "",
           "status": "نشط"
+        },
+        {
+          "name": "إيرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "يرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
         }
       ]
     },
@@ -26,15 +40,7 @@ window.NORTH_DATA = {
       "slug": "hellsing",
       "icon": "🩸",
       "treasury": 0,
-      "members": [
-        {
-          "name": "ميساكي",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        }
-      ]
+      "members": []
     },
     "Uranus": {
       "slug": "uranus",
@@ -55,6 +61,20 @@ window.NORTH_DATA = {
       "members": [
         {
           "name": "توجي",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "إيرين",
+          "role": "عضو",
+          "balance": 0,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "يرين",
           "role": "عضو",
           "balance": 0,
           "avatar": "",
