@@ -50,12 +50,33 @@ window.NORTH_DATA = {
     "Valyria": {
       "slug": "valyria",
       "icon": "🧭",
-      "treasury": 0,
+      "treasury": 24180000,
       "members": [
         {
+          "name": "ميساكي",
+          "role": "اللورد",
+          "balance": 24180000,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "وائل",
+          "role": "وزير",
+          "balance": 5878000,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
           "name": "توجي",
+          "role": "مشرف",
+          "balance": 9888000,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "آرثر",
           "role": "عضو",
-          "balance": 0,
+          "balance": 855000,
           "avatar": "",
           "status": "نشط"
         }
