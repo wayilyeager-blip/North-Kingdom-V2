@@ -60,20 +60,6 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": [
         {
-          "name": "توجي",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "إيرين",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
           "name": "يرين",
           "role": "عضو",
           "balance": 0,
