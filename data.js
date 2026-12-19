@@ -18,20 +18,6 @@ window.NORTH_DATA = {
           "balance": 0,
           "avatar": "",
           "status": "نشط"
-        },
-        {
-          "name": "إيرين",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "يرين",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
         }
       ]
     },
@@ -41,21 +27,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": [
         {
-          "name": "هاري",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ايرين",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "هااايي",
+          "name": "ميساكي",
           "role": "عضو",
           "balance": 0,
           "avatar": "",
@@ -78,12 +50,33 @@ window.NORTH_DATA = {
     "Valyria": {
       "slug": "valyria",
       "icon": "🧭",
-      "treasury": 0,
+      "treasury": 24180000,
       "members": [
         {
-          "name": "يرين",
+          "name": "ميساكي",
+          "role": "اللورد",
+          "balance": 24180000,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "وائل",
+          "role": "وزير",
+          "balance": 5878000,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "توجي",
+          "role": "مشرف",
+          "balance": 9888000,
+          "avatar": "",
+          "status": "نشط"
+        },
+        {
+          "name": "آرثر",
           "role": "عضو",
-          "balance": 0,
+          "balance": 855000,
           "avatar": "",
           "status": "نشط"
         }
@@ -131,16 +124,12 @@ window.NORTH_DATA = {
   "operations": {},
   "forms": [],
   "formStats": {
-    "attempts": 2,
-    "published": 2,
+    "attempts": 0,
+    "published": 0,
     "failed": 0,
     "pending": 0,
-    "byType": {
-      "bank_table": 2
-    },
-    "byGuild": {
-      "koji": 2
-    }
+    "byType": {},
+    "byGuild": {}
   },
   "claims": [],
   "claimStats": {
