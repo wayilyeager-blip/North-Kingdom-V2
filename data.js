@@ -570,16 +570,50 @@ window.NORTH_DATA = {
     "deathnote"
   ],
   "operations": {},
-  "forms": [],
+  "forms": [
+    {
+      "id": "FRM-2026-A783C",
+      "type": "other",
+      "title": "استمارة",
+      "guild": "uranus",
+      "guildName": "Uranus",
+      "guildIcon": "💠",
+      "by": "admin",
+      "date": "2026-12-20T13:18:36.054Z",
+      "status": "published",
+      "text": "*◞مَـجـلِـس الاسـبَـادا • 剣┆⚡♠️◜*\n*‏⎔ ┈─ ━━╼ •﹝♠️﹞• ╾━━ ─┈‏ ⎔*\n   *❖ •﹝نـتَـائِـج الـسـؤَال﹞• ❖*\n*🎌 ⇂ `كـلـمـات يـابـانـيـة` ⇃ 🎌*\n*◈ ⋅ ┄┄┉ •﹝剣﹞• ┉┄┄ ⋅ ◈*\n*❔╎ الإجــابــة : ﹝رسـالـة طـويـلـة﹞*\n*💸╎ الـجـائـزة  : ﹝10k﹞*\n*◈ ⋅ ┄┄┉ •﹝剣﹞• ┉┄┄ ⋅ ◈*\n*🎖️╎ الــفــائــزيــن ⤺*\n\n*① −〔 الوكا╎🌑 〕*\n*② −〔 هاغورومو╎⚡ 〕*\n*③ −〔 لولوش╎⚡ 〕*\n*◈ ⋅ ┄┄┉ •﹝剣﹞• ┉┄┄ ⋅ ◈*\n*🧑‍💻╎ الــمــقــدم ⤺*\n*〔 آيزن╎💠 〕*\n*‏⎔ ┈─ ━━╼ •﹝♠️﹞• ╾━━ ─┈‏ ⎔*\n*‏⦗ ♠️ᴄᴏᴜɴᴄɪʟ ‹⚡› ᴇsᴘᴀᴅᴀ♠️ ⦘*\n                *‏◞イベント◜*",
+      "chars": 472
+    }
+  ],
   "formStats": {
-    "attempts": 0,
-    "published": 0,
+    "attempts": 1,
+    "published": 1,
     "failed": 0,
     "pending": 0,
-    "byType": {},
-    "byGuild": {}
+    "byType": {
+      "other": 1
+    },
+    "byGuild": {
+      "uranus": 1
+    }
   },
-  "claims": [],
+  "claims": [
+    {
+      "id": "ESPA-1797772716055-VWXX",
+      "guild": "espa",
+      "guildKey": "espa",
+      "member": "الوكا",
+      "tag": "الوكا╎🌑",
+      "amount": 10000,
+      "reason": "جائزة سؤال مفاجئ - كلمات يابانية",
+      "source": "espa",
+      "formId": "FRM-2026-A783C",
+      "status": "pending",
+      "pending": true,
+      "date": "2026-12-20T13:18:36.055Z",
+      "createdAt": 1797772716055
+    }
+  ],
   "claimStats": {
     "total": 0,
     "pending": 0,
