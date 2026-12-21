@@ -9,5 +9,5 @@
 
 ## ملاحظات أمان
 - لا تكتب أرقام جوالات الأعضاء في `data.js` (مثل حقل `by`)؛ استخدم اسم العضو أو معرّفاً داخلياً.
-- `collectApiUrl` الحالي رابط `tunnel.invalid` مؤقت. الـ CSP في `guild.html` يسمح بـ `*.tunnel.invalid.com`؛
+- `collectApiUrl` الحالي رابط `<TUNNEL_HIDDEN>` مؤقت. الـ CSP في `guild.html` يسمح بـ `*<TUNNEL_HIDDEN>`؛
   عند الانتقال لرابط ثابت غيّر `connect-src` إلى نطاقك فقط.
