@@ -73,8 +73,8 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   <p class="subtitle">❄️♠️ صقيع الشمال، وهيبة وجلال — لورد مملكة الشمال: لوفيالاندو</p>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px">
-  <a href="legions.html" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;background:#0B1424;border:1px solid rgba(123,224,255,.25);color:#D6F7FF;text-decoration:none;font-weight:700;font-size:13px;font-family:'IBM Plex Sans Arabic',sans-serif">🎖️ الفيالق</a>
-  <a href="councils.html" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;background:#0B1424;border:1px solid rgba(123,224,255,.25);color:#D6F7FF;text-decoration:none;font-weight:700;font-size:13px;font-family:'IBM Plex Sans Arabic',sans-serif">🏛️ المجالس</a>
+  <a href="../legions.html" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;background:#0B1424;border:1px solid rgba(123,224,255,.25);color:#D6F7FF;text-decoration:none;font-weight:700;font-size:13px;font-family:'IBM Plex Sans Arabic',sans-serif">🎖️ الفيالق</a>
+  <a href="../councils.html" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;background:#0B1424;border:1px solid rgba(123,224,255,.25);color:#D6F7FF;text-decoration:none;font-weight:700;font-size:13px;font-family:'IBM Plex Sans Arabic',sans-serif">🏛️ المجالس</a>
 </div><div class="hero-card" id="hero-card">
     <div class="hero-stats">
       <div class="stat-box">
@@ -99,9 +99,10 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
 </nav>
 
-<script src="data.js?v=35"></script>
-<script src="avatars-store.js?v=14"></script>
-<script src="public-filter.js?v=14"></script>
+<script src="../esc.js?v=40"></script>
+<script src="../data.js?v=40"></script>
+<script src="avatars-store.js?v=40"></script>
+<script src="public-filter.js?v=40"></script>
 
 <script>
 (function(){
@@ -148,13 +149,13 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
     if (!role) return '';
     var r = String(role).trim();
     var L = {
-      'اللورد': ['\ud83d\udc51', 'rank-lord'],
-      'وزير': ['\ud83c\udfdb\ufe0f', 'rank-minister'],
-      'مشرف': ['\ud83d\udee1\ufe0f', 'rank-moderator'],
-      'عضو': ['\ud83c\udf96\ufe0f', 'rank-member']
+      'اللورد': ['👑', 'rank-lord'],
+      'وزير': ['🏛\ufe0f', 'rank-minister'],
+      'مشرف': ['🛡\ufe0f', 'rank-moderator'],
+      'عضو': ['🎖\ufe0f', 'rank-member']
     };
-    var m = L[r] || ['\u2022', 'rank-member'];
-    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + r + '</span>';
+    var m = L[r] || ['•', 'rank-member'];
+    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + __esc(r) + '</span>';
   };
   window.__startRoyalParticles = function(){
     if (document.getElementById('royalParticles')) return;
@@ -185,8 +186,8 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   var totalGuilds = 0;
   keys.forEach(function(k){ totalGuilds += Number((guilds[k] && guilds[k].treasury) || 0); });
 
-  if (centralEl) window.__countUp(centralEl, Number(D.treasury || 0), ' <span>' + currency + '</span>');
-  if (totalEl) window.__countUp(totalEl, totalGuilds, ' <span>' + currency + '</span>');
+  if (centralEl) window.__countUp(centralEl, Number(D.treasury || 0), ' <span>' + __esc(currency) + '</span>');
+  if (totalEl) window.__countUp(totalEl, totalGuilds, ' <span>' + __esc(currency) + '</span>');
 
   if (grid) {
     grid.innerHTML = '';
@@ -200,9 +201,9 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
         card.href = 'guild.html?g=' + encodeURIComponent(k);
         card.className = 'guild-card';
         card.innerHTML =
-          '<span class="guild-icon">' + (g.icon || '❄️') + '</span>' +
-          '<span class="guild-name">' + k + '</span>' +
-          '<span class="guild-treasury">' + Number(g.treasury || 0).toLocaleString('en-US') + ' ' + currency + '</span>' +
+          '<span class="guild-icon">' + __esc(g.icon || '❄️') + '</span>' +
+          '<span class="guild-name">' + __esc(k) + '</span>' +
+          '<span class="guild-treasury">' + Number(g.treasury || 0).toLocaleString('en-US') + ' ' + __esc(currency) + '</span>' +
           '<span class="guild-desc">' + membersCount + ' عضو • بوابة الخزينة</span>';
         var seal = document.createElement('div');
         seal.className = 'guild-seal';
@@ -218,41 +219,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 })();
 </script>
 
-<script>
-(function(){
-  var D = window.NORTH_DATA || {};
-  var bot = D.botNumber || '';
-  var params = new URLSearchParams(location.search);
-  var currentName = params.get('name') || 'نورث';
-  function makeReceipt(){
-    var y = new Date().getFullYear();
-    var r = Math.random().toString(36).slice(2,7).toUpperCase();
-    return 'NRTH-' + y + '-' + r;
-  }
-  function openBot(action){
-    if(!bot){ if(window.__toast) window.__toast("رقم البوت غير متاح حالياً"); else alert("رقم البوت غير متاح حالياً"); return; }
-    var msg = action + ': ' + currentName + ' — ' + makeReceipt();
-    window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
-  }
-  window.__openBot = openBot;
-      if (!arr.length) return;
-    if (arr[0]) { arr[0].setAttribute('href','index.html'); arr[0].onclick = null; }
-    if (arr[1]) { arr[1].setAttribute('href','guilds.html'); arr[1].onclick = null; }
-    if (arr[2]) { arr[2].setAttribute('href','#'); arr[2].onclick = function(e){ e.preventDefault(); openBot('تحويل'); }; }
-    if (arr[3]) { arr[3].setAttribute('href','profile.html?name=' + encodeURIComponent(currentName)); arr[3].onclick = null; }
-    var path = location.pathname.split('/').pop() || 'index.html';
-    for (var j=0;j<arr.length;j++) arr[j].classList.remove('active');
-    if (path.indexOf('profile') !== -1 && arr[3]) arr[3].classList.add('active');
-    else if (path.indexOf('guild') !== -1 && arr[1]) arr[1].classList.add('active');
-    else if (arr[0]) arr[0].classList.add('active');
-  }
-  function run(){}
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
-  /* old fixNav disabled */
-})();
-</script>
-
 <script data-marker="FEMALE_BADGE">
 (function(){
   try{
@@ -264,7 +230,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
       if(g.femaleOnly){
         a.style.borderColor='rgba(255,130,200,.4)';
         var b=document.createElement('span');
-        b.textContent='\uD83D\uDD12 \u062e\u0627\u0635\u0629';
+        b.textContent='🔒 خاصة';
         b.style.cssText='position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;color:#FFD6E8;background:rgba(255,130,200,.15);border:1px solid rgba(255,130,200,.4);padding:2px 8px;border-radius:8px;letter-spacing:.5px';
         a.appendChild(b);
       }
@@ -282,6 +248,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 })();
 </script>
 
-<script src="../nav-core.js?v=35"></script>
+<script src="../nav-core.js?v=40"></script>
 </body>
 </html>

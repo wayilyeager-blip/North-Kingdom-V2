@@ -611,7 +611,8 @@ window.NORTH_DATA = {
       "status": "pending",
       "pending": true,
       "date": "2026-12-20T13:18:36.055Z",
-      "createdAt": 1797772716055
+      "createdAt": 1797772716055,
+      "payoutNote": "member not found: الوكا"
     }
   ],
   "claimStats": {

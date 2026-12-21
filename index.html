@@ -270,6 +270,11 @@ body{
 .card-balance{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
 .account-balance{font-size:24px;font-weight:700;color:#D6F7FF;line-height:1.1;margin:0;direction:ltr}
 .account-balance span{font-size:11px;color:#7BE0FF;font-weight:500}
+
+/* الأقسام + الإعلانات */
+.dept-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.dept-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 6px;border-radius:16px;background:var(--card);border:1px solid var(--border);color:var(--brand-bright);text-decoration:none;font-weight:700;font-size:13px;transition:all .3s var(--spring)}
+.dept-btn:hover{background:var(--card-hover);border-color:var(--border-strong);transform:translateY(-3px)}
 .account-card .north-seal{opacity:.20;width:120px;height:120px;margin:-60px 0 0 -60px;left:auto;right:8px;top:auto;bottom:8px}
 
 </style>
@@ -285,7 +290,7 @@ body{
       <p>البنك الملكي • NORTH KINGDOM</p>
     </span>
   </a>
-  <a href="profile.html?name=%D9%88%D8%A7%D8%A6%D9%84" class="user-chip">
+  <a href="guild-bank/profile.html?name=%D9%88%D8%A7%D8%A6%D9%84" class="user-chip">
     <span class="chip-avatar">و</span>
     <span class="chip-text">
       <strong>وائل (هاري)</strong>
@@ -295,7 +300,6 @@ body{
 </header>
 
 <main class="container">
-
 
   <section class="account-card" id="hero-card">
     <div class="card-row card-top">
@@ -345,59 +349,69 @@ body{
   </section>
 
   <section class="stats-row">
-    <div class="stat"><b id="stat-guilds">0</b><small>نقابة مسجلة</small></div>
-    <div class="stat"><b id="stat-members">0</b><small>عضو مسجل</small></div>
-    <div class="stat"><b id="stat-guild-total">0</b><small>خزائن النقابات</small></div>
+    <div class="stat"><b id="stat-legions">0</b><small>الفيالق</small></div>
+    <div class="stat"><b id="stat-councils">0</b><small>المجالس</small></div>
+    <div class="stat"><b id="stat-shop">0</b><small>المتجر</small></div>
   </section>
 
-  <section class="panel">
+  <nav class="dept-buttons" aria-label="الأقسام">
+    <a class="dept-btn" href="legions.html">🎖️ الفيالق</a>
+    <a class="dept-btn" href="councils.html">🏛️ المجالس</a>
+    <a class="dept-btn" href="guild-bank/guilds.html">🏦 النقابات</a>
+  </nav>
+
+  <section class="panel" id="announce-panel">
     <div class="section-header">
-      <h3 class="section-title">آخر الحركات</h3>
-      <a href="guilds.html" class="view-all">الخزائن ←</a>
+      <h3 class="section-title">إعلانات المملكة</h3>
     </div>
-    <div class="transactions-list" id="kingdom-ops"></div>
+    <div id="announce-list"></div>
   </section>
 
 </main>
 
-<nav class="bottom-nav">
-  <a href="index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
-  <a href="guilds.html" class="nav-item" data-nav="guilds"><span>🏦</span>الخزائن</a>
-  <a href="forms.html" class="nav-item" data-nav="forms"><span>📜</span>الاستمارات</a>
-  <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
-  <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
-</nav>
+<nav class="bottom-nav"></nav>
 
 <div id="toast"></div>
 
-<script src="north-north-north-data.js?v=36"></script>
-<script src="avatars-store.js?v=14"></script>
-<script src="public-filter.js?v=14"></script>
+<script src="data.js?v=40"></script>
+<script src="esc.js?v=40"></script>
 <script>
 (function(){
-  if (window.__NORTH_UTILS__) return;
-  window.__NORTH_UTILS__ = 1;
+  var D = window.NORTH_DATA || {};
+  var esc = window.__esc;
+  var currency = D.currency || "بيلي ¥";
+  var bot = D.botNumber || "";
 
-  window.__countUp = function(el, target, suffixHtml, dur){
-    if (!el) return;
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t.__tm);
+    t.__tm = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  window.__toast = toast;
+
+  function receiptId(){
+    return "NRTH-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
+  }
+
+  function countUp(el, target, suffixHtml, dur){
     dur = dur || 1300;
     target = Number(target) || 0;
     var start = performance.now();
     function tick(now){
       var p = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var val = Math.round(target * eased);
+      var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
       el.innerHTML = val.toLocaleString("en-US") + (suffixHtml || "");
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
-  };
+  }
 
-  window.__attachTilt = function(el){
-    if (!el || el.__tilt) return;
-    el.__tilt = 1;
+  function attachTilt(el){
+    if (!el) return;
     var raf;
-    function move(e){
+    el.addEventListener("pointermove", function(e){
       if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       var r = el.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5;
@@ -406,155 +420,52 @@ body{
       raf = requestAnimationFrame(function(){
         el.style.transform = "perspective(900px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 6) + "deg)";
       });
-    }
-    function leave(){
-      el.style.transform = "";
-      el.classList.remove("tilting");
-    }
-    el.addEventListener("pointermove", move);
+    });
     el.addEventListener("pointerenter", function(){ el.classList.add("tilting"); });
+    function leave(){ el.style.transform = ""; el.classList.remove("tilting"); }
     el.addEventListener("pointerleave", leave);
     el.addEventListener("pointercancel", leave);
-  };
-
-  window.__rankBadge = function(role){
-    if (!role) return "";
-    var r = String(role).trim();
-    var L = {
-      "اللورد": ["👑", "rank-lord"],
-      "وزير": ["🏛️", "rank-minister"],
-      "مشرف": ["🛡️", "rank-moderator"],
-      "عضو": ["🎖️", "rank-member"]
-    };
-    var m = L[r] || ["•", "rank-member"];
-    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + r + '</span>';
-  };
-
-  window.__receiptId = function(){
-    var y = new Date().getFullYear();
-    var r = Math.random().toString(36).slice(2,7).toUpperCase();
-    return "NRTH-" + y + "-" + r;
-  };
-
-  window.__memberId = function(n){
-    var h = 0;
-    for (var i = 0; i < n.length; i++){ h = (h * 31 + n.charCodeAt(i)) >>> 0; }
-    return "NRTH-VIP-" + String(100000 + (h % 900000));
-  };
-
-  window.__startRoyalParticles = function(){
-    if (document.getElementById("royalParticles")) return;
-    var c = document.createElement("div");
-    c.id = "royalParticles";
-    document.body.appendChild(c);
-    for (var i = 0; i < 12; i++){
-      var p = document.createElement("div");
-      p.className = "royal-particle";
-      p.style.left = (Math.random() * 100) + "%";
-      p.style.animationDuration = (9 + Math.random() * 9) + "s";
-      p.style.animationDelay = (Math.random() * 9) + "s";
-      c.appendChild(p);
-    }
-  };
-
-  window.__toast = function(msg){
-    var t = document.getElementById("toast");
-    if (!t){ t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); }
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t.__tm);
-    t.__tm = setTimeout(function(){ t.classList.remove("show"); }, 2200);
-  };
-})();
-</script>
-<script>
-(function(){
-  var D = window.NORTH_DATA || {};
-  var currency = D.currency || "بيلي ¥";
-  var bot = D.botNumber || "";
-
-  function fmt(n){ return Number(n || 0).toLocaleString("en-US"); }
-
-  function openBot(action){
-    if(!bot){ if(window.__toast) window.__toast("رقم البوت غير متاح حالياً"); else alert("رقم البوت غير متاح حالياً"); return; }
-    var msg = action + ": نورث — " + window.__receiptId();
-    window.open("https://wa.me/" + bot + "?text=" + encodeURIComponent(msg), "_blank");
   }
 
+  function openBot(action){
+    if (!bot){ toast("رقم البوت غير متاح حالياً"); return; }
+    var msg = action + ": نورث — " + receiptId();
+    window.open("https://wa.me/" + bot + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  }
   document.querySelectorAll("[data-action]").forEach(function(el){
     el.addEventListener("click", function(e){
       e.preventDefault();
-      openBot(el.getAttribute("data-action") || "تحويل");
+      openBot(el.getAttribute("data-action"));
     });
   });
 
-  var balEl = document.getElementById("account-balance");
-  if (balEl) window.__countUp(balEl, D.treasury || 0, ' <span>' + currency + '</span>');
+  countUp(document.getElementById("account-balance"), D.treasury || 0, ' <span>' + esc(currency) + '</span>');
 
-  var guilds = D.guilds || {};
-  var keys = Object.keys(guilds);
-  var guildTotal = 0, membersTotal = 0;
-  keys.forEach(function(k){
-    guildTotal += Number((guilds[k] && guilds[k].treasury) || 0);
-    membersTotal += ((guilds[k] && guilds[k].members) || []).length;
-  });
+  document.getElementById("stat-legions").textContent = Object.keys(D.legions || {}).length;
+  document.getElementById("stat-councils").textContent = Object.keys(D.councils || {}).length;
+  document.getElementById("stat-shop").textContent = Array.isArray(D.shop) ? D.shop.length : 0;
 
-  var sg = document.getElementById("stat-guilds");
-  if (sg) sg.textContent = keys.length;
-  var sm = document.getElementById("stat-members");
-  if (sm) sm.textContent = membersTotal;
-  var sgt = document.getElementById("stat-guild-total");
-  if (sgt) window.__countUp(sgt, guildTotal, "");
-
-  var ops = [];
-  var allOps = D.operations || {};
-  Object.keys(allOps).forEach(function(name){
-    (allOps[name] || []).forEach(function(o){
-      var c = Object.assign({}, o);
-      c.member = name;
-      ops.push(c);
+  var list = document.getElementById("announce-list");
+  var items = Array.isArray(D.announcements) ? D.announcements : [];
+  if (!items.length){
+    document.getElementById("announce-panel").style.display = "none";
+  } else {
+    items.forEach(function(a){
+      var row = document.createElement("div"); row.className = "announce";
+      var ic = document.createElement("div"); ic.className = "announce-icon"; ic.textContent = a.icon || "❄️";
+      var body = document.createElement("div");
+      var h = document.createElement("h4"); h.textContent = a.title || "";
+      var p = document.createElement("p"); p.textContent = a.text || "";
+      body.appendChild(h); body.appendChild(p);
+      row.appendChild(ic); row.appendChild(body);
+      list.appendChild(row);
     });
-  });
-  ops.sort(function(a,b){ return String(b.date || "").localeCompare(String(a.date || "")); });
-
-  var opsEl = document.getElementById("kingdom-ops");
-  if (opsEl){
-    if (!ops.length){
-      opsEl.innerHTML = '<div class="empty">لا توجد حركات مسجلة حالياً</div>';
-    } else {
-      ops.slice(0,5).forEach(function(o){
-        var positive = o.type === "in";
-        var item = document.createElement("div");
-        item.className = "transaction-item";
-        item.innerHTML =
-          '<div class="trans-left">' +
-            '<div class="trans-icon">' + (positive ? "🏦" : "💸") + '</div>' +
-            '<div class="trans-details">' +
-              '<h4>' + o.title + '</h4>' +
-              '<p>' + o.member + ' • ' + (o.subtitle || "") + ' • ' + (o.date || "") + '</p>' +
-            '</div>' +
-          '</div>' +
-          '<div class="trans-amount ' + (positive ? "positive" : "") + '">' + (positive ? "+ " : "- ") + fmt(o.amount) + ' ' + currency + '</div>';
-        opsEl.appendChild(item);
-      });
-    }
   }
 
-  window.__attachTilt(document.getElementById("hero-card"));
-  window.__startRoyalParticles();
+  attachTilt(document.getElementById("hero-card"));
 })();
 </script>
 <script src="royal-seal-snow.js"></script>
-<script data-marker="NO_DUP_PARTICLES">
-(function(){
-  if (window.__ROYAL_SEAL_SNOW__) {
-    var p = document.getElementById('royalParticles');
-    if (p) p.remove();
-  }
-})();
-</script>
-
-<script src="nav-core.js?v=36"></script>
-<script src="north-core-fix.js?v=36"></script>
+<script src="nav-core.js?v=40"></script>
 </body>
 </html>

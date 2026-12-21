@@ -2,8 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Division</title>
+<title>القسم | مملكة نورث</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 :root{--bg:#050811;--card:#0B1424;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--silver:#C9D6E3;--text:#EDEDED;--muted:#8A9BB0;--border:rgba(123,224,255,.12)}
@@ -19,16 +22,21 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 .member{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid rgba(255,255,255,.05);text-decoration:none;color:inherit}
 .member:hover{background:#142238;border-radius:10px}
 .avatar{width:38px;height:38px;border-radius:50%;background:#0E2238;border:1px solid #7BE0FF;display:flex;align-items:center;justify-content:center;color:#D6F7FF;font-weight:700}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,17,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0;z-index:1000}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);text-decoration:none;font-size:10px;font-weight:500;transition:.3s}
+.nav-item.active{color:var(--brand-soft)}
+.nav-item span{font-size:20px}
 </style>
 </head>
 <body>
-<div class="top-bar"><a href="guilds.html" class="back-btn">&#11013;</a><div class="page-title" id="ttl"></div></div>
+<div class="top-bar"><a href="index.html" class="back-btn">&#11013;</a><div class="page-title" id="ttl"></div></div>
 <div class="container">
   <section class="hero" id="hero"></section>
   <h3 class="section-title" id="memTitle"></h3>
   <div id="members"></div>
 </div>
-<script src="north-north-data.js?v=36"></script>
+<script src="data.js?v=40"></script>
+<script src="esc.js?v=40"></script>
 <script>
 (function(){
   var D=window.NORTH_DATA||{}, cur=D.currency||'';
@@ -38,23 +46,24 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   Object.keys(src).forEach(function(k){ var o=src[k]||{}; if(String(o.slug||'').toLowerCase()===String(slug).toLowerCase()){ key=k; g=o; } });
   var ttl=document.getElementById('ttl'), hero=document.getElementById('hero'), members=document.getElementById('members'), mt=document.getElementById('memTitle');
   if(!g){
-    ttl.textContent='\u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f';
-    hero.innerHTML='<div style="text-align:center;color:#8A9BB0;padding:30px">\u0627\u0644\u0642\u0633\u0645 \u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f</div>';
+    ttl.textContent='غير موجود';
+    hero.innerHTML='<div style="text-align:center;color:#8A9BB0;padding:30px">القسم غير موجود</div>';
     mt.style.display='none';
     return;
   }
   ttl.textContent=key;
-  hero.innerHTML='<div style="font-size:44px;text-align:center;margin-bottom:8px">'+(g.icon||'\u2744\ufe0f')+'</div><div style="text-align:center;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px">'+key+'</div><div style="text-align:center;font-size:12px;color:#8A9BB0;line-height:1.8;margin-bottom:12px">'+(g.desc||'')+'</div><div style="display:flex;justify-content:center;gap:14px;font-size:12px;color:#7BE0FF"><span>\u0627\u0644\u062e\u0632\u064a\u0646\u0629: '+Number(g.treasury||0).toLocaleString('en-US')+' '+(cur||'')+'</span><span>\u0627\u0644\u0623\u0639\u0636\u0627\u0621: '+((g.members||[]).length)+'</span></div>';
-  mt.textContent='\u0627\u0644\u0623\u0639\u0636\u0627\u0621';
+  hero.innerHTML='<div style="font-size:44px;text-align:center;margin-bottom:8px">'+__esc(g.icon||'❄\ufe0f')+'</div><div style="text-align:center;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px">'+__esc(key)+'</div><div style="text-align:center;font-size:12px;color:#8A9BB0;line-height:1.8;margin-bottom:12px">'+__esc(g.desc||'')+'</div><div style="display:flex;justify-content:center;gap:14px;font-size:12px;color:#7BE0FF"><span>الخزينة: '+Number(g.treasury||0).toLocaleString('en-US')+' '+(cur||'')+'</span><span>الأعضاء: '+((g.members||[]).length)+'</span></div>';
+  mt.textContent='الأعضاء';
   var ms=g.members||[];
-  if(!ms.length){ members.innerHTML='<div style="text-align:center;color:#8A9BB0;padding:18px">\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0639\u0636\u0627\u0621 \u062d\u0627\u0644\u064a\u0627\u064b</div>'; return; }
+  if(!ms.length){ members.innerHTML='<div style="text-align:center;color:#8A9BB0;padding:18px">لا يوجد أعضاء حاليا\u064b</div>'; return; }
   ms.forEach(function(m){
-    var a=document.createElement('a'); a.className='member'; a.href='profile.html?name='+encodeURIComponent(m.name||'');
-    a.innerHTML='<div style="display:flex;align-items:center;gap:10px"><div class="avatar">'+((m.name||'?').charAt(0))+'</div><div><div style="font-size:13px;font-weight:600;color:#fff">'+(m.name||'')+'</div><div style="font-size:10px;color:#8A9BB0">'+(m.role||'\u0639\u0636\u0648')+'</div></div></div><div style="font-size:12px;font-weight:700;color:#7BE0FF">'+Number(m.balance||0).toLocaleString('en-US')+' '+(cur||'')+'</div>';
+    var a=document.createElement('a'); a.className='member'; a.href='guild-bank/profile.html?name='+encodeURIComponent(m.name||'');
+    a.innerHTML='<div style="display:flex;align-items:center;gap:10px"><div class="avatar">'+__esc((m.name||'?').charAt(0))+'</div><div><div style="font-size:13px;font-weight:600;color:#fff">'+__esc(m.name||'')+'</div><div style="font-size:10px;color:#8A9BB0">'+__esc(m.role||'عضو')+'</div></div></div><div style="font-size:12px;font-weight:700;color:#7BE0FF">'+Number(m.balance||0).toLocaleString('en-US')+' '+(cur||'')+'</div>';
     members.appendChild(a);
   });
 })();
 </script>
-<script src="nav-core.js?v=36"></script>
+<nav class="bottom-nav"></nav>
+<script src="nav-core.js?v=40"></script>
 </body>
 </html>

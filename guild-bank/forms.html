@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الاستمارات | مملكة نورث</title>
 <style>
@@ -111,12 +115,12 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
   <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
 </nav>
-<script src="data.js?v=34"></script>
-<script src="avatars-store.js?v=14"></script>
+<script src="../data.js?v=40"></script>
+<script src="avatars-store.js?v=40"></script>
 <script>
 (function(){
-  var T={title:'\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0644\u0643\u064a\u0629',lore:'\u0623\u0631\u0634\u064a\u0641 \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u0645\u0631\u0627\u0633\u064a\u0645 \u2014 \u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b',all:'\u0627\u0644\u0643\u0644',general:'\u0639\u0627\u0645',total:'\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a',pub:'\u0645\u0646\u0634\u0648\u0631\u0629',pend:'\u0642\u064a\u062f \u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631',fail:'\u0641\u0634\u0644 \u0627\u0644\u0631\u0641\u0639',none:'\u0644\u0627 \u062a\u0648\u062c\u062f \u0627\u0633\u062a\u0645\u0627\u0631\u0627\u062a \u0645\u0637\u0627\u0628\u0642\u0629'};
-  var TYPE={bank_table:'\u062c\u062f\u0648\u0644 \u0627\u0644\u0628\u0646\u0643',warning_delete:'\u062d\u0630\u0641 \u0625\u0646\u0630\u0627\u0631',weekly_kings:'\u0645\u0644\u0648\u0643 \u0627\u0644\u0623\u0633\u0628\u0648\u0639',daily_interaction:'\u0627\u0644\u062a\u0641\u0627\u0639\u0644 \u0627\u0644\u064a\u0648\u0645\u064a',first_message:'\u0623\u0648\u0644 \u0631\u0633\u0627\u0644\u0629',quiz_announce:'\u0625\u0639\u0644\u0627\u0646 \u0645\u0633\u0627\u0628\u0642\u0629',quiz_end:'\u0646\u0647\u0627\u064a\u0629 \u0645\u0633\u0627\u0628\u0642\u0629',sudden_question:'\u0633\u0624\u0627\u0644 \u0645\u0641\u0627\u062c\u0626',question_end:'\u0646\u0647\u0627\u064a\u0629 \u0633\u0624\u0627\u0644',discussion_question:'\u0633\u0624\u0627\u0644 \u0646\u0642\u0627\u0634\u064a',discussion_end:'\u0646\u0647\u0627\u064a\u0629 \u0646\u0642\u0627\u0634',event_announce:'\u0625\u0639\u0644\u0627\u0646 \u0641\u0639\u0627\u0644\u064a\u0629',event_results:'\u0646\u062a\u0627\u0626\u062c \u0641\u0639\u0627\u0644\u064a\u0629',other:'\u0623\u062e\u0631\u0649'};
+  var T={title:'الاستمارات الملكية',lore:'أرشيف الاستمارات والمراسيم — مملكة نورث',all:'الكل',general:'عام',total:'إجمالي الاستمارات',pub:'منشورة',pend:'قيد الانتظار',fail:'فشل الرفع',none:'لا توجد استمارات مطابقة'};
+  var TYPE={bank_table:'جدول البنك',warning_delete:'حذف إنذار',weekly_kings:'ملوك الأسبوع',daily_interaction:'التفاعل اليومي',first_message:'أول رسالة',quiz_announce:'إعلان مسابقة',quiz_end:'نهاية مسابقة',sudden_question:'سؤال مفاجئ',question_end:'نهاية سؤال',discussion_question:'سؤال نقاشي',discussion_end:'نهاية نقاش',event_announce:'إعلان فعالية',event_results:'نتائج فعالية',other:'أخرى'};
   var D=window.NORTH_DATA||{},gs=D.guilds||{};
   var baseForms=Array.isArray(D.forms)?D.forms:[];
   var localForms=[]; try{ localForms=JSON.parse(localStorage.getItem('north_forms_local_v1')||'[]')||[]; }catch(e){ localForms=[]; }
@@ -178,6 +182,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   document.getElementById('btnClearLocal').onclick=function(){ if(confirm('حذف الاستمارات المحفوظة محلياً؟')){ localStorage.removeItem(KEY); location.reload(); } };
 })();
 </script>
-<script src="../nav-core.js?v=34"></script>
+<script src="../nav-core.js?v=40"></script>
 </body>
 </html>

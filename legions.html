@@ -2,8 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Legions</title>
+<title>الفيالق | مملكة نورث</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 :root{--bg:#050811;--card:#0B1424;--brand:#00D4FF;--brand-soft:#7BE0FF;--brand-bright:#D6F7FF;--text:#EDEDED;--muted:#8A9BB0;--border:rgba(123,224,255,.12)}
@@ -21,30 +24,36 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 .nm{font-size:15px;font-weight:700;color:#fff;text-align:center}
 .tr{font-size:12px;color:var(--brand-soft)}
 .sub{font-size:10px;color:var(--muted);text-align:center}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,17,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0;z-index:1000}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);text-decoration:none;font-size:10px;font-weight:500;transition:.3s}
+.nav-item.active{color:var(--brand-soft)}
+.nav-item span{font-size:20px}
 </style>
 </head>
 <body>
-<div class="top-bar"><a href="guilds.html" class="back-btn">&#11013;</a><div class="page-title" id="ttl"></div></div>
+<div class="top-bar"><a href="index.html" class="back-btn">&#11013;</a><div class="page-title" id="ttl"></div></div>
 <div class="container">
   <p class="subtitle" id="sub"></p>
   <div class="grid" id="grid"></div>
 </div>
-<script src="north-north-data.js?v=36"></script>
+<script src="data.js?v=40"></script>
+<script src="esc.js?v=40"></script>
 <script>
 (function(){
   var D=window.NORTH_DATA||{}, cur=D.currency||'';
-  document.getElementById('ttl').textContent='\u0627\u0644\u0641\u064a\u0627\u0644\u0642';
-  document.getElementById('sub').textContent='\u0641\u064a\u0627\u0644\u0642 \u0645\u0645\u0644\u0643\u0629 \u0646\u0648\u0631\u062b \u2014 \u0645\u0648\u0627\u0642\u0639 \u062a\u062c\u0645\u0639 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u062d\u0633\u0628 \u0627\u0644\u0627\u0647\u062a\u0645\u0627\u0645';
+  document.getElementById('ttl').textContent='الفيالق';
+  document.getElementById('sub').textContent='فيالق مملكة نورث — مواقع تجمع الأعضاء حسب الاهتمام';
   var grid=document.getElementById('grid'), L=D.legions||{};
   Object.keys(L).forEach(function(k){
     var g=L[k]||{}, a=document.createElement('a');
     a.href='division.html?type=legion&s='+encodeURIComponent(g.slug||k);
     a.className='card';
-    a.innerHTML='<div class="ic">'+(g.icon||'\u2744\ufe0f')+'</div><div class="nm">'+k+'</div><div class="tr">'+Number(g.treasury||0).toLocaleString('en-US')+' '+(cur||'')+'</div><div class="sub">'+((g.members||[]).length)+' \u0639\u0636\u0648 \u2022 '+(g.desc||'')+'</div>';
+    a.innerHTML='<div class="ic">'+__esc(g.icon||'❄\ufe0f')+'</div><div class="nm">'+__esc(k)+'</div><div class="tr">'+Number(g.treasury||0).toLocaleString('en-US')+' '+(cur||'')+'</div><div class="sub">'+((g.members||[]).length)+' عضو • '+__esc(g.desc||'')+'</div>';
     grid.appendChild(a);
   });
 })();
 </script>
-<script src="nav-core.js?v=36"></script>
+<nav class="bottom-nav"></nav>
+<script src="nav-core.js?v=40"></script>
 </body>
 </html>

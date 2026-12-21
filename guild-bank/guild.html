@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.tunnel.invalid.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -161,10 +161,11 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
   <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
 </nav>
 
-<script src="data.js?v=35"></script>
-<script src="avatars-store.js?v=14"></script>
-<script src="public-filter.js?v=14"></script>
-<script src="guild-normalize.js?v=14"></script>
+<script src="../esc.js?v=40"></script>
+<script src="../data.js?v=40"></script>
+<script src="avatars-store.js?v=40"></script>
+<script src="public-filter.js?v=40"></script>
+<script src="guild-normalize.js?v=40"></script>
 
 <script>
 (function(){
@@ -211,13 +212,13 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
     if (!role) return '';
     var r = String(role).trim();
     var L = {
-      'اللورد': ['\ud83d\udc51', 'rank-lord'],
-      'وزير': ['\ud83c\udfdb\ufe0f', 'rank-minister'],
-      'مشرف': ['\ud83d\udee1\ufe0f', 'rank-moderator'],
-      'عضو': ['\ud83c\udf96\ufe0f', 'rank-member']
+      'اللورد': ['👑', 'rank-lord'],
+      'وزير': ['🏛\ufe0f', 'rank-minister'],
+      'مشرف': ['🛡\ufe0f', 'rank-moderator'],
+      'عضو': ['🎖\ufe0f', 'rank-member']
     };
-    var m = L[r] || ['\u2022', 'rank-member'];
-    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + r + '</span>';
+    var m = L[r] || ['•', 'rank-member'];
+    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + __esc(r) + '</span>';
   };
   window.__startRoyalParticles = function(){
     if (document.getElementById('royalParticles')) return;
@@ -266,7 +267,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 
   if (!guildData) {
     if (nameEl) nameEl.textContent = 'غير محدد';
-    if (treasuryEl) treasuryEl.innerHTML = '0 <span>' + currency + '</span>';
+    if (treasuryEl) treasuryEl.innerHTML = '0 <span>' + __esc(currency) + '</span>';
     if (membersContainer) membersContainer.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted)">لا يوجد أعضاء مسجلون حالياً</p>';
     window.__startRoyalParticles();
     return;
@@ -285,7 +286,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 
   if (treasuryEl) {
     var t = Number(guildData.treasury || 0);
-    window.__countUp(treasuryEl, t, ' <span>' + currency + '</span>');
+    window.__countUp(treasuryEl, t, ' <span>' + __esc(currency) + '</span>');
   }
 
   var members = guildData.members || [];
@@ -301,17 +302,17 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
         a.href = 'profile.html?name=' + encodeURIComponent(m.name);
         a.className = 'member-card';
         var avatarHTML = m.avatar
-          ? '<img src="' + m.avatar + '" alt="' + m.name + '">'
-          : (m.name ? m.name.charAt(0) : '?');
+          ? '<img src="' + __esc(m.avatar) + '" alt="' + __esc(m.name) + '">'
+          : __esc(m.name ? m.name.charAt(0) : '?');
         var roleHTML = window.__rankBadge
           ? window.__rankBadge(m.role)
-          : '<span class="member-role">' + (m.role || '') + '</span>';
+          : '<span class="member-role">' + __esc(m.role || '') + '</span>';
         var bal = Number(m.balance || 0).toLocaleString('en-US') + ' ' + currency;
         a.innerHTML =
           '<div class="member-avatar">' + avatarHTML + '</div>' +
-          '<div class="member-name">' + m.name + '</div>' +
+          '<div class="member-name">' + __esc(m.name) + '</div>' +
           '<div class="member-role-wrap">' + roleHTML + '</div>' +
-          '<div class="member-balance">' + bal + '</div>';
+          '<div class="member-balance">' + __esc(bal) + '</div>';
         membersContainer.appendChild(a);
         window.__attachTilt(a);
       });
@@ -330,42 +331,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 })();
 </script>
 
-<script>
-(function(){
-  var D = window.NORTH_DATA || {};
-  var bot = D.botNumber || '';
-  var params = new URLSearchParams(location.search);
-  var currentName = params.get('name') || 'نورث';
-  function makeReceipt(){
-    var y = new Date().getFullYear();
-    var r = Math.random().toString(36).slice(2,7).toUpperCase();
-    return 'NRTH-' + y + '-' + r;
-  }
-  function openBot(action){
-    if(!bot){ if(window.__toast) window.__toast("رقم البوت غير متاح حالياً"); else alert("رقم البوت غير متاح حالياً"); return; }
-    var msg = action + ': ' + currentName + ' — ' + makeReceipt();
-    window.open('https://wa.me/' + bot + '?text=' + encodeURIComponent(msg), '_blank');
-  }
-  window.__openBot = openBot;
-      if (!arr.length) return;
-    if (arr[0]) { arr[0].setAttribute('href','index.html'); arr[0].onclick = null; }
-    if (arr[1]) { arr[1].setAttribute('href','guilds.html'); arr[1].onclick = null; }
-    if (arr[2]) { arr[2].setAttribute('href','#'); arr[2].onclick = function(e){ e.preventDefault(); openBot('تحويل'); }; }
-    if (arr[3]) { arr[3].setAttribute('href','profile.html?name=' + encodeURIComponent(currentName)); arr[3].onclick = null; }
-    var path = location.pathname.split('/').pop() || 'index.html';
-    for (var j=0;j<arr.length;j++) arr[j].classList.remove('active');
-    if (path.indexOf('profile') !== -1 && arr[3]) arr[3].classList.add('active');
-    else if (path.indexOf('guild') !== -1 && arr[1]) arr[1].classList.add('active');
-    else if (arr[0]) arr[0].classList.add('active');
-  }
-  function run(){}
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
-  /* old fixNav disabled */
-})();
-</script>
-
-<script src="guild-enhance.js?v=14"></script>
+<script src="guild-enhance.js?v=40"></script>
 <script src="../royal-seal-snow.js"></script>
 <script data-marker="NO_DUP_PARTICLES">
 (function(){
@@ -376,7 +342,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 60%);col
 })();
 </script>
 
-<script src="guild-claims.js?v=34"></script>
-<script src="../nav-core.js?v=35"></script>
+<script src="guild-claims.js?v=40"></script>
+<script src="../nav-core.js?v=40"></script>
 </body>
 </html>

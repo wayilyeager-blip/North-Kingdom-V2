@@ -2,7 +2,7 @@
   if (window.__ROYAL_SEAL_SNOW__) return;
   window.__ROYAL_SEAL_SNOW__ = 1;
 
-  var SEAL_TEXT = "\u0645\u0639\u062a\u0645\u062f \u0645\u0646 \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0644\u0643\u064a \u2022 NORTH KINGDOM \u2022 ";
+  var SEAL_TEXT = "معتمد من البنك الملكي • NORTH KINGDOM • ";
   var sealSeq = 0;
 
   var css = "" +
@@ -38,7 +38,7 @@
             '<textPath href="#' + pid + '" startOffset="0%">' + SEAL_TEXT + '</textPath>' +
           '</text>' +
         '</g>' +
-        '<text class="seal-core" x="100" y="101" text-anchor="middle" dominant-baseline="middle" font-size="30">\u2744\uFE0F</text>' +
+        '<text class="seal-core" x="100" y="101" text-anchor="middle" dominant-baseline="middle" font-size="30">❄\uFE0F</text>' +
       '</svg>';
     return wrap;
   }
@@ -56,7 +56,7 @@
     var layer = document.createElement('div');
     layer.id = 'northSnow';
     document.body.appendChild(layer);
-    var chars = ['\u2744','\u2745','\u2746','\u2726','\u2022'];
+    var chars = ['❄','❅','❆','✦','•'];
     var n = window.innerWidth < 480 ? 16 : 26;
     for (var i = 0; i < n; i++){
       var f = document.createElement('span');

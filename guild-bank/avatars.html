@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>إدارة صور الأعضاء | مملكة نورث</title>
@@ -63,14 +67,15 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 </main>
 <input type="file" id="picker" accept="image/*" style="display:none">
 <div id="toast"></div>
-<script src="data.js?v=34"></script>
-<script src="avatars-store.js?v=14"></script>
+<script src="../esc.js?v=40"></script>
+<script src="../data.js?v=40"></script>
+<script src="avatars-store.js?v=40"></script>
 <script>
 (function(){
   var D=window.NORTH_DATA||{}, gs=D.guilds||{};
   var picker=document.getElementById('picker'), current=null;
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t.__tm); t.__tm=setTimeout(function(){ t.classList.remove('show'); },2200); }
-  function avatarHTML(m){ return m.avatar ? '<img src="'+m.avatar+'" alt="">' : (m.name||'?').charAt(0); }
+  function avatarHTML(m){ return m.avatar ? '<img src="'+__esc(m.avatar)+'" alt="">' : __esc((m.name||'?').charAt(0)); }
   function render(){
     var gf=document.getElementById('gFilter').value, wrap=document.getElementById('guilds'); wrap.innerHTML='';
     Object.keys(gs).forEach(function(k){
@@ -83,7 +88,7 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
       if(!ms.length){ var e=document.createElement('div'); e.className='empty'; e.textContent='لا يوجد أعضاء'; grid.appendChild(e); }
       ms.forEach(function(m){
         var card=document.createElement('div'); card.className='member-card';
-        card.innerHTML='<div class="avatar-wrap"><div class="avatar-box">'+avatarHTML(m)+'</div><span class="cam">📷</span></div><div class="member-name">'+m.name+'</div><div class="member-role">'+(m.role||'')+'</div>';
+        card.innerHTML='<div class="avatar-wrap"><div class="avatar-box">'+avatarHTML(m)+'</div><span class="cam">📷</span></div><div class="member-name">'+__esc(m.name)+'</div><div class="member-role">'+__esc(m.role||'')+'</div>';
         card.onclick=function(){ current={ name:m.name, el:card.querySelector('.avatar-box') }; picker.click(); };
         grid.appendChild(card);
       });
@@ -115,6 +120,6 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   render();
 })();
 </script>
-<script src="../nav-core.js?v=34"></script>
+<script src="../nav-core.js?v=40"></script>
 </body>
 </html>
