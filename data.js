@@ -623,7 +623,7 @@ window.NORTH_DATA = {
   },
   "collectLocks": {},
   "weeklyCooldownDays": 7,
-  "collectApiUrl": "https://ministers-donna-uri-pour.tunnel.invalid.com",
+  "collectApiUrl": "",
   "legions": {
     "فيلق مانجا": {
       "slug": "manga",
