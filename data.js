@@ -623,5 +623,52 @@ window.NORTH_DATA = {
   },
   "collectLocks": {},
   "weeklyCooldownDays": 7,
-  "collectApiUrl": "https://ministers-donna-uri-pour.tunnel.invalid.com"
+  "collectApiUrl": "https://ministers-donna-uri-pour.tunnel.invalid.com",
+  "legions": {
+    "فيلق مانجا": {
+      "slug": "manga",
+      "icon": "📖",
+      "desc": "فيلق المانجا",
+      "treasury": 0,
+      "members": []
+    },
+    "فيلق الألعاب": {
+      "slug": "games",
+      "icon": "🎮",
+      "desc": "فيلق الألعاب",
+      "treasury": 0,
+      "members": []
+    },
+    "فيلق المشاهدة": {
+      "slug": "watch",
+      "icon": "📺",
+      "desc": "فيلق المشاهدة",
+      "treasury": 0,
+      "members": []
+    }
+  },
+  "councils": {
+    "مجلس الإسبادا": {
+      "slug": "espa",
+      "icon": "⚔️",
+      "desc": "المجلس العام للمسابقات والفعاليات",
+      "treasury": 0,
+      "members": []
+    },
+    "مجلس الريوكاي": {
+      "slug": "ryokai",
+      "icon": "🛡️",
+      "desc": "رصد المخالفات والإنذارات وسداد المخالفات",
+      "treasury": 0,
+      "members": []
+    },
+    "صحيفة الإيدون": {
+      "slug": "eidon",
+      "icon": "📰",
+      "desc": "نشر أخبار نورث والإشاعات والمسابقات",
+      "treasury": 0,
+      "members": []
+    }
+  },
+  "shop": []
 };
