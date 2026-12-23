@@ -1,0 +1,171 @@
+// auto-extracted page script from guild-bank/guild.html
+
+/* ===== inline script #1 ===== */
+(function(){
+  if (window.__ENHANCE_V2__) return;
+  window.__ENHANCE_V2__ = 1;
+  window.__countUp = function(el, target, suffixHtml, dur){
+    if (!el) return;
+    dur = dur || 1300;
+    target = Number(target) || 0;
+    var start = performance.now();
+    function tick(now){
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(target * eased);
+      el.innerHTML = val.toLocaleString('en-US') + (suffixHtml || '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+  window.__attachTilt = function(el){
+    if (!el || el.__tilt) return;
+    el.__tilt = 1;
+    var raf;
+    function move(e){
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function(){
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 6) + 'deg) rotateY(' + (x * 6) + 'deg)';
+      });
+    }
+    function leave(){
+      el.style.transform = '';
+      el.classList.remove('tilting');
+    }
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerenter', function(){ el.classList.add('tilting'); });
+    el.addEventListener('pointerleave', leave);
+    el.addEventListener('pointercancel', leave);
+  };
+  window.__rankBadge = function(role){
+    if (!role) return '';
+    var r = String(role).trim();
+    var L = {
+      'اللورد': ['👑', 'rank-lord'],
+      'وزير': ['🏛\ufe0f', 'rank-minister'],
+      'مشرف': ['🛡\ufe0f', 'rank-moderator'],
+      'عضو': ['🎖\ufe0f', 'rank-member']
+    };
+    var m = L[r] || ['•', 'rank-member'];
+    return '<span class="rank-badge ' + m[1] + '">' + m[0] + ' ' + __esc(r) + '</span>';
+  };
+  window.__startRoyalParticles = function(){
+    if (document.getElementById('royalParticles')) return;
+    var c = document.createElement('div');
+    c.id = 'royalParticles';
+    document.body.appendChild(c);
+    for (var i = 0; i < 12; i++){
+      var p = document.createElement('div');
+      p.className = 'royal-particle';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (9 + Math.random() * 9) + 's';
+      p.style.animationDelay = (Math.random() * 9) + 's';
+      c.appendChild(p);
+    }
+  };
+})();
+
+/* ===== inline script #2 ===== */
+(function(){
+  var D = window.NORTH_DATA || {};
+  var currency = D.currency || 'بيلي ¥';
+  var params = new URLSearchParams(location.search);
+  var guildName = params.get('g') || 'Valyria';
+  var guildData = (D.guilds && D.guilds[guildName]) || null;
+  if (!guildData && D.guilds) {
+    var _q = String(guildName).toLowerCase();
+    for (var _k in D.guilds) {
+      var _g = D.guilds[_k] || {};
+      if (String(_k).toLowerCase() === _q || String(_g.slug || '').toLowerCase() === _q) { guildName = _k; guildData = _g; break; }
+    }
+  }
+  if (!guildData && D.guilds) {
+    var _q = String(guildName).toLowerCase();
+    for (var _k in D.guilds) {
+      var _g = D.guilds[_k] || {};
+      if (String(_k).toLowerCase() === _q || String(_g.slug || '').toLowerCase() === _q) { guildName = _k; guildData = _g; break; }
+    }
+  }
+
+  var nameEl = document.getElementById('guild-name-display');
+  var iconEl = document.getElementById('header-icon');
+  var treasuryEl = document.getElementById('guild-treasury');
+  var membersContainer = document.getElementById('members-container');
+  var countEl = document.getElementById('members-count');
+
+  if (!guildData) {
+    if (nameEl) nameEl.textContent = 'غير محدد';
+    if (treasuryEl) treasuryEl.innerHTML = '0 <span>' + __esc(currency) + '</span>';
+    if (membersContainer) membersContainer.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted)">لا يوجد أعضاء مسجلون حالياً</p>';
+    window.__startRoyalParticles();
+    return;
+  }
+
+  if (iconEl) iconEl.textContent = guildData.icon || '❄️';
+  if (nameEl) nameEl.textContent = 'نقابة ' + guildName;
+  var _ci=document.getElementById('card-guild-icon'); if(_ci) _ci.textContent = guildData.icon || '❄️';
+  var _cn=document.getElementById('card-guild-name'); if(_cn) _cn.textContent = guildName;
+  var _cl=document.getElementById('card-guild-lord'); if(_cl){
+    var _lord='—';
+    (guildData.members||[]).forEach(function(m){ if((m.role||'').indexOf('اللورد')!==-1) _lord=m.name; });
+    _cl.textContent=_lord;
+  }
+
+
+  if (treasuryEl) {
+    var t = Number(guildData.treasury || 0);
+    window.__countUp(treasuryEl, t, ' <span>' + __esc(currency) + '</span>');
+  }
+
+  var members = guildData.members || [];
+  if (countEl) countEl.textContent = members.length + ' عضو';
+
+  if (membersContainer) {
+    membersContainer.innerHTML = '';
+    if (!members.length) {
+      membersContainer.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted)">لا يوجد أعضاء مسجلون حالياً</p>';
+    } else {
+      members.forEach(function(m){
+        var a = document.createElement('a');
+        a.href = 'profile.html?name=' + encodeURIComponent(m.name);
+        a.className = 'member-card';
+        var avatarHTML = m.avatar
+          ? '<img src="' + __esc(m.avatar) + '" alt="' + __esc(m.name) + '">'
+          : __esc(m.name ? m.name.charAt(0) : '?');
+        var roleHTML = window.__rankBadge
+          ? window.__rankBadge(m.role)
+          : '<span class="member-role">' + __esc(m.role || '') + '</span>';
+        var bal = Number(m.balance || 0).toLocaleString('en-US') + ' ' + currency;
+        a.innerHTML =
+          '<div class="member-avatar">' + avatarHTML + '</div>' +
+          '<div class="member-name">' + __esc(m.name) + '</div>' +
+          '<div class="member-role-wrap">' + roleHTML + '</div>' +
+          '<div class="member-balance">' + __esc(bal) + '</div>';
+        membersContainer.appendChild(a);
+        window.__attachTilt(a);
+      });
+    }
+  }
+
+  var bankCard = document.getElementById('bank-card');
+  if (bankCard) {
+    var seal = document.createElement('div');
+    seal.className = 'guild-seal';
+    seal.textContent = '❄️';
+    bankCard.appendChild(seal);
+    window.__attachTilt(bankCard);
+  }
+  window.__startRoyalParticles();
+})();
+
+/* ===== inline script #3 ===== */
+(function(){
+  if (window.__ROYAL_SEAL_SNOW__) {
+    var p = document.getElementById('royalParticles');
+    if (p) p.remove();
+  }
+})();
