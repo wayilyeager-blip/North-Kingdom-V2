@@ -16,7 +16,7 @@ window.NORTH_DATA = {
           "name": "وائل",
           "role": "عضو",
           "balance": 0,
-          "avatar": "avatars/av_2c0547ca_5d7c62.jpg",
+          "avatar": "avatars/av_3d81f8de_5d7c62.jpg",
           "status": "نشط"
         }
       ]
@@ -56,7 +56,7 @@ window.NORTH_DATA = {
           "name": "وائل",
           "role": "اللورد",
           "balance": 0,
-          "avatar": "avatars/av_2c0547ca_5d7c62.jpg",
+          "avatar": "avatars/av_3d81f8de_5d7c62.jpg",
           "status": "نشط"
         },
         {
