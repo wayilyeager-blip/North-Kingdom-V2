@@ -73,3 +73,35 @@
   document.getElementById('btnCopyCmd').onclick=function(){ var t=document.getElementById('cmdText').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('تم نسخ الأمر'); }); };
   render();
 })();
+
+/* copy-json button */
+(function(){
+  var tb = document.querySelector('.toolbar');
+  if (!tb) return;
+  if (document.getElementById('btnCopyJson')) return;
+  var copyBtn = document.createElement('button');
+  copyBtn.id = 'btnCopyJson';
+  copyBtn.type = 'button';
+  copyBtn.textContent = '\ud83d\udccb \u0646\u0633\u062e JSON';
+  tb.appendChild(copyBtn);
+  var box = document.createElement('textarea');
+  box.id = 'jsonBox';
+  box.readOnly = true;
+  box.style.cssText = 'width:100%;min-height:80px;display:none;background:#0B1424;border:1px solid rgba(123,224,255,.25);border-radius:12px;color:#EDEDED;font-family:monospace;font-size:10px;padding:10px;direction:ltr;margin-top:8px';
+  tb.parentNode.insertBefore(box, tb.nextSibling);
+  copyBtn.onclick = function(){
+    var txt = JSON.stringify(window.__avatars.all(), null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){
+        if(window.__toast) window.__toast('\u062a\u0645 \u0646\u0633\u062e JSON');
+        else alert('\u062a\u0645 \u0646\u0633\u062e JSON');
+      }).catch(function(){
+        box.value = txt; box.style.display='block'; box.select();
+        alert('\u0627\u0646\u0633\u062e \u0645\u0646 \u0627\u0644\u062d\u0642\u0644');
+      });
+    } else {
+      box.value = txt; box.style.display='block'; box.select();
+      alert('\u0627\u0646\u0633\u062e \u0645\u0646 \u0627\u0644\u062d\u0642\u0644');
+    }
+  };
+})();
