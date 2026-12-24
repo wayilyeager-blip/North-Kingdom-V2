@@ -63,7 +63,7 @@
   var D=window.NORTH_DATA||{},name=new URLSearchParams(location.search).get("name")||"نورث",prof={name:name,role:"عضو",balance:0,guild:"",icon:""},gs=D.guilds||{};
   for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){prof={name:ms[i].name,role:ms[i].role||"عضو",balance:ms[i].balance||0,guild:g,icon:gs[g].icon||""};break;}}}
   var btn=document.getElementById("vipBtn");if(!btn)return;
-  var m=document.createElement("div");m.id="vipModal";m.innerHTML='<div class="vip-box"><canvas id="vipCanvas" width="1080" height="1350" style="display:none"></canvas><img id="vipPreview" alt="" style="display:block;max-width:100%;max-height:70vh;width:auto;height:100%;border-radius:14px;margin:0 auto 12px"><div class="vip-actions"><button class="vip-share">مشاركة</button><button class="vip-save">حفظ الصورة</button><button class="vip-close">إغلاق</button></div></div>';document.body.appendChild(m);
+  var m=document.createElement("div");m.id="vipModal";m.innerHTML='<div class="vip-box"><canvas id="vipCanvas" width="1080" height="1350" style="display:none"></canvas><img id="vipPreview" alt="" style="display:block;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:14px;margin:0 auto 12px"><div class="vip-actions"><button class="vip-share">مشاركة</button><button class="vip-save">حفظ الصورة</button><button class="vip-close">إغلاق</button></div></div>';document.body.appendChild(m);
   var cv=document.getElementById("vipCanvas");
   function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
   function loadImg(s){return new Promise(function(r){var i=new Image();if(/^https?:\/\//i.test(s)){i.crossOrigin="anonymous";}i.onload=function(){r(i);};i.onerror=function(){r(null);};i.src=s;});}
@@ -97,7 +97,7 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
     c.fillStyle="#C9D6E3";c.font='500 20px "IBM Plex Sans Arabic",sans-serif';c.fillText("صقيع الشمال، وهيبة وجلال",W/2,1256);
   }
   function dl(){cv.toBlob(function(b){var a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download="North-VIP-"+prof.name+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);},"image/png");}
-  btn.onclick=async function(){try{await draw();var _pv=document.getElementById("vipPreview");if(_pv)_pv.src=vipCanvas.toDataURL("image/png");m.classList.add("open");}catch(e){window.__toast("تعذر إنشاء البطاقة");}};
+  btn.onclick=async function(){try{await draw();var _pv=document.getElementById("vipPreview");if(_pv){try{var _cv=document.getElementById("vipCanvas")||(typeof cv!=="undefined"?cv:null);if(_cv)_pv.src=_cv.toDataURL("image/png");}catch(_e){console.log("preview err:",_e);}}m.classList.add("open");}catch(e){window.__toast("تعذر إنشاء البطاقة");}};
   m.querySelector(".vip-save").onclick=dl;
   m.querySelector(".vip-close").onclick=function(){m.classList.remove("open");};
   m.onclick=function(e){if(e.target===m)m.classList.remove("open");};

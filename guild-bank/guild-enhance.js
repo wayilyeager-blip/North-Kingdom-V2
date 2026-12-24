@@ -51,7 +51,7 @@
   var cardBtn=document.getElementById('gCardBtn');
   if(cardBtn){
     var modal=document.createElement('div');modal.id='gModal';
-    modal.innerHTML='<div class="g-box"><canvas id="gCanvas" width="1080" height="1350" style="display:none"></canvas><img id="gPreview" alt="" style="display:block;max-width:100%;max-height:70vh;width:auto;height:100%;border-radius:14px;margin:0 auto 12px"><div class="g-btns"><button type="button" class="g-share">مشاركة</button><button type="button" class="g-save">حفظ الصورة</button><button type="button" class="g-close">إغلاق</button></div></div>';
+    modal.innerHTML='<div class="g-box"><canvas id="gCanvas" width="1080" height="1350" style="display:none"></canvas><img id="gPreview" alt="" style="display:block;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:14px;margin:0 auto 12px"><div class="g-btns"><button type="button" class="g-share">مشاركة</button><button type="button" class="g-save">حفظ الصورة</button><button type="button" class="g-close">إغلاق</button></div></div>';
     document.body.appendChild(modal);
     var cv=document.getElementById('gCanvas');
     function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
@@ -95,7 +95,7 @@
       } finally { busy=false; }
     }
     function dl(){cv.toBlob(function(b){var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='North-Guild-'+slug+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);},'image/png');}
-    cardBtn.onclick=async function(){try{await draw();var _pv=document.getElementById("gPreview");if(_pv)_pv.src=gCanvas.toDataURL("image/png");modal.classList.add('open');}catch(e){toast('تعذر إنشاء البطاقة');}};
+    cardBtn.onclick=async function(){try{await draw();var _pv=document.getElementById("gPreview");if(_pv){try{var _cv=document.getElementById("gCanvas")||(typeof cv!=="undefined"?cv:null);if(_cv)_pv.src=_cv.toDataURL("image/png");}catch(_e){console.log("preview err:",_e);}}modal.classList.add('open');}catch(e){toast('تعذر إنشاء البطاقة');}};
     modal.querySelector('.g-save').onclick=dl;
     modal.querySelector('.g-close').onclick=function(){modal.classList.remove('open');};
     modal.onclick=function(e){if(e.target===modal)modal.classList.remove('open');};
