@@ -1,22 +1,3 @@
-/* NORTH_PROFILE_GUARD: prefer guild from ?g= or referrer */
-(function(){
-  try {
-    var q = new URLSearchParams(location.search);
-    var g = q.get('g');
-    if (!g && document.referrer && document.referrer.indexOf('guild.html') !== -1) {
-      var r = new URL(document.referrer);
-      g = r.searchParams.get('g');
-    }
-    if (!g) return;
-    var D = window.NORTH_DATA;
-    if (!D || !Array.isArray(D.guilds)) return;
-    var i = D.guilds.findIndex(function(x){ return x && (x.name === g || x.id === g); });
-    if (i > 0) {
-      var it = D.guilds.splice(i, 1)[0];
-      D.guilds.unshift(it);
-    }
-  } catch(e) {}
-})();
 // auto-extracted page script from guild-bank/profile.html
 
 
@@ -58,7 +39,18 @@
   var D=window.NORTH_DATA||{},cur=D.currency||"بيلي ¥",bot=D.botNumber||"";
   var name=new URLSearchParams(location.search).get("name")||"نورث";
   var member=null,gName="",gIcon="",gs=D.guilds||{};
-  for(var g in gs){var ms=gs[g].members||[];for(var i=0;i<ms.length;i++){if(ms[i].name===name){member=ms[i];gName=g;gIcon=gs[g].icon||"";break;}}if(member)break;}
+  var q=String(new URLSearchParams(location.search).get("g")||"").toLowerCase();
+function hit(k){
+  return q&&(k.toLowerCase()===q||String(gs[k].slug||"").toLowerCase()===q)?1:0;
+}
+var keys=Object.keys(gs).sort(function(a,b){return hit(b)-hit(a);});
+for(var n=0;n<keys.length;n++){
+  var g=keys[n],ms=gs[g].members||[];
+  for(var i=0;i<ms.length;i++){
+    if(ms[i].name===name){member=ms[i];gName=g;gIcon=gs[g].icon||"";break;}
+  }
+  if(member)break;
+}
   function fmt(n){return Number(n||0).toLocaleString("en-US");}
   var role=(member&&member.role)||"عضو",bal=Number((member&&member.balance)||0);
   document.getElementById("p-name").textContent=name;

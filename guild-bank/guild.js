@@ -131,7 +131,7 @@
     } else {
       members.forEach(function(m){
         var a = document.createElement('a');
-        a.href = 'profile.html?name=' + encodeURIComponent(m.name);
+        a.href = 'profile.html?name=' + encodeURIComponent(m.name) + '&g=' + encodeURIComponent(guildName);
         a.className = 'member-card';
         var avatarHTML = m.avatar
           ? '<img src="' + __esc(window.__avatarUrl(m.avatar)) + '" alt="' + __esc(m.name) + '">'
