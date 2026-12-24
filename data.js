@@ -30,7 +30,7 @@ window.NORTH_DATA = {
           "name": "ميساكي",
           "role": "عضو",
           "balance": 0,
-          "avatar": "",
+          "avatar": "avatars/av_3d81f8de_5d7c62.jpg",
           "status": "نشط"
         }
       ]
