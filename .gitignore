@@ -42,3 +42,4 @@ PROJECT.md
 ds.js
 test-ds.js
 north-backups/
+*.bak*

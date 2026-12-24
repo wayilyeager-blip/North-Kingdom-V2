@@ -1,3 +1,22 @@
+/* NORTH_PROFILE_GUARD: prefer guild from ?g= or referrer */
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var g = q.get('g');
+    if (!g && document.referrer && document.referrer.indexOf('guild.html') !== -1) {
+      var r = new URL(document.referrer);
+      g = r.searchParams.get('g');
+    }
+    if (!g) return;
+    var D = window.NORTH_DATA;
+    if (!D || !Array.isArray(D.guilds)) return;
+    var i = D.guilds.findIndex(function(x){ return x && (x.name === g || x.id === g); });
+    if (i > 0) {
+      var it = D.guilds.splice(i, 1)[0];
+      D.guilds.unshift(it);
+    }
+  } catch(e) {}
+})();
 // auto-extracted page script from guild-bank/profile.html
 
 
