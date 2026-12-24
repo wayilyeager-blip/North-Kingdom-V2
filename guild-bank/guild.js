@@ -134,7 +134,7 @@
         a.href = 'profile.html?name=' + encodeURIComponent(m.name);
         a.className = 'member-card';
         var avatarHTML = m.avatar
-          ? '<img src="' + __esc(m.avatar) + '" alt="' + __esc(m.name) + '">'
+          ? '<img src="' + __esc(window.__avatarUrl(m.avatar)) + '" alt="' + __esc(m.name) + '">'
           : __esc(m.name ? m.name.charAt(0) : '?');
         var roleHTML = window.__rankBadge
           ? window.__rankBadge(m.role)

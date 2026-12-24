@@ -7,6 +7,12 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   };
+  window.__avatarUrl = function(p){
+    if(!p) return '';
+    if(/^(https?:|data:|\/|\.\.\/)/i.test(p)) return p;
+    return '../' + p;
+  };
+
 
   window.__countUp = function(el, target, suffixHtml, dur){
     if (!el) return;

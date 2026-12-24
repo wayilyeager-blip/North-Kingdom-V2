@@ -29,7 +29,7 @@
   var D=window.NORTH_DATA||{}, gs=D.guilds||{};
   var picker=document.getElementById('picker'), current=null;
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t.__tm); t.__tm=setTimeout(function(){ t.classList.remove('show'); },2200); }
-  function avatarHTML(m){ return m.avatar ? '<img src="'+__esc(m.avatar)+'" alt="">' : __esc((m.name||'?').charAt(0)); }
+  function avatarHTML(m){ return m.avatar ? '<img src="'+__esc(window.__avatarUrl(m.avatar))+'" alt="">' : __esc((m.name||'?').charAt(0)); }
   function render(){
     var gf=document.getElementById('gFilter').value, wrap=document.getElementById('guilds'); wrap.innerHTML='';
     Object.keys(gs).forEach(function(k){

@@ -46,7 +46,7 @@
   var rEl=document.getElementById("p-role");rEl.innerHTML=window.__rankBadge(role);if(role==="اللورد")rEl.classList.add("rank-lord");
   document.getElementById("p-guild").textContent=(gIcon?gIcon+" ":"")+(gName||"غير محدد");
   window.__countUp(document.getElementById("p-balance"),bal,' <span>'+__esc(cur)+'</span>');
-  var av=document.getElementById("p-avatar");if(member&&member.avatar)av.innerHTML='<img src="'+__esc(member.avatar)+'">';else av.textContent=name.charAt(0);
+  var av=document.getElementById("p-avatar");if(member&&member.avatar)av.innerHTML='<img src="'+__esc(window.__avatarUrl(member.avatar))+'">';else av.textContent=name.charAt(0);
   var mid=window.__memberId(name);document.getElementById("p-member-id").textContent=mid;
   document.getElementById("copyId").onclick=function(){function ok(){window.__toast("تم نسخ رقم العضوية");}if(navigator.clipboard){navigator.clipboard.writeText(mid).then(ok).catch(function(){window.__toast(mid);});}else window.__toast(mid);};
   function openBot(a){
@@ -84,7 +84,7 @@
     rr(c,W/2-70,480,140,140,30);c.fillStyle="#0E2238";c.fill();
 var _avSrc=prof.avatar||"";if(!_avSrc){try{var _gsx=(window.NORTH_DATA&&window.NORTH_DATA.guilds)||{};for(var _gx in _gsx){var _mxs=_gsx[_gx].members||[];for(var _ix=0;_ix<_mxs.length;_ix++){if(_mxs[_ix].name===prof.name){_avSrc=_mxs[_ix].avatar||"";break;}}if(_avSrc)break;}}catch(e){}}
 var _okAv=false;
-if(_avSrc){try{var _aimg=await loadImg(_avSrc);if(_aimg){c.save();rr(c,W/2-70,480,140,140,30);c.clip();var _sc=Math.max(140/_aimg.width,140/_aimg.height);var _dw=_aimg.width*_sc,_dh=_aimg.height*_sc;c.drawImage(_aimg,W/2-_dw/2,550-_dh/2,_dw,_dh);c.restore();_okAv=true;}}catch(e){}}
+if(_avSrc){try{var _aimg=await loadImg(window.__avatarUrl(_avSrc));if(_aimg){c.save();rr(c,W/2-70,480,140,140,30);c.clip();var _sc=Math.max(140/_aimg.width,140/_aimg.height);var _dw=_aimg.width*_sc,_dh=_aimg.height*_sc;c.drawImage(_aimg,W/2-_dw/2,550-_dh/2,_dw,_dh);c.restore();_okAv=true;}}catch(e){}}
 if(!_okAv){c.fillStyle="#7BE0FF";c.font='700 62px "IBM Plex Sans Arabic",sans-serif';c.fillText((prof.name||"?").charAt(0),W/2,554);}
 c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
     c.fillStyle="#EDEDED";c.font='700 68px "IBM Plex Sans Arabic",sans-serif';c.fillText(prof.name,W/2,695);
