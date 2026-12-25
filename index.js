@@ -115,20 +115,27 @@
 })();
 
 
-/* HIDE_BANK_ACTIONS */
+/* SAFE_HIDE_BANK_ACTIONS_V2 */
 (function(){
-  function removeBankCards(){
-    var words = ['كشف حساب','تحويل','إيداع','ايداع','سحب'];
-    var els = document.querySelectorAll('button, a, .card, .action-card, .tile, [role="button"]');
-    els.forEach(function(el){
-      var txt = String(el.textContent||'').trim();
-      if (!txt || txt.length > 40) return;
-      if (words.some(function(w){ return txt === w || (txt.length <= 25 && txt.indexOf(w) !== -1); })){
-        var card = el.closest('.card, .action-card, .tile, .grid > *, button, a') || el;
-        card.remove();
+  var words = ['كشف حساب','تحويل','إيداع','ايداع','سحب'];
+  function hideBank(){
+    var els = document.querySelectorAll('button, a, .card, .action-card, .tile, [role="button"], div');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children && el.children.length > 3) continue;
+      var txt = (el.textContent || '').trim();
+      if (!txt || txt.length > 28) continue;
+      var match = false;
+      for (var j = 0; j < words.length; j++) {
+        if (txt === words[j] || (txt.indexOf(words[j]) !== -1 && txt.length <= 20)) { match = true; break; }
       }
-    });
+      if (match) {
+        var card = el.closest('.card, .action-card, .tile, .grid > *, button, a') || el;
+        if (card && card.style) card.style.display = 'none';
+      }
+    }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(removeBankCards, 30); setTimeout(removeBankCards, 300); });
-  else { setTimeout(removeBankCards, 30); setTimeout(removeBankCards, 300); }
+  setTimeout(hideBank, 40);
+  setTimeout(hideBank, 250);
+  setTimeout(hideBank, 700);
 })();
