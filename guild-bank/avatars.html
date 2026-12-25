@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>إدارة صور الأعضاء | مملكة نورث</title>
-<link rel="stylesheet" href="../common.css?v=1798238606083">
+<link rel="stylesheet" href="../common.css?v=1798238608458">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');*{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:30px}
@@ -51,16 +51,16 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
   <div style="width:34px"></div>
 </header>
 <main class="container">
-  <section class="info-card">اضغط على أي عضو لاختيار صورته من معرض الجوال. الصورة تنضغط تلقائياً وتنحفظ على جهازك وتثبت بعد التحديث. لما تبي تظهر للجميع: نزّل avatars.json ثم شغّل أمر Termux الموجود بالأسفل.</section>
+  <section class="info-card">اضغط على أي عضو لاختيار صورته من معرض الجوال. الصورة تنضغط تلقائياً وتنحفظ على جهازك وتثبت بعد التحديث. لما تبي تظهر للجميع: نزّل avatars.js?v=1798238608458on ثم شغّل أمر Termux الموجود بالأسفل.</section>
   <div class="toolbar">
     <select id="gFilter"></select>
-    <button id="btnDownload" type="button">⬇ تنزيل avatars.json</button>
+    <button id="btnDownload" type="button">⬇ تنزيل avatars.js?v=1798238608458on</button>
     <button id="btnClear" type="button">🧹 مسح المحلي</button>
   </div>
   <div id="guilds"></div>
   <div class="cmd-card">
     أمر الرفع للجميع في Termux:
-    <code id="cmdText">node tools/apply_avatars.js ~/storage/downloads/avatars.json</code>
+    <code id="cmdText">node tools/apply_avatars.js?v=1798238608458 ~/storage/downloads/avatars.js?v=1798238608458on</code>
     <button id="btnCopyCmd" type="button">نسخ الأمر</button>
   </div>
 </main>
@@ -68,9 +68,9 @@ body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);col
 <div id="toast"></div>
 <script src="../esc.js?v=202612241840"></script>
 <script src="../common.js?v=1798238606083"></script>
-<script src="../data.js?v=1798238606083"></script>
+<script src="../data.js?v=1798238608458"></script>
 <script src="avatars-store.js?v=202612241840"></script>
-<script src="avatars.js?v=1798238606083"></script>
+<script src="avatars.js?v=1798238608458"></script>
 <script src="../nav-core.js?v=202612241840"></script>
 </body>
 </html>

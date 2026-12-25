@@ -105,3 +105,22 @@
     }
   };
 })();
+
+
+/* NORTH_AVATARS_READONLY */
+(function(){
+  function lock(){
+    try {
+      document.querySelectorAll('input[type="file"]').forEach(function(el){ el.remove(); });
+      var ban = ['رفع صورة','حفظ الصورة','إضافة صورة','اضافة صورة','تعديل الصورة','تغيير الصورة','حذف الصورة','تحديث الصورة'];
+      document.querySelectorAll('button, a, [role="button"], .btn').forEach(function(el){
+        var t = String(el.textContent || '').trim();
+        if (ban.some(function(x){ return t.indexOf(x) !== -1; })) el.remove();
+      });
+      // أي عناصر drag/drop upload
+      document.querySelectorAll('.dropzone, .upload-box, [data-upload]').forEach(function(el){ el.remove(); });
+    } catch(e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(lock, 30); setTimeout(lock, 300); });
+  else { setTimeout(lock, 30); setTimeout(lock, 300); }
+})();

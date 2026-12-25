@@ -158,3 +158,52 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
+
+/* NORTH_PROFILE_CLEANUP */
+(function(){
+  function norm(s){ return String(s == null ? '' : s).trim(); }
+  var exactBan = [
+    'إدارة صور الأعضاء', 'ادارة صور الاعضاء', 'صور الأعضاء',
+    'كشف حساب', 'سحب', 'تحويل', 'إيداع', 'ايداع',
+    'إدارة الصور', 'ادارة الصور'
+  ];
+  function isBanned(txt){
+    var t = norm(txt);
+    if (!t) return false;
+    for (var i = 0; i < exactBan.length; i++) {
+      if (t === exactBan[i]) return true;
+    }
+    // لو الزر/العنصر نصه يجمع أكثر من كلمة مثل "سحب" مع أيقونة
+    if (t.length <= 30 && /(كشف حساب|إدارة صور الأعضاء|ادارة صور الاعضاء|^سحب$|^تحويل$|^إيداع$|^ايداع$)/.test(t)) return true;
+    return false;
+  }
+  function clean(){
+    try {
+      // احذف روابط/أزرار/بطاقات تطابق النصوص الممنوعة
+      var nodes = document.querySelectorAll('button, a, [role="button"], .btn, .card, .action-card, div, li');
+      var toRemove = [];
+      nodes.forEach(function(el){
+        var t = norm(el.textContent);
+        if (!t || t.length > 60) return;
+        if (isBanned(t)) {
+          // ارفع لأقرب حاوية قابلة للنقر/بطاقة صغيرة
+          var target = el;
+          var p = el.closest('button, a, [role="button"], .btn, .action-card, .card, .grid > *');
+          if (p && norm(p.textContent).length <= 60) target = p;
+          toRemove.push(target);
+        }
+      });
+      toRemove.forEach(function(el){ try { el.remove(); } catch(e) {} });
+
+      // احذف أي رابط يشير إلى avatars.html من صفحة العضو
+      document.querySelectorAll('a[href*="avatars.html"], button[data-avatars]').forEach(function(el){
+        // لكن لو الصفحة نفسها avatars.html لا تحذف الروابط المؤدية للبقاء؟ هنا نحن في profile
+        if (location.pathname.indexOf('profile.html') !== -1) el.remove();
+      });
+    } catch(e) {}
+  }
+  function run(){ setTimeout(clean, 30); setTimeout(clean, 250); setTimeout(clean, 700); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
