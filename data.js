@@ -11,530 +11,43 @@ window.NORTH_DATA = {
       "slug": "akami",
       "icon": "❄️",
       "treasury": 0,
-      "members": [
-        {
-          "name": "وائل",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "avatars/av_3d81f8de_5d7c62.jpg",
-          "status": "نشط"
-        }
-      ]
+      "members": [],
+      "hasMembers": 1
     },
     "Hellsing": {
       "slug": "hellsing",
       "icon": "🩸",
       "treasury": 0,
-      "members": [
-        {
-          "name": "ميساكي",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "avatars/av_3d81f8de_5d7c62.jpg",
-          "status": "نشط"
-        }
-      ]
+      "members": [],
+      "hasMembers": 1
     },
     "Uranus": {
       "slug": "uranus",
       "icon": "💠",
       "treasury": 0,
-      "members": []
+      "members": [],
+      "hasMembers": 1
     },
     "Koji": {
       "slug": "koji",
       "icon": "📖",
       "treasury": 0,
-      "members": []
+      "members": [],
+      "hasMembers": 1
     },
     "Valyria": {
       "slug": "valyria",
       "icon": "🧭",
       "treasury": 0,
-      "members": [
-        {
-          "name": "وائل",
-          "role": "اللورد",
-          "balance": 0,
-          "avatar": "avatars/av_3d81f8de_5d7c62.jpg",
-          "status": "نشط"
-        },
-        {
-          "name": "Akai",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Cup Cake",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Dou ابو جمان",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Ftoon سفيرا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Gambul Yaz",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Luffy 🩸",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "LuLu Catty",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "MEsh",
-          "role": "مشرف",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Salem غايان 🩸",
-          "role": "مشرف",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "Taka داروين",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "~Lucién",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "|| ~",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "~ فارس القرني",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "~ A",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "~ انبيا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "~ اوس خليفة",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "~ تايندا سندويشة جبنة",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ايبو كوجي مسؤول السايفر",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ليفاي قولدن",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "اكاشي فاليريا",
-          "role": "مشرف",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ذبيان",
-          "role": "مشرف",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "فارس وينتر",
-          "role": "مشرف",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ليو ليا💕💕",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "انتارس",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "انيا شيبويا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ايبانيز جيسون 🕯️🩸",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ديابلو فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "روبن فاليريا Sabin",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "روكيا جديدة",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "سبرانو فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "صفاء",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "في رون",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "كاسيدي فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "كيرا بوعتب",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "مراقب فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "معتز غريب عجيب",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ميكاسا مسؤولة متجر هورا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "يونا الاصلية روبي",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ابوهايف الاصلي",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ارثر دين قولدن",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "استا فيصل القحطاني",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "اسونا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "اولمايت فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ايرين",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ايرين وائل البنك",
-          "role": "مشرف",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "برادلي فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "جوني فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "دين فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ديو فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "زاك 🦋",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "زوزو كيم فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "سانجي 🕯️",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "شارلوك",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "غريمر",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "قانس فاليريا من توجي",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "كيرا وينتر",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "كينو من طرف مارني",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "مارني فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "مايكي قائد الاسبادا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ميو هايف",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "نيل زيارة اثينا تنتهي الاحد",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "هاك الملكع",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "هيتوكا فاليريا",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "وزير ويتشر",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "يامي فاليريا طرف ابو جمان",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "يوها احمد مطور البوت",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        },
-        {
-          "name": "ミルクティー",
-          "role": "عضو",
-          "balance": 0,
-          "avatar": "",
-          "status": "نشط"
-        }
-      ]
+      "members": [],
+      "hasMembers": 1
     },
     "Kayo": {
       "slug": "kayo",
       "icon": "⚜️",
       "treasury": 0,
-      "members": []
+      "members": [],
+      "hasMembers": 1
     },
     "Tsuki Yami": {
       "slug": "tsukiyami",
@@ -543,7 +56,8 @@ window.NORTH_DATA = {
       "members": [],
       "femaleOnly": true,
       "locked": true,
-      "lordPhone": ""
+      "lordPhone": "",
+      "hasMembers": 1
     },
     "Black Moon": {
       "slug": "blackmoon",
@@ -552,7 +66,8 @@ window.NORTH_DATA = {
       "members": [],
       "femaleOnly": true,
       "locked": true,
-      "lordPhone": ""
+      "lordPhone": "",
+      "hasMembers": 1
     },
     "Death note": {
       "slug": "deathnote",
@@ -561,7 +76,8 @@ window.NORTH_DATA = {
       "members": [],
       "femaleOnly": true,
       "locked": true,
-      "lordPhone": ""
+      "lordPhone": "",
+      "hasMembers": 1
     }
   },
   "noAnnounce": [
@@ -625,24 +141,57 @@ window.NORTH_DATA = {
   "weeklyCooldownDays": 7,
   "collectApiUrl": "",
   "legions": {
-    "فيلق مانجا": {
-      "slug": "manga",
-      "icon": "📖",
-      "desc": "فيلق المانجا",
-      "treasury": 0,
-      "members": []
-    },
-    "فيلق الألعاب": {
+    "فيلق الالعاب 🎲": {
       "slug": "games",
-      "icon": "🎮",
-      "desc": "فيلق الألعاب",
+      "icon": "🎲",
+      "desc": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
+      "link": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
+      "url": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
       "treasury": 0,
       "members": []
     },
-    "فيلق المشاهدة": {
+    "فيلق الرياضة ⚽": {
+      "slug": "sports",
+      "icon": "⚽",
+      "desc": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
+      "link": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
+      "url": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
+      "treasury": 0,
+      "members": []
+    },
+    "فيلق المانجا 📓": {
+      "slug": "manga",
+      "icon": "📓",
+      "desc": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
+      "link": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
+      "url": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
+      "treasury": 0,
+      "members": []
+    },
+    "فيلق المواهب 🎨": {
+      "slug": "talent",
+      "icon": "🎨",
+      "desc": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
+      "link": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
+      "url": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
+      "treasury": 0,
+      "members": []
+    },
+    "فيلق المشاهدة 🎬": {
       "slug": "watch",
-      "icon": "📺",
-      "desc": "فيلق المشاهدة",
+      "icon": "🎬",
+      "desc": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
+      "link": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
+      "url": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
+      "treasury": 0,
+      "members": []
+    },
+    "إعلانات الفيالق ♠️": {
+      "slug": "announce",
+      "icon": "♠️",
+      "desc": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
+      "link": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
+      "url": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
       "treasury": 0,
       "members": []
     }
