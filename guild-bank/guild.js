@@ -263,3 +263,21 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+
+/* HIDE_GUILD_AVATAR_BTN */
+(function(){
+  function removeAv(){
+    var els = document.querySelectorAll('a, button, .btn, .action-card, .card');
+    els.forEach(function(el){
+      var txt = String(el.textContent||'').trim();
+      var href = el.getAttribute && (el.getAttribute('href') || '');
+      if ((href && href.indexOf('avatars.html') !== -1) || txt.indexOf('صور الأعضاء') !== -1 || txt.indexOf('إدارة صور الأعضاء') !== -1){
+        var target = el.closest('a, button, .btn, .action-card, .card') || el;
+        target.remove();
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(removeAv, 30); setTimeout(removeAv, 300); });
+  else { setTimeout(removeAv, 30); setTimeout(removeAv, 300); }
+})();
