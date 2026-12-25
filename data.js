@@ -72,6 +72,9 @@ window.NORTH_DATA = {
       "slug": "valyria",
       "icon": "🧭",
       "treasury": 0,
+      "lord": "ميساكي",
+      "leader": "ميساكي",
+      "owner": "ميساكي",
       "members": [
         {
           "id": "m_f896ea6c52",
