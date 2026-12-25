@@ -54,7 +54,13 @@ window.NORTH_DATA = {
       "slug": "hellsing",
       "icon": "🩸",
       "treasury": 0,
-      "members": []
+      "members": [
+        {
+          "id": "m_4b91c22942",
+          "name": "وائل",
+          "role": "فارس"
+        }
+      ]
     },
     "Uranus": {
       "slug": "uranus",
