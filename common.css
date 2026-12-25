@@ -58,32 +58,3 @@ body{
 .empty{text-align:center;color:var(--text-muted);font-size:12px;padding:18px 0}
 
 
-/* LEGIONS_V2_STYLE */
-.legions-v2-wrap{max-width:860px;margin:0 auto;padding:14px 14px 90px}
-.legions-v2-brand{text-align:center;margin:8px 0 6px;color:#7BE0FF;font-weight:700;font-size:1.05rem;letter-spacing:.3px}
-.legions-v2-sub{text-align:center;color:#8A9BB0;font-size:.85rem;margin-bottom:16px}
-.legions-v2-grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:620px){.legions-v2-grid{grid-template-columns:repeat(2,1fr)}}
-.legion-v2-card{
-  background:linear-gradient(180deg,#0B1424,#0F1B30);
-  border:1px solid rgba(0,212,255,.18);
-  border-radius:18px;
-  padding:18px 16px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
-  transition:transform .18s ease,border-color .18s ease;
-}
-.legion-v2-card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.45)}
-.legion-v2-icon{font-size:2.6rem;line-height:1;filter:drop-shadow(0 0 10px rgba(0,212,255,.35))}
-.legion-v2-name{color:#EDEDED;font-weight:700;font-size:1.08rem}
-.legion-v2-desc{color:#8A9BB0;font-size:.86rem;line-height:1.5}
-.legion-v2-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  margin-top:4px;padding:10px 18px;border-radius:999px;
-  background:linear-gradient(90deg,#00D4FF,#0077aa);
-  color:#050811;font-weight:800;font-size:.9rem;text-decoration:none;
-  width:100%;max-width:240px;
-}
-.legion-v2-btn:hover{filter:brightness(1.08)}
-.legions-v2-footer{text-align:center;margin-top:28px;color:#7BE0FF;font-size:.92rem;font-weight:600;letter-spacing:.3px}
-

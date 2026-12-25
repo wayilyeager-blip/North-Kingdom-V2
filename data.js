@@ -141,7 +141,7 @@ window.NORTH_DATA = {
   "weeklyCooldownDays": 7,
   "collectApiUrl": "",
   "legions": {
-    "فيلق الالعاب 🎲": {
+    "فيلق الالعاب": {
       "slug": "games",
       "icon": "🎲",
       "desc": "قروب واتساب رسمي — اضغط للانضمام",
@@ -150,7 +150,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": []
     },
-    "فيلق الرياضة ⚽": {
+    "فيلق الرياضة": {
       "slug": "sports",
       "icon": "⚽",
       "desc": "قروب واتساب رسمي — اضغط للانضمام",
@@ -159,7 +159,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": []
     },
-    "فيلق المانجا 📓": {
+    "فيلق المانجا": {
       "slug": "manga",
       "icon": "📓",
       "desc": "قروب واتساب رسمي — اضغط للانضمام",
@@ -168,7 +168,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": []
     },
-    "فيلق المواهب 🎨": {
+    "فيلق المواهب": {
       "slug": "talent",
       "icon": "🎨",
       "desc": "قروب واتساب رسمي — اضغط للانضمام",
@@ -177,7 +177,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": []
     },
-    "فيلق المشاهدة 🎬": {
+    "فيلق المشاهدة": {
       "slug": "watch",
       "icon": "🎬",
       "desc": "قروب واتساب رسمي — اضغط للانضمام",
@@ -186,7 +186,7 @@ window.NORTH_DATA = {
       "treasury": 0,
       "members": []
     },
-    "إعلانات الفيالق ♠️": {
+    "إعلانات الفيالق": {
       "slug": "announce",
       "icon": "♠️",
       "desc": "قروب واتساب رسمي — اضغط للانضمام",
@@ -219,9 +219,5 @@ window.NORTH_DATA = {
       "members": []
     }
   },
-  "shop": [],
-  "legions_brand": {
-    "header": "*• ✠  ♠️ فيالق نورث ♠️  ✠ •*",
-    "footer": "◜♠️Nᴏʀᴛʜ ⋄ Kʏᴏᴅᴀɪ 🎴⇃王国◞"
-  }
+  "shop": []
 };
