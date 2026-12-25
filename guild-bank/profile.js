@@ -151,7 +151,7 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
     };
     var cp=document.getElementById('copyId');
     if(cp&&cp.parentNode&&!document.getElementById('goAvatars')){
-      var a=document.createElement('a'); a.id='goAvatars'; a.href='avatars.html'; a.textContent='🖼️ إدارة صور الأعضاء';
+      var a=document.createElement('a'); a.id='goAvatars'; a.href='guilds.html'; a.textContent='🖼️ إدارة صور الأعضاء';
       a.style.cssText='display:block;text-align:center;margin-top:8px;font-size:11px;color:#7BE0FF;text-decoration:none';
       cp.parentNode.insertBefore(a,cp.nextSibling);
     }
@@ -196,9 +196,9 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
       });
       toRemove.forEach(function(el){ try { el.remove(); } catch(e) {} });
 
-      // احذف أي رابط يشير إلى avatars.html من صفحة العضو
-      document.querySelectorAll('a[href*="avatars.html"], button[data-avatars]').forEach(function(el){
-        // لكن لو الصفحة نفسها avatars.html لا تحذف الروابط المؤدية للبقاء؟ هنا نحن في profile
+      // احذف أي رابط يشير إلى guilds.html من صفحة العضو
+      document.querySelectorAll('a[href*="guilds.html"], button[data-avatars]').forEach(function(el){
+        // لكن لو الصفحة نفسها guilds.html لا تحذف الروابط المؤدية للبقاء؟ هنا نحن في profile
         if (location.pathname.indexOf('profile.html') !== -1) el.remove();
       });
     } catch(e) {}

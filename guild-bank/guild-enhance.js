@@ -21,7 +21,7 @@
     bank.parentNode.insertBefore(tools,bank.nextSibling);
     if(tools&&!document.getElementById('gPhotosBtn')){
       var pb=document.createElement('button'); pb.type='button'; pb.id='gPhotosBtn'; pb.textContent='🖼️ صور الأعضاء';
-      pb.onclick=function(){ location.href='avatars.html?g='+encodeURIComponent(slug); };
+      pb.onclick=function(){ location.href='guilds.html?g='+encodeURIComponent(slug); };
       tools.appendChild(pb);
     }
   }
