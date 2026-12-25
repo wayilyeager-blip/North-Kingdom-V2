@@ -96,9 +96,7 @@ window.NORTH_DATA = {
       "slug": "games",
       "name": "فيلق الالعاب 🎲",
       "icon": "🎲",
-      "desc": "قروب واتساب رسمي — اضغط للانضمام",
-      "link": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
-      "url": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
+      "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
     },
@@ -107,9 +105,7 @@ window.NORTH_DATA = {
       "slug": "sports",
       "name": "فيلق الرياضة ⚽",
       "icon": "⚽",
-      "desc": "قروب واتساب رسمي — اضغط للانضمام",
-      "link": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
-      "url": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
+      "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
     },
@@ -118,9 +114,7 @@ window.NORTH_DATA = {
       "slug": "manga",
       "name": "فيلق المانجا 📓",
       "icon": "📓",
-      "desc": "قروب واتساب رسمي — اضغط للانضمام",
-      "link": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
-      "url": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
+      "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
     },
@@ -129,9 +123,7 @@ window.NORTH_DATA = {
       "slug": "talent",
       "name": "فيلق المواهب 🎨",
       "icon": "🎨",
-      "desc": "قروب واتساب رسمي — اضغط للانضمام",
-      "link": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
-      "url": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
+      "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
     },
@@ -140,9 +132,7 @@ window.NORTH_DATA = {
       "slug": "watch",
       "name": "فيلق المشاهدة 🎬",
       "icon": "🎬",
-      "desc": "قروب واتساب رسمي — اضغط للانضمام",
-      "link": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
-      "url": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
+      "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
     },
@@ -151,9 +141,7 @@ window.NORTH_DATA = {
       "slug": "announce",
       "name": "إعلانات الفيالق ♠️",
       "icon": "♠️",
-      "desc": "قروب واتساب رسمي — اضغط للانضمام",
-      "link": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
-      "url": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
+      "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
     }
