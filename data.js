@@ -144,7 +144,7 @@ window.NORTH_DATA = {
     "فيلق الالعاب 🎲": {
       "slug": "games",
       "icon": "🎲",
-      "desc": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
+      "desc": "قروب واتساب رسمي — اضغط للانضمام",
       "link": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
       "url": "https://chat.whatsapp.com/I38kcO3RCiC1x3uVRu1yMT?s=cl&p=a&iam=2",
       "treasury": 0,
@@ -153,7 +153,7 @@ window.NORTH_DATA = {
     "فيلق الرياضة ⚽": {
       "slug": "sports",
       "icon": "⚽",
-      "desc": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
+      "desc": "قروب واتساب رسمي — اضغط للانضمام",
       "link": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
       "url": "https://chat.whatsapp.com/FiGcz3B6y0eHGKKvoCtFpJ?s=cl&p=a&iam=2",
       "treasury": 0,
@@ -162,7 +162,7 @@ window.NORTH_DATA = {
     "فيلق المانجا 📓": {
       "slug": "manga",
       "icon": "📓",
-      "desc": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
+      "desc": "قروب واتساب رسمي — اضغط للانضمام",
       "link": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
       "url": "https://chat.whatsapp.com/KHnd8ESQOt18E4pkpJZxmP?s=cl&p=a&iam=2",
       "treasury": 0,
@@ -171,7 +171,7 @@ window.NORTH_DATA = {
     "فيلق المواهب 🎨": {
       "slug": "talent",
       "icon": "🎨",
-      "desc": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
+      "desc": "قروب واتساب رسمي — اضغط للانضمام",
       "link": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
       "url": "https://chat.whatsapp.com/EzDqLydEgm98i15EuCzXRN?s=cl&p=a&iam=2",
       "treasury": 0,
@@ -180,7 +180,7 @@ window.NORTH_DATA = {
     "فيلق المشاهدة 🎬": {
       "slug": "watch",
       "icon": "🎬",
-      "desc": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
+      "desc": "قروب واتساب رسمي — اضغط للانضمام",
       "link": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
       "url": "https://chat.whatsapp.com/J1vcsqQaWkU1hEYxXlTpNs?s=cl&p=a&iam=2",
       "treasury": 0,
@@ -189,7 +189,7 @@ window.NORTH_DATA = {
     "إعلانات الفيالق ♠️": {
       "slug": "announce",
       "icon": "♠️",
-      "desc": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
+      "desc": "قروب واتساب رسمي — اضغط للانضمام",
       "link": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
       "url": "https://chat.whatsapp.com/G7AeODgdZ178cNFzDvSbOs?s=cl&p=a&iam=2",
       "treasury": 0,
@@ -219,5 +219,9 @@ window.NORTH_DATA = {
       "members": []
     }
   },
-  "shop": []
+  "shop": [],
+  "legions_brand": {
+    "header": "*• ✠  ♠️ فيالق نورث ♠️  ✠ •*",
+    "footer": "◜♠️Nᴏʀᴛʜ ⋄ Kʏᴏᴅᴀɪ 🎴⇃王国◞"
+  }
 };
