@@ -62,13 +62,7 @@ window.NORTH_DATA = {
       "name": "Hellsing",
       "locked": false,
       "femaleOnly": false,
-      "members": [
-        {
-          "id": "m_4b91c22942",
-          "name": "وائل",
-          "role": "عضو"
-        }
-      ]
+      "members": []
     },
     "Uranus": {
       "slug": "uranus",
