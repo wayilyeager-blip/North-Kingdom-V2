@@ -203,3 +203,63 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(fixLord, 150); setTimeout(fixLord, 600); });
   else { setTimeout(fixLord, 150); setTimeout(fixLord, 600); }
 })();
+
+/* LORD_RENDER_PATCH */
+(function(){
+  function norm(s){ return String(s==null?'':s).trim().toLowerCase(); }
+  function pickLord(){
+    try {
+      var qs = new URLSearchParams(location.search);
+      var gk = qs.get('g') || qs.get('guild') || qs.get('name') || '';
+      var D = window.NORTH_DATA || {};
+      var G = (D.guilds||{})[gk] || null;
+      if (!G && gk) {
+        for (var k in (D.guilds||{})) {
+          if (norm(k) === norm(gk) || norm((D.guilds[k]||{}).slug) === norm(gk) || norm((D.guilds[k]||{}).guild) === norm(gk) || norm((D.guilds[k]||{}).name) === norm(gk)) { G = D.guilds[k]; break; }
+        }
+      }
+      if (!G) return '';
+      var ln = G.lord || G.leader || G.owner || '';
+      if (!ln && Array.isArray(G.members)) {
+        var lm = G.members.find(function(m){ return m && /(^|\s)(لورد|lord)(\s|$)/i.test(String(m.role||'').trim()); });
+        if (lm) ln = lm.name || '';
+      }
+      return ln || '';
+    } catch(e) { return ''; }
+  }
+  function applyLord(){
+    var ln = pickLord();
+    if (!ln) return;
+    // أي عنصر يقع تحت/بجانب كلمة "اللورد"
+    var all = document.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var own = Array.from(el.childNodes).filter(function(n){ return n.nodeType === 3; }).map(function(n){ return n.textContent; }).join(' ').trim();
+      if (own === 'اللورد' || own === 'اللورد:') {
+        var next = el.nextElementSibling;
+        if (next && (!next.textContent || next.textContent.trim() === '—' || next.textContent.trim() === '-' || next.textContent.trim() === 'اللورد')) {
+          next.textContent = ln;
+        }
+        // أو العنصر الأب يحتوي الاثنين
+        var parent = el.parentElement;
+        if (parent) {
+          var kids = parent.children;
+          for (var j = 0; j < kids.length; j++) {
+            var tx = (kids[j].textContent || '').trim();
+            if (tx === '—' || tx === '-' || tx === '') kids[j].textContent = ln;
+          }
+        }
+      }
+    }
+    var sels = ['.lord-name','[data-lord]','#guildLord','.guild-lord-value','.lord-value'];
+    sels.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){
+        var tx = (el.textContent||'').trim();
+        if (!tx || tx === '—' || tx === '-' || tx === 'اللورد') el.textContent = ln;
+      });
+    });
+  }
+  function run(){ setTimeout(applyLord, 100); setTimeout(applyLord, 400); setTimeout(applyLord, 900); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
