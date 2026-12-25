@@ -115,27 +115,24 @@
 })();
 
 
-/* SAFE_HIDE_BANK_ACTIONS_V2 */
+/* SAFE_HIDE_BANK_V3 */
 (function(){
-  var words = ['كشف حساب','تحويل','إيداع','ايداع','سحب'];
-  function hideBank(){
-    var els = document.querySelectorAll('button, a, .card, .action-card, .tile, [role="button"], div');
-    for (var i = 0; i < els.length; i++) {
+  var words = ['كشف حساب','سحب','إيداع','ايداع','تحويل'];
+  function hide(){
+    var els = document.querySelectorAll('button, a, [role="button"], .action-card, .card, .tile');
+    for (var i=0; i<els.length; i++) {
       var el = els[i];
-      if (el.children && el.children.length > 3) continue;
-      var txt = (el.textContent || '').trim();
-      if (!txt || txt.length > 28) continue;
-      var match = false;
-      for (var j = 0; j < words.length; j++) {
-        if (txt === words[j] || (txt.indexOf(words[j]) !== -1 && txt.length <= 20)) { match = true; break; }
-      }
-      if (match) {
-        var card = el.closest('.card, .action-card, .tile, .grid > *, button, a') || el;
+      if (el.closest('nav, .bottom-nav, #bottomNav, .nav-bar')) continue;
+      var txt = String(el.textContent||'');
+      var clean = txt.replace(/[^\u0600-\u06FF\s]/g,'').replace(/\s+/g,' ').trim();
+      if (words.indexOf(clean) !== -1) {
+        // اخفِ البطاقة كاملة فقط إذا نصها هو الكلمة
+        var card = el.closest('.card, .action-card, .tile, button, a') || el;
         if (card && card.style) card.style.display = 'none';
       }
     }
   }
-  setTimeout(hideBank, 40);
-  setTimeout(hideBank, 250);
-  setTimeout(hideBank, 700);
+  setTimeout(hide, 40);
+  setTimeout(hide, 250);
+  setTimeout(hide, 600);
 })();

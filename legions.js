@@ -18,24 +18,23 @@
 
 
 
-/* SAFE_LEGIONS_INTERNAL_CLICK_V2 */
+/* SAFE_LEGION_CLICK_V3 */
 (function(){
   function bind(){
     var cards = document.querySelectorAll('.legion-v2-card, .legion-card, .card');
-    for (var i = 0; i < cards.length; i++) {
-      var card = cards[i];
-      if (card.dataset && card.dataset.legionBoundV2) continue;
-      var nameEl = card.querySelector('.legion-v2-name, .card-title, h3, h2, .name');
-      var name = nameEl ? nameEl.textContent.trim() : '';
-      if (!name) continue;
-      if (card.dataset) card.dataset.legionBoundV2 = '1';
-      card.style.cursor = 'pointer';
-      card.addEventListener('click', function(e){
-        if (e.target && e.target.closest && e.target.closest('a[href^="http"]')) return;
-        window.location.href = 'division.html?type=legion&name=' + encodeURIComponent(name);
+    for (var i=0; i<cards.length; i++) {
+      var c = cards[i];
+      if (c.dataset && c.dataset.legClickV3) continue;
+      var nmEl = c.querySelector('.legion-v2-name, .card-title, h3, h2, .name');
+      var nm = nmEl ? nmEl.textContent.trim() : '';
+      if (!nm) continue;
+      c.dataset.legClickV3 = '1';
+      c.style.cursor = 'pointer';
+      c.addEventListener('click', function(){
+        location.href = 'division.html?type=legion&name=' + encodeURIComponent(nm);
       });
     }
   }
-  setTimeout(bind, 120);
-  setTimeout(bind, 500);
+  setTimeout(bind, 100);
+  setTimeout(bind, 400);
 })();

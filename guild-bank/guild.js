@@ -265,23 +265,20 @@
 })();
 
 
-/* SAFE_HIDE_AVATAR_BTN_V2 */
+/* SAFE_HIDE_AVATAR_V3 */
 (function(){
-  function hideAv(){
-    var els = document.querySelectorAll('a, button, .btn, .card, .action-card');
-    for (var i = 0; i < els.length; i++) {
+  function hide(){
+    var els = document.querySelectorAll('a, button, .btn, .action-card, .card');
+    for (var i=0; i<els.length; i++) {
       var el = els[i];
-      var txt = (el.textContent || '').trim();
-      var href = el.getAttribute ? (el.getAttribute('href') || '') : '';
-      if ((href && href.indexOf('avatars.html') !== -1) ||
-          txt === 'صور الأعضاء' || txt === 'إدارة صور الأعضاء' || txt === 'ادارة صور الاعضاء' ||
-          (txt.indexOf('صور الأعضاء') !== -1 && txt.length <= 25)) {
-        var target = el.closest('a, button, .btn, .card, .action-card') || el;
+      var href = el.getAttribute ? (el.getAttribute('href')||'') : '';
+      var clean = String(el.textContent||'').replace(/[^\u0600-\u06FF\s]/g,'').replace(/\s+/g,' ').trim();
+      if ((href && href.indexOf('avatars.html') !== -1) || clean === 'صور الأعضاء' || clean === 'إدارة صور الأعضاء' || clean === 'ادارة صور الاعضاء') {
+        var target = el.closest('a, button, .btn, .action-card, .card') || el;
         if (target && target.style) target.style.display = 'none';
       }
     }
   }
-  setTimeout(hideAv, 40);
-  setTimeout(hideAv, 250);
-  setTimeout(hideAv, 700);
+  setTimeout(hide, 40);
+  setTimeout(hide, 250);
 })();
