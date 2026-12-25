@@ -137,15 +137,6 @@ window.NORTH_DATA = {
       "desc": "فيلق تابع لمملكة نورث",
       "treasury": 0,
       "members": []
-    },
-    "إعلانات الفيالق ♠️": {
-      "id": "announce",
-      "slug": "announce",
-      "name": "إعلانات الفيالق ♠️",
-      "icon": "♠️",
-      "desc": "فيلق تابع لمملكة نورث",
-      "treasury": 0,
-      "members": []
     }
   },
   "guilds": {
