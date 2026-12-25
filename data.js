@@ -48,17 +48,25 @@ window.NORTH_DATA = {
       "slug": "akami",
       "icon": "❄️",
       "treasury": 0,
+      "guild": "Akami",
+      "name": "Akami",
+      "locked": false,
+      "femaleOnly": false,
       "members": []
     },
     "Hellsing": {
       "slug": "hellsing",
       "icon": "🩸",
       "treasury": 0,
+      "guild": "Hellsing",
+      "name": "Hellsing",
+      "locked": false,
+      "femaleOnly": false,
       "members": [
         {
           "id": "m_4b91c22942",
           "name": "وائل",
-          "role": "فارس"
+          "role": "عضو"
         }
       ]
     },
@@ -66,12 +74,20 @@ window.NORTH_DATA = {
       "slug": "uranus",
       "icon": "💠",
       "treasury": 0,
+      "guild": "Uranus",
+      "name": "Uranus",
+      "locked": false,
+      "femaleOnly": false,
       "members": []
     },
     "Koji": {
       "slug": "koji",
       "icon": "📖",
       "treasury": 0,
+      "guild": "Koji",
+      "name": "Koji",
+      "locked": false,
+      "femaleOnly": false,
       "members": []
     },
     "Valyria": {
@@ -81,6 +97,10 @@ window.NORTH_DATA = {
       "lord": "ميساكي",
       "leader": "ميساكي",
       "owner": "ميساكي",
+      "guild": "Valyria",
+      "name": "Valyria",
+      "locked": false,
+      "femaleOnly": false,
       "members": [
         {
           "id": "m_f896ea6c52",
@@ -93,6 +113,10 @@ window.NORTH_DATA = {
       "slug": "kayo",
       "icon": "⚜️",
       "treasury": 0,
+      "guild": "Kayo",
+      "name": "Kayo",
+      "locked": false,
+      "femaleOnly": false,
       "members": []
     },
     "Tsuki Yami": {
@@ -102,6 +126,8 @@ window.NORTH_DATA = {
       "femaleOnly": true,
       "locked": true,
       "lordPhone": "",
+      "guild": "Tsuki Yami",
+      "name": "Tsuki Yami",
       "members": []
     },
     "Black Moon": {
@@ -111,6 +137,8 @@ window.NORTH_DATA = {
       "femaleOnly": true,
       "locked": true,
       "lordPhone": "",
+      "guild": "Black Moon",
+      "name": "Black Moon",
       "members": []
     },
     "Death note": {
@@ -120,6 +148,8 @@ window.NORTH_DATA = {
       "femaleOnly": true,
       "locked": true,
       "lordPhone": "",
+      "guild": "Death note",
+      "name": "Death note",
       "members": []
     }
   }
