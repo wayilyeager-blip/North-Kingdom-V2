@@ -50,11 +50,13 @@ window.NORTH_DATA = {
       "reason": "جائزة سؤال مفاجئ - كلمات يابانية",
       "source": "espa",
       "formId": "FRM-2026-A783C",
-      "status": "pending",
+      "status": "paid",
       "pending": true,
       "date": "2026-12-20T13:18:36.055Z",
       "createdAt": 1797772716055,
-      "payoutNote": "member not found: الوكا"
+      "payoutNote": "member not found: الوكا",
+      "paid": true,
+      "released": true
     }
   ],
   "claimStats": {
@@ -207,6 +209,11 @@ window.NORTH_DATA = {
         {
           "id": "m_6dae040ba2",
           "name": "وائل",
+          "role": "عضو"
+        },
+        {
+          "id": "m_92639db2ac",
+          "name": "الوكا",
           "role": "عضو"
         }
       ]
