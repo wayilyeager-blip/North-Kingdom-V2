@@ -169,3 +169,37 @@
     if (p) p.remove();
   }
 })();
+
+
+/* LORD_FALLBACK_V2 */
+(function(){
+  function fixLord(){
+    var s = String(location.search||'');
+    var m = s.match(/[?&]g=([^&]+)/);
+    var gk = m ? decodeURIComponent(m[1]) : '';
+    if (!gk) return;
+    var D = window.NORTH_DATA || {};
+    var G = (D.guilds || {})[gk] || null;
+    if (!G) {
+      for (var k in (D.guilds||{})) {
+        if (String(k).toLowerCase() === gk.toLowerCase()) { G = D.guilds[k]; break; }
+      }
+    }
+    if (!G) return;
+    var lordName = G.lord || G.leader || G.owner || '';
+    if (!lordName && Array.isArray(G.members)) {
+      var lm = G.members.find(function(x){ return x && /^(لورد|lord|قائد)$/i.test(String(x.role||'').trim()); });
+      if (lm) lordName = lm.name;
+    }
+    if (!lordName) return;
+    var els = document.querySelectorAll('.lord-name, [data-lord], #guildLord, .guild-lord-value');
+    Array.prototype.forEach.call(els, function(el){
+      var tx = (el.textContent||'').trim();
+      if (!tx || tx === '—' || tx === '-' || tx === 'اللورد') {
+        el.textContent = lordName;
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(fixLord, 150); setTimeout(fixLord, 600); });
+  else { setTimeout(fixLord, 150); setTimeout(fixLord, 600); }
+})();

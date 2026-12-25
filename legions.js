@@ -4,7 +4,7 @@
 (function(){
   var D=window.NORTH_DATA||{}, cur=D.currency||'';
   document.getElementById('ttl').textContent='الفيالق';
-  document.getElementById('sub').textContent='مجالس مملكة نورث — الإشراف والفعاليات والإعلام';
+  document.getElementById('sub').textContent='فيالق مملكة نورث — الإشراف والفعاليات والإعلام';
   var grid=document.getElementById('grid'), L=D.legions||{};
   Object.keys(L).forEach(function(k){
     var g=L[k]||{}, a=document.createElement('div');
