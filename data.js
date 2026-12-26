@@ -58,7 +58,7 @@ window.NORTH_DATA = {
       "slug": "espa",
       "icon": "⚔️",
       "desc": "المجلس العام للمسابقات والفعاليات",
-      "treasury": 100000000,
+      "treasury": 99983000,
       "members": []
     },
     "مجلس الريوكاي": {
@@ -235,7 +235,18 @@ window.NORTH_DATA = {
       "icon": "U0001F3F3️",
       "locked": false,
       "femaleOnly": false,
-      "members": []
+      "members": [
+        {
+          "id": "m_f6d45ae456",
+          "name": "كلاين",
+          "role": "مشرد"
+        },
+        {
+          "id": "m_240a699414",
+          "name": "هاغورومو",
+          "role": "مشرد"
+        }
+      ]
     }
   }
 };
