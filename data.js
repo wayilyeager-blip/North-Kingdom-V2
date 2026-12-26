@@ -198,11 +198,6 @@ window.NORTH_DATA = {
           "role": "لورد"
         },
         {
-          "id": "m_6dae040ba2",
-          "name": "وائل",
-          "role": "عضو"
-        },
-        {
           "id": "m_92639db2ac",
           "name": "الوكا",
           "role": "عضو"
