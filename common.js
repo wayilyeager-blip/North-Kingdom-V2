@@ -108,3 +108,58 @@
     t.__tm = setTimeout(function(){ t.classList.remove("show"); }, 2200);
   };
 })();
+
+
+/* NORTH_SITE_LOCKDOWN_V1 */
+(function(){
+  try {
+    var BAD_EXACT = ['تحويل','تحويلات','سحب','إيداع','ايداع','كشف حساب','التحويلات','إدارة صور الأعضاء','ادارة صور الاعضاء','صور الأعضاء'];
+    function cleanTxt(s){ return String(s||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim(); }
+    function isBad(txt){
+      var t = cleanTxt(txt);
+      if (!t) return false;
+      if (BAD_EXACT.indexOf(t) !== -1) return true;
+      if (t.length <= 28 && /^(?:[^\u0600-\u06FF]*)(?:تحويل|تحويلات|التحويلات|سحب|إيداع|ايداع|كشف حساب)(?:[^\u0600-\u06FF]*)$/.test(t)) return true;
+      if (t.length <= 32 && (t.indexOf('صور الأعضاء') !== -1 || t.indexOf('إدارة الصور') !== -1)) return true;
+      return false;
+    }
+    function hideNodes(){
+      // 1) الشريط السفلي: إخفاء زر التحويلات
+      var navs = document.querySelectorAll('nav, .bottom-nav, #bottomNav, .nav-item, a');
+      navs.forEach(function(el){
+        var t = cleanTxt(el.textContent);
+        var href = el.getAttribute ? (el.getAttribute('href')||'') : '';
+        if (t === 'التحويلات' || (href && /transfer/i.test(href) && t.length <= 15)) {
+          var item = el.closest('.nav-item, nav, .bottom-nav, a, button') || el;
+          if (item && item.style) item.style.display = 'none';
+        }
+      });
+      // 2) بطاقات/أزرار العمليات البنكية وإدارة الصور
+      var els = document.querySelectorAll('button, a, .card, .action-card, .tile, [role="button"], div');
+      els.forEach(function(el){
+        if (!el || !el.style) return;
+        if (el.children && el.children.length > 4) return;
+        var t = cleanTxt(el.textContent);
+        if (!t || t.length > 40) return;
+        if (isBad(t)) {
+          var card = el.closest('.card, .action-card, .tile, button, a, [role="button"], .grid > *') || el;
+          if (card && card.style) card.style.display = 'none';
+        }
+      });
+    }
+    var timer = null;
+    function schedule(){
+      if (timer) return;
+      timer = setTimeout(function(){ timer = null; try { hideNodes(); } catch(e){} }, 80);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+    else schedule();
+    setTimeout(hideNodes, 300);
+    setTimeout(hideNodes, 800);
+    setTimeout(hideNodes, 1500);
+    try {
+      var mo = new MutationObserver(schedule);
+      mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+    } catch(e) {}
+  } catch(e) {}
+})();
