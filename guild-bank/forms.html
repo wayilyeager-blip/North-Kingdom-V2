@@ -1,121 +1,22 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الاستمارات | مملكة نورث</title>
-<link rel="stylesheet" href="../common.css?v=1798325555202">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غير متاح — مملكة نورث</title>
+<meta http-equiv="refresh" content="0;url=guilds.html">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');*{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(circle at top center,#0A1A2E 0%,#050811 62%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;padding-bottom:90px}
-.top-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(5,8,17,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border)}
-.back-btn{color:var(--muted);text-decoration:none;font-size:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--border)}
-.top-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--brand-bright)}
-.north-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-soft);background:#07111C}
-.north-logo-fallback{display:none;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:#0E2438;border:2px solid var(--brand-soft);font-size:15px}
-.top-spacer{width:34px}
-.container{padding:18px;max-width:680px;margin:auto;position:relative;z-index:2}
-.hero{background:linear-gradient(145deg,#0E2238,#07111C);border:1px solid rgba(123,224,255,.22);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.lore{font-size:12px;color:var(--brand-soft);text-align:center;line-height:1.8;margin-bottom:12px}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:rgba(5,8,17,.55);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:18px;color:var(--brand-bright);font-weight:700}
-.stat small{font-size:10px;color:var(--muted)}
-.panel{background:rgba(11,20,36,.65);border:1px solid var(--border);border-radius:18px;padding:14px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.filters select{background:#0B1424;border:1px solid rgba(123,224,255,.22);border-radius:12px;color:var(--text);font-family:inherit;font-size:12px;padding:10px}
-.form-card{background:rgba(5,8,17,.55);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
-.form-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.form-title{font-size:15px;font-weight:700;color:var(--brand-bright)}
-.badges{display:flex;flex-wrap:wrap;gap:6px}
-.badge{font-size:10px;font-weight:600;color:var(--brand-soft);background:rgba(0,212,255,.08);border:1px solid rgba(123,224,255,.25);padding:3px 8px;border-radius:8px}
-.badge.date{color:var(--silver);background:rgba(201,214,227,.06);border-color:rgba(201,214,227,.2)}
-.form-text{white-space:pre-wrap;word-break:break-word;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11px;line-height:2;color:#EDEDED;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.04);border-radius:12px;padding:12px;max-height:420px;overflow:auto}
-.status{font-size:10px;font-weight:700;margin-top:8px;color:#FFB86B}
-.empty{text-align:center;color:var(--muted);font-size:12px;padding:24px}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);text-decoration:none;font-size:10px;font-weight:500}
-#royalParticles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.royal-particle{position:absolute;bottom:-10px;width:3px;height:3px;background:radial-gradient(circle,#7BE0FF,#0E3A4F);border-radius:50%;box-shadow:0 0 8px #7BE0FF;animation:floatUp linear infinite;opacity:0}
-@keyframes floatUp{0%{transform:translateY(0);opacity:0}12%{opacity:.6}88%{opacity:.6}100%{transform:translateY(-110vh);opacity:0}}
-
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.toolbar button{background:rgba(0,212,255,.12);border:1px solid rgba(123,224,255,.35);color:#D6F7FF;font-family:inherit;font-size:12px;font-weight:600;border-radius:12px;padding:10px 12px;cursor:pointer}
-.modal{position:fixed;inset:0;z-index:3000;background:rgba(2,5,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:14px}
-.modal.open{display:flex}
-.modal-box{background:#07111C;border:1px solid rgba(0,212,255,.4);border-radius:20px;padding:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.modal-box h3{font-size:15px;color:#D6F7FF}
-.modal-box textarea{width:100%;min-height:200px;background:#0B1424;border:1px solid rgba(123,224,255,.25);border-radius:12px;color:#EDEDED;font-family:inherit;font-size:12px;padding:12px;direction:rtl}
-.modal-box select,.modal-box input{width:100%;background:#0B1424;border:1px solid rgba(123,224,255,.25);border-radius:12px;color:#EDEDED;font-family:inherit;font-size:12px;padding:10px}
-.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end}
-.modal-actions button{border:0;border-radius:12px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
-#cmpSave{background:linear-gradient(135deg,#00D4FF,#7BE0FF);color:#050811}
-#cmpClose{background:#0E2238;color:#7BE0FF;border:1px solid rgba(123,224,255,.35)}
-.cmp-msg{font-size:11px;color:#FFB86B;min-height:16px}
-
+body{margin:0;background:#050811;color:#EDEDED;font-family:'IBM Plex Sans Arabic',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px}
+.box{background:#0B1424;border:1px solid rgba(0,212,255,.25);border-radius:16px;padding:24px;max-width:360px}
+h1{margin:0 0 10px;font-size:1.15rem;color:#7BE0FF}
+p{margin:0;color:#8A9BB0;font-size:.9rem;line-height:1.6}
 </style>
 </head>
 <body>
-<header class="top-bar">
-  <a href="../index.html" class="back-btn">&#11013;</a>
-  <div class="top-title">
-    <img src="../logo.png" alt="" class="north-logo" data-onerror="hide-fallback">
-    <span class="north-logo-fallback">&#10052;&#65039;</span>
-    <span id="hdr"></span>
-  </div>
-  <div class="top-spacer"></div>
-</header>
-<main class="container">
-  <section class="hero">
-    <div class="lore" id="lore"></div>
-    <div class="stats-grid" id="stats"></div>
-  </section>
-  <section class="panel">
-<div class="toolbar">
-  <button id="btnNewForm" type="button">➕ إضافة استمارة</button>
-  <button id="btnExportForms" type="button">⬇ تنزيل الاستمارات الجديدة</button>
-  <button id="btnClearLocal" type="button">🧹 حذف المحلي</button>
+<div class="box">
+  <h1>صفحة الاستمارات معطلة ❄️♠️</h1>
+  <p>جاري تحويلك لصفحة النقابات...</p>
 </div>
-    <div class="filters">
-      <select id="fGuild"></select>
-      <select id="fType"></select>
-    </div>
-    <div id="list"></div>
-  </section>
-</main>
-<div id="composerModal" class="modal">
-  <div class="modal-box">
-    <h3>إضافة استمارة (لصق من واتساب)</h3>
-    <textarea id="cmpText" placeholder="الصق نص الاستمارة هنا..."></textarea>
-    <div class="modal-row">
-      <select id="cmpGuild"></select>
-      <select id="cmpType"></select>
-    </div>
-    <input id="cmpTitle" placeholder="العنوان (اختياري)">
-    <div class="modal-actions">
-      <button id="cmpSave" type="button">حفظ على الجهاز</button>
-      <button id="cmpClose" type="button">إغلاق</button>
-    </div>
-    <div id="cmpMsg" class="cmp-msg"></div>
-  </div>
-</div>
-
-<nav class="bottom-nav">
-  <a href="../index.html" class="nav-item" data-nav="home"><span>🏠</span>الرئيسية</a>
-  <a href="guilds.html" class="nav-item" data-nav="guilds"><span>🏦</span>الخزائن</a>
-  <a href="forms.html" class="nav-item" data-nav="forms"><span>📜</span>الاستمارات</a>
-  <a href="#" class="nav-item" data-nav="transfer"><span>💸</span>التحويلات</a>
-  <a href="profile.html" class="nav-item" data-nav="profile"><span>👤</span>حسابي</a>
-</nav>
-<script src="../common.js?v=1798325557211"></script>
-<script src="../data.js?v=1798325557211"></script>
-<script src="avatars-store.js?v=202612241840"></script>
-<script src="forms.js?v=202612241840"></script>
-
-<script src="../nav-core.js?v=202612241840"></script>
+<script>location.replace('guilds.html');</script>
 </body>
 </html>
