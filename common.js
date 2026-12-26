@@ -163,3 +163,55 @@
     } catch(e) {}
   } catch(e) {}
 })();
+
+
+/* NORTH_SITE_LOCKDOWN_V2 */
+(function(){
+  try {
+    var BAD_EXACT = [
+      'تحويل','تحويلات','سحب','إيداع','ايداع','كشف حساب','التحويلات',
+      'إدارة صور الأعضاء','ادارة صور الاعضاء','صور الأعضاء',
+      'الاستثمارات','الاستمارات','إضافة استمارة','اضافة استمارة','استمارة','استمارات'
+    ];
+    function cleanTxt(s){ return String(s||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim(); }
+    function isBad(txt){
+      var t = cleanTxt(txt);
+      if (!t) return false;
+      if (BAD_EXACT.indexOf(t) !== -1) return true;
+      if (t.length <= 32 && /^(?:[^\u0600-\u06FF]*)(?:تحويل|تحويلات|التحويلات|سحب|إيداع|ايداع|كشف حساب|استمارة|استمارات|الاستمارات|الاستثمارات|إضافة استمارة)(?:[^\u0600-\u06FF]*)$/.test(t)) return true;
+      if (t.length <= 34 && (t.indexOf('صور الأعضاء') !== -1 || t.indexOf('إدارة الصور') !== -1 || t.indexOf('تنزيل الاستمارات') !== -1 || t.indexOf('حذف المحلي') !== -1)) return true;
+      return false;
+    }
+    function hideNodes(){
+      var els = document.querySelectorAll('a, button, .nav-item, .card, .action-card, .tile, [role="button"], div');
+      els.forEach(function(el){
+        if (!el || !el.style) return;
+        if (el.children && el.children.length > 5) return;
+        var txt = cleanTxt(el.textContent);
+        var href = el.getAttribute ? (el.getAttribute('href')||'') : '';
+        if ((href && /forms\.html|avatars\.html/i.test(href)) || isBad(txt)) {
+          var target = el.closest('.nav-item, nav, .bottom-nav, a, button, .card, .action-card, .tile, [role="button"]') || el;
+          if (target && target.style) target.style.display = 'none';
+        }
+      });
+      // إخفاء عناوين/أزرار صفحة الاستثمارات لو فُتحت قديماً من الكاش
+      if (location.pathname.indexOf('forms.html') !== -1) {
+        location.replace('guilds.html');
+      }
+    }
+    var timer = null;
+    function schedule(){
+      if (timer) return;
+      timer = setTimeout(function(){ timer = null; try { hideNodes(); } catch(e){} }, 60);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+    else schedule();
+    setTimeout(hideNodes, 250);
+    setTimeout(hideNodes, 700);
+    setTimeout(hideNodes, 1400);
+    try {
+      var mo = new MutationObserver(schedule);
+      mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+    } catch(e) {}
+  } catch(e) {}
+})();
