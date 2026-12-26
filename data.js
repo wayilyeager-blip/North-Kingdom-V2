@@ -250,5 +250,6 @@ window.NORTH_DATA = {
         }
       ]
     }
-  }
+  },
+  "pending_prizes": []
 };
