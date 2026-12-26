@@ -58,7 +58,7 @@ window.NORTH_DATA = {
       "slug": "espa",
       "icon": "⚔️",
       "desc": "المجلس العام للمسابقات والفعاليات",
-      "treasury": 0,
+      "treasury": 100000000,
       "members": []
     },
     "مجلس الريوكاي": {
@@ -225,6 +225,16 @@ window.NORTH_DATA = {
       "lordPhone": "",
       "guild": "Death note",
       "name": "Death note",
+      "members": []
+    },
+    "مشرد": {
+      "treasury": 0,
+      "slug": "musharrad",
+      "guild": "مشرد",
+      "name": "مشرد",
+      "icon": "U0001F3F3️",
+      "locked": false,
+      "femaleOnly": false,
       "members": []
     }
   }
