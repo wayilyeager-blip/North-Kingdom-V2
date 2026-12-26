@@ -168,7 +168,7 @@ window.NORTH_DATA = {
     "Valyria": {
       "slug": "valyria",
       "icon": "🧭",
-      "treasury": 0,
+      "treasury": 100000000,
       "lord": "ميساكي",
       "leader": "ميساكي",
       "owner": "ميساكي",
