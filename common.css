@@ -39,10 +39,14 @@ body{
 .nav-item{
   display:flex;flex-direction:column;align-items:center;gap:4px;
   color:var(--text-muted);text-decoration:none;font-size:10px;font-weight:500;
-  transition:.3s;
+  transition:color .3s ease, transform .3s var(--spring), opacity .3s ease;
+  -webkit-tap-highlight-color:transparent;
 }
+.nav-item:hover{color:var(--brand-soft);transform:translateY(-2px)}
+.nav-item:active{transform:scale(.94)}
 .nav-item.active{color:var(--brand-soft)}
-.nav-item span{font-size:20px}
+.nav-item span{font-size:20px;transition:transform .3s var(--spring)}
+.nav-item.active span{transform:translateY(-1px) scale(1.08)}
 
 .rank-badge{
   display:inline-flex;align-items:center;gap:4px;
@@ -54,7 +58,9 @@ body{
 .rank-moderator{background:rgba(201,214,227,.12);color:#C9D6E3;border:1px solid rgba(201,214,227,.3)}
 .rank-member{background:rgba(255,255,255,.06);color:#EDEDED;border:1px solid rgba(255,255,255,.1)}
 
-.back-btn{color:var(--text-muted);text-decoration:none;font-size:20px}
+.back-btn{color:var(--text-muted);text-decoration:none;font-size:20px;transition:color .3s ease, transform .3s var(--spring);-webkit-tap-highlight-color:transparent}
+.back-btn:hover{color:var(--brand-soft);transform:translateX(-3px)}
+.back-btn:active{transform:scale(.92)}
 .empty{text-align:center;color:var(--text-muted);font-size:12px;padding:18px 0}
 
 
