@@ -11,7 +11,74 @@ window.NORTH_DATA = {
     "blackmoon",
     "deathnote"
   ],
-  "operations": {},
+  "operations": {
+    "موساشي": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة المملكة",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-27",
+        "id": "NRTH-2026-WDZJ1",
+        "status": "مكتملة"
+      }
+    ],
+    "سوغيموتو": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة المملكة",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-27",
+        "id": "NRTH-2026-E131P",
+        "status": "مكتملة"
+      }
+    ],
+    "كايدو": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة المملكة",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-27",
+        "id": "NRTH-2026-SY82M",
+        "status": "مكتملة"
+      }
+    ],
+    "اكاشي": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة المملكة",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-27",
+        "id": "NRTH-2026-N9PV0",
+        "status": "مكتملة"
+      }
+    ],
+    "جين": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة المملكة",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-27",
+        "id": "NRTH-2026-KHUVL",
+        "status": "مكتملة"
+      }
+    ],
+    "كاغويا": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة المملكة",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-27",
+        "id": "NRTH-2026-VWDTC",
+        "status": "مكتملة"
+      }
+    ]
+  },
   "formStats": {
     "attempts": 1,
     "published": 1,
