@@ -186,7 +186,7 @@ window.NORTH_DATA = {
           "id": "m_240a699414",
           "name": "هاغورومو",
           "role": "عضو",
-          "balance": 10000
+          "balance": 20000
         }
       ]
     },
@@ -246,27 +246,10 @@ window.NORTH_DATA = {
           "id": "m_f6d45ae456",
           "name": "كلاين",
           "role": "مشرد",
-          "balance": 7000
+          "balance": 14000
         }
       ]
     }
   },
-  "pending_prizes": [
-    {
-      "member_name": "كلاين",
-      "member_guild": "مشرد",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 7000,
-      "reason": "سؤال: المركز الأول",
-      "ts": "2026-12-27T00:01:04.345Z"
-    },
-    {
-      "member_name": "هاغورومو",
-      "member_guild": "Valyria",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 10000,
-      "reason": "سؤال: المقدم",
-      "ts": "2026-12-27T00:01:04.347Z"
-    }
-  ]
+  "pending_prizes": []
 };
