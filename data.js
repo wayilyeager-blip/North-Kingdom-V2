@@ -178,7 +178,7 @@ window.NORTH_DATA = {
       "femaleOnly": false,
       "members": [
         {
-          "id": "m_76c639f739",
+          "id": "m_1106bfe41f",
           "name": "⁩",
           "role": "عضو"
         },
@@ -208,6 +208,11 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
+          "id": "m_61c0e3a5d1",
+          "name": "⁩ شارلوك",
+          "role": "عضو"
+        },
+        {
           "id": "m_1f199ea2b3",
           "name": "⁩ لوفي",
           "role": "عضو"
@@ -230,16 +235,6 @@ window.NORTH_DATA = {
         {
           "id": "m_580c5920c9",
           "name": "⁩ هارفي",
-          "role": "عضو"
-        },
-        {
-          "id": "m_1106bfe41f",
-          "name": ".⁩",
-          "role": "عضو"
-        },
-        {
-          "id": "m_61c0e3a5d1",
-          "name": ".⁩ شارلوك",
           "role": "عضو"
         },
         {
