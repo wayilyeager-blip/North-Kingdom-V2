@@ -58,7 +58,7 @@ window.NORTH_DATA = {
       "slug": "espa",
       "icon": "⚔️",
       "desc": "المجلس العام للمسابقات والفعاليات",
-      "treasury": 99916000,
+      "treasury": 99816000,
       "members": []
     },
     "مجلس الريوكاي": {
@@ -136,6 +136,21 @@ window.NORTH_DATA = {
       "femaleOnly": false,
       "members": [
         {
+          "id": "m_9e04c365ae",
+          "name": "جين",
+          "role": "مشرد"
+        },
+        {
+          "id": "m_2157a9c956",
+          "name": "سوغيموتو",
+          "role": "مشرد"
+        },
+        {
+          "id": "m_862e452542",
+          "name": "كاغويا",
+          "role": "مشرد"
+        },
+        {
           "id": "m_f6d45ae456",
           "name": "كلاين",
           "role": "مشرد",
@@ -183,7 +198,13 @@ window.NORTH_DATA = {
       "name": "Koji",
       "locked": false,
       "femaleOnly": false,
-      "members": []
+      "members": [
+        {
+          "id": "m_c0f702514e",
+          "name": "موساشي",
+          "role": "عضو"
+        }
+      ]
     },
     "Valyria": {
       "slug": "valyria",
@@ -363,6 +384,11 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
+          "id": "m_9b6d42c2f6",
+          "name": "كايدو",
+          "role": "عضو"
+        },
+        {
           "id": "m_546691db0e",
           "name": "كب كيك",
           "role": "عضو"
@@ -521,12 +547,52 @@ window.NORTH_DATA = {
   },
   "pending_prizes": [
     {
-      "member_name": "هاغورومو",
+      "member_name": "جين",
+      "member_guild": "بدون نقابة",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-27T01:46:27.848Z"
+    },
+    {
+      "member_name": "سوغيموتو",
+      "member_guild": "بدون نقابة",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-27T01:46:27.850Z"
+    },
+    {
+      "member_name": "كايدو",
       "member_guild": "Valyria",
       "source_guild": "مجلس الإسبادا",
-      "amount": 50000,
-      "reason": "فعالية: المقدم",
-      "ts": "2026-12-27T01:43:46.729Z"
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-27T01:46:27.852Z"
+    },
+    {
+      "member_name": "اكاشي",
+      "member_guild": "Valyria",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-27T01:46:27.855Z"
+    },
+    {
+      "member_name": "موساشي",
+      "member_guild": "Koji",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-27T01:46:27.857Z"
+    },
+    {
+      "member_name": "كاغويا",
+      "member_guild": "بدون نقابة",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-27T01:46:27.858Z"
     }
   ]
 };
