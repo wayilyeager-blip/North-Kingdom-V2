@@ -43,3 +43,7 @@ ds.js
 test-ds.js
 north-backups/
 *.bak*
+
+*.db
+*.db-wal
+*.db-shm
