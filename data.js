@@ -178,54 +178,18 @@ window.NORTH_DATA = {
       "femaleOnly": false,
       "members": [
         {
-          "id": "m_f896ea6c52",
-          "name": "ميساكي",
-          "role": "لورد"
-        },
-        {
-          "id": "m_240a699414",
-          "name": "هاغورومو",
-          "role": "عضو",
-          "balance": 20000
-        },
-        {
-          "id": "m_c0fadf6511",
-          "name": "جينتوكي",
+          "id": "m_76c639f739",
+          "name": "⁩",
           "role": "عضو"
         },
         {
-          "id": "m_d5a0bc825e",
-          "name": "اكاي",
+          "id": "m_4b8b0edf55",
+          "name": "⁩ استا",
           "role": "عضو"
         },
         {
-          "id": "m_546691db0e",
-          "name": "كب كيك",
-          "role": "عضو"
-        },
-        {
-          "id": "m_41df7da48e",
-          "name": "سيرا",
-          "role": "عضو"
-        },
-        {
-          "id": "m_98300d78df",
-          "name": "غامبول",
-          "role": "عضو"
-        },
-        {
-          "id": "m_9ac2a80faa",
-          "name": "داروين",
-          "role": "عضو"
-        },
-        {
-          "id": "m_1f199ea2b3",
-          "name": "⁩ لوفي",
-          "role": "عضو"
-        },
-        {
-          "id": "m_152e62a1b6",
-          "name": "نير",
+          "id": "m_ce530ecbe4",
+          "name": "⁩ ايبانيز",
           "role": "عضو"
         },
         {
@@ -234,13 +198,53 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_666d5c4b2a",
-          "name": "ارثر دين",
+          "id": "m_b81feac286",
+          "name": "⁩ رون",
           "role": "عضو"
         },
         {
-          "id": "m_4b8b0edf55",
-          "name": "⁩ استا",
+          "id": "m_04d4a134bd",
+          "name": "⁩ سانجي",
+          "role": "عضو"
+        },
+        {
+          "id": "m_1f199ea2b3",
+          "name": "⁩ لوفي",
+          "role": "عضو"
+        },
+        {
+          "id": "m_93ad79198f",
+          "name": "⁩ ليفاي",
+          "role": "عضو"
+        },
+        {
+          "id": "m_2d1eeb169e",
+          "name": "⁩ مايكي",
+          "role": "عضو"
+        },
+        {
+          "id": "m_67eb3c282d",
+          "name": "⁩ ميكاسا",
+          "role": "عضو"
+        },
+        {
+          "id": "m_580c5920c9",
+          "name": "⁩ هارفي",
+          "role": "عضو"
+        },
+        {
+          "id": "m_1106bfe41f",
+          "name": ".⁩",
+          "role": "عضو"
+        },
+        {
+          "id": "m_61c0e3a5d1",
+          "name": ".⁩ شارلوك",
+          "role": "عضو"
+        },
+        {
+          "id": "m_666d5c4b2a",
+          "name": "ارثر دين",
           "role": "عضو"
         },
         {
@@ -254,8 +258,8 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_ac08cab1b7",
-          "name": "ريك",
+          "id": "m_d5a0bc825e",
+          "name": "اكاي",
           "role": "عضو"
         },
         {
@@ -269,11 +273,6 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_ce530ecbe4",
-          "name": "⁩ ايبانيز",
-          "role": "عضو"
-        },
-        {
           "id": "m_83e82b5ff6",
           "name": "برادلي",
           "role": "عضو"
@@ -281,6 +280,21 @@ window.NORTH_DATA = {
         {
           "id": "m_73af9057ac",
           "name": "جوني",
+          "role": "عضو"
+        },
+        {
+          "id": "m_c0fadf6511",
+          "name": "جينتوكي",
+          "role": "عضو"
+        },
+        {
+          "id": "m_f19e3c729c",
+          "name": "حليب",
+          "role": "عضو"
+        },
+        {
+          "id": "m_9ac2a80faa",
+          "name": "داروين",
           "role": "عضو"
         },
         {
@@ -309,6 +323,11 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
+          "id": "m_ac08cab1b7",
+          "name": "ريك",
+          "role": "عضو"
+        },
+        {
           "id": "m_1671b11c1e",
           "name": "زاك",
           "role": "عضو"
@@ -319,18 +338,13 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_04d4a134bd",
-          "name": "⁩ سانجي",
-          "role": "عضو"
-        },
-        {
           "id": "m_7dfaadbb84",
           "name": "سبرانو",
           "role": "عضو"
         },
         {
-          "id": "m_61c0e3a5d1",
-          "name": ".⁩ شارلوك",
+          "id": "m_41df7da48e",
+          "name": "سيرا",
           "role": "عضو"
         },
         {
@@ -339,29 +353,35 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_e87d45b9f4",
-          "name": "غريمر",
-          "role": "عضو"
-        },
-        {
-          "id": "m_1106bfe41f",
-          "name": ".⁩",
-          "role": "عضو"
-        },
-        {
-          "id": "m_b81feac286",
-          "name": "⁩ رون",
-          "role": "عضو"
-        },
-        {
           "id": "m_fc089889dd",
           "name": "غاتس",
+          "role": "عضو"
+        },
+        {
+          "id": "m_98300d78df",
+          "name": "غامبول",
+          "role": "عضو"
+        },
+        {
+          "id": "m_e87d45b9f4",
+          "name": "غريمر",
           "role": "عضو"
         },
         {
           "id": "m_ce35ea9bfe",
           "name": "كاسيدي",
           "role": "عضو"
+        },
+        {
+          "id": "m_546691db0e",
+          "name": "كب كيك",
+          "role": "عضو"
+        },
+        {
+          "id": "m_f6d45ae456",
+          "name": "كلاين",
+          "role": "مشرد",
+          "balance": 14000
         },
         {
           "id": "m_e10fb79a97",
@@ -374,8 +394,13 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_93ad79198f",
-          "name": "⁩ ليفاي",
+          "id": "m_fa2970ca97",
+          "name": "لومير",
+          "role": "عضو"
+        },
+        {
+          "id": "m_75055e8460",
+          "name": "ليوليا",
           "role": "عضو"
         },
         {
@@ -384,19 +409,25 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_2d1eeb169e",
-          "name": "⁩ مايكي",
-          "role": "عضو"
+          "id": "m_f896ea6c52",
+          "name": "ميساكي",
+          "role": "لورد"
         },
         {
-          "id": "m_67eb3c282d",
-          "name": "⁩ ميكاسا",
+          "id": "m_152e62a1b6",
+          "name": "نير",
           "role": "عضو"
         },
         {
           "id": "m_c98779b472",
           "name": "نيل",
           "role": "عضو"
+        },
+        {
+          "id": "m_240a699414",
+          "name": "هاغورومو",
+          "role": "عضو",
+          "balance": 20000
         },
         {
           "id": "m_6b4cbb4845",
@@ -406,16 +437,6 @@ window.NORTH_DATA = {
         {
           "id": "m_179d2d1b4a",
           "name": "هيتوكا",
-          "role": "عضو"
-        },
-        {
-          "id": "m_580c5920c9",
-          "name": "⁩ هارفي",
-          "role": "عضو"
-        },
-        {
-          "id": "m_76c639f739",
-          "name": "⁩",
           "role": "عضو"
         },
         {
@@ -429,23 +450,8 @@ window.NORTH_DATA = {
           "role": "عضو"
         },
         {
-          "id": "m_f19e3c729c",
-          "name": "حليب",
-          "role": "عضو"
-        },
-        {
           "id": "m_dcb7c2e444",
           "name": "يويتشي",
-          "role": "عضو"
-        },
-        {
-          "id": "m_75055e8460",
-          "name": "ليوليا",
-          "role": "عضو"
-        },
-        {
-          "id": "m_fa2970ca97",
-          "name": "لومير",
           "role": "عضو"
         }
       ]
@@ -492,23 +498,6 @@ window.NORTH_DATA = {
       "guild": "Death note",
       "name": "Death note",
       "members": []
-    },
-    "مشرد": {
-      "treasury": 0,
-      "slug": "musharrad",
-      "guild": "مشرد",
-      "name": "مشرد",
-      "icon": "U0001F3F3️",
-      "locked": false,
-      "femaleOnly": false,
-      "members": [
-        {
-          "id": "m_f6d45ae456",
-          "name": "كلاين",
-          "role": "مشرد",
-          "balance": 14000
-        }
-      ]
     }
   },
   "pending_prizes": []
