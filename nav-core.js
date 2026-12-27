@@ -40,33 +40,9 @@
       item('profile.html'+(name?('?name='+encodeURIComponent(name)):''),'profile','👤','حسابي');
   }
 
-  function smoothNav(){
-    if(document.getElementById('north-smooth-nav-style')) return;
-    var st=document.createElement('style');
-    st.id='north-smooth-nav-style';
-    st.textContent='.bottom-nav a.nav-item{transition:transform .22s cubic-bezier(.22,.61,.36,1),background-color .22s ease,color .22s ease,opacity .22s ease;will-change:transform}.bottom-nav a.nav-item:active{transform:scale(.94)}.bottom-nav a.nav-item.active{transform:translateY(-2px)}html.north-nav-leaving body{opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease}body{transition:opacity .22s ease,transform .22s ease}@media (prefers-reduced-motion:reduce){.bottom-nav a.nav-item,body{transition:none!important}}';
-    document.head.appendChild(st);
-  }
-  function bindSmoothLinks(nav){
-    nav.querySelectorAll('a.nav-item').forEach(function(a){
-      if(a.getAttribute('data-nav')==='transfer') return;
-      if(a.__northSmooth) return;
-      a.__northSmooth=true;
-      a.addEventListener('click',function(e){
-        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
-        var href=a.getAttribute('href');
-        if(!href||href.charAt(0)==='#'||a.target==='_blank') return;
-        e.preventDefault();
-        document.documentElement.classList.add('north-nav-leaving');
-        setTimeout(function(){ location.href=href; },180);
-      });
-    });
-  }
-
   function run(){
     var nav=document.querySelector('.bottom-nav');
     if(!nav) return;
-    smoothNav();
     var path=location.pathname.split('/').pop()||'index.html';
     var nm=params.get('name')||'';
 
@@ -79,8 +55,6 @@
     nav.querySelectorAll('a.nav-item').forEach(function(a){
       a.classList.toggle('active',a.getAttribute('data-nav')===active);
     });
-
-    bindSmoothLinks(nav);
 
     var tr=nav.querySelector('[data-nav="transfer"]');
     if(tr){ tr.onclick=function(e){ e.preventDefault(); openBot('تحويل'); }; }
