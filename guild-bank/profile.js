@@ -207,3 +207,6 @@ c.strokeStyle="#C9D6E3";c.lineWidth=3;rr(c,W/2-70,480,140,140,30);c.stroke();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+/* VAGRANT_PROFILE_SEARCH */
+(function(){try{var D=window.NORTH_DATA||{};if(!D.vagrants)return;var qs=new URLSearchParams(location.search);var nm=qs.get('name')||'';if(!nm)return;if(document.body.textContent.indexOf('عضو غير مسجل')!==-1){for(var gk in D.vagrants){var ms=(D.vagrants[gk]||{}).members||[];for(var i=0;i<ms.length;i++){if(ms[i]&&ms[i].name===nm){location.href=location.pathname+'?name='+encodeURIComponent(nm)+'&g='+encodeURIComponent(gk);return;}}}}}catch(e){}})();
