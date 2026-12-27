@@ -1,1 +1,1 @@
-const x = undefined;
+const x = ;
