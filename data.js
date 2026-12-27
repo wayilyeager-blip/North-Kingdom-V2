@@ -187,33 +187,6 @@ window.NORTH_DATA = {
           "name": "هاغورومو",
           "role": "عضو",
           "balance": 20000
-        }
-      ]
-    },
-    "Kayo": {
-      "slug": "kayo",
-      "icon": "⚜️",
-      "treasury": 0,
-      "guild": "Kayo",
-      "name": "Kayo",
-      "locked": false,
-      "femaleOnly": false,
-      "members": []
-    },
-    "Tsuki Yami": {
-      "slug": "tsukiyami",
-      "icon": "🌑",
-      "treasury": 0,
-      "femaleOnly": true,
-      "locked": true,
-      "lordPhone": "",
-      "guild": "Tsuki Yami",
-      "name": "Tsuki Yami",
-      "members": [
-        {
-          "id": "m_f480b4170a",
-          "name": "🧭 جينتوكي اكاي كب كيك سيرا غامبول داروين ⁩ لوفي نير ⁩ باتشيرا ارثر دين ⁩ استا اسونا اكاشي ريك انيا اولمايت ⁩ ايبانيز برادلي جوني ديابلو دين ديو روبين روكيا زاك زوزو ⁩ سانجي سبرانو .⁩ شارلوك غابان غريمر .⁩ فارس ⁩ رون غاتس كاسيدي كيرا كينو ⁩ ليفاي مارني ⁩ مايكي ⁩ ميكاسا نيل هاك هيتوكا ⁩ هارفي ⁩ يامي يونا يوها حليب يويتشي ليوليا لومير",
-          "role": "عضو"
         },
         {
           "id": "m_c0fadf6511",
@@ -476,6 +449,27 @@ window.NORTH_DATA = {
           "role": "عضو"
         }
       ]
+    },
+    "Kayo": {
+      "slug": "kayo",
+      "icon": "⚜️",
+      "treasury": 0,
+      "guild": "Kayo",
+      "name": "Kayo",
+      "locked": false,
+      "femaleOnly": false,
+      "members": []
+    },
+    "Tsuki Yami": {
+      "slug": "tsukiyami",
+      "icon": "🌑",
+      "treasury": 0,
+      "femaleOnly": true,
+      "locked": true,
+      "lordPhone": "",
+      "guild": "Tsuki Yami",
+      "name": "Tsuki Yami",
+      "members": []
     },
     "Black Moon": {
       "slug": "blackmoon",
