@@ -58,7 +58,7 @@ window.NORTH_DATA = {
       "slug": "espa",
       "icon": "⚔️",
       "desc": "المجلس العام للمسابقات والفعاليات",
-      "treasury": 99966000,
+      "treasury": 99916000,
       "members": []
     },
     "مجلس الريوكاي": {
@@ -507,7 +507,26 @@ window.NORTH_DATA = {
       "guild": "Death note",
       "name": "Death note",
       "members": []
+    },
+    "مشرد": {
+      "treasury": 0,
+      "slug": "musharrad",
+      "guild": "مشرد",
+      "name": "مشرد",
+      "icon": "🏳️",
+      "locked": false,
+      "femaleOnly": false,
+      "members": []
     }
   },
-  "pending_prizes": []
+  "pending_prizes": [
+    {
+      "member_name": "هاغورومو",
+      "member_guild": "Valyria",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 50000,
+      "reason": "فعالية: المقدم",
+      "ts": "2026-12-27T01:43:46.729Z"
+    }
+  ]
 };
