@@ -616,7 +616,18 @@ window.NORTH_DATA = {
       "icon": "🏳️",
       "locked": false,
       "femaleOnly": false,
-      "members": []
+      "members": [
+        {
+          "name": "جين",
+          "guild_key": "مشرد",
+          "guild": "مشرد"
+        },
+        {
+          "name": "كاغويا",
+          "guild_key": "مشرد",
+          "guild": "مشرد"
+        }
+      ]
     }
   },
   "pending_prizes": []
