@@ -282,3 +282,35 @@
   setTimeout(hide, 40);
   setTimeout(hide, 250);
 })();
+
+
+/* AR_SORT_DOM_V1 */
+(function(){
+  if (location.pathname.indexOf('guild.html') === -1) return;
+  function key(s){
+    return String(s||'')
+      .replace(/[\u064B-\u065F\u0670]/g,'')
+      .replace(/[أإآ]/g,'ا')
+      .replace(/ى/g,'ي')
+      .replace(/ة/g,'ه')
+      .trim().toLowerCase();
+  }
+  function sortGrid(){
+    var grids = document.querySelectorAll('.members-grid, .members-list, #membersGrid, #membersList, .grid');
+    grids.forEach(function(grid){
+      if (!grid.children || grid.children.length < 2) return;
+      var arr = Array.prototype.slice.call(grid.children);
+      if (!arr.every(function(c){ return c.textContent && c.textContent.length > 5; })) return;
+      arr.sort(function(a,b){
+        var ta = (a.querySelector('.member-name, .name, h3, .card-title') || a).textContent || '';
+        var tb = (b.querySelector('.member-name, .name, h3, .card-title') || b).textContent || '';
+        var ka = key(ta), kb = key(tb);
+        return ka < kb ? -1 : ka > kb ? 1 : 0;
+      });
+      arr.forEach(function(el){ grid.appendChild(el); });
+    });
+  }
+  setTimeout(sortGrid, 150);
+  setTimeout(sortGrid, 600);
+  setTimeout(sortGrid, 1500);
+})();
