@@ -58,7 +58,7 @@ window.NORTH_DATA = {
       "slug": "espa",
       "icon": "⚔️",
       "desc": "المجلس العام للمسابقات والفعاليات",
-      "treasury": 99983000,
+      "treasury": 99966000,
       "members": []
     },
     "مجلس الريوكاي": {
@@ -251,5 +251,22 @@ window.NORTH_DATA = {
       ]
     }
   },
-  "pending_prizes": []
+  "pending_prizes": [
+    {
+      "member_name": "كلاين",
+      "member_guild": "مشرد",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 7000,
+      "reason": "سؤال: المركز الأول",
+      "ts": "2026-12-27T00:01:04.345Z"
+    },
+    {
+      "member_name": "هاغورومو",
+      "member_guild": "Valyria",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 10000,
+      "reason": "سؤال: المقدم",
+      "ts": "2026-12-27T00:01:04.347Z"
+    }
+  ]
 };
