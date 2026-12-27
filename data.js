@@ -141,11 +141,6 @@ window.NORTH_DATA = {
           "role": "مشرد"
         },
         {
-          "id": "m_2157a9c956",
-          "name": "سوغيموتو",
-          "role": "مشرد"
-        },
-        {
           "id": "m_862e452542",
           "name": "كاغويا",
           "role": "مشرد"
@@ -188,7 +183,13 @@ window.NORTH_DATA = {
       "name": "Uranus",
       "locked": false,
       "femaleOnly": false,
-      "members": []
+      "members": [
+        {
+          "id": "m_2157a9c956",
+          "name": "سوغيموتو",
+          "role": "عضو"
+        }
+      ]
     },
     "Koji": {
       "slug": "koji",
@@ -556,7 +557,7 @@ window.NORTH_DATA = {
     },
     {
       "member_name": "سوغيموتو",
-      "member_guild": "بدون نقابة",
+      "member_guild": "Uranus",
       "source_guild": "مجلس الإسبادا",
       "amount": 25000,
       "reason": "فعالية: مشارك",
