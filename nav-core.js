@@ -49,7 +49,7 @@
     if(inBank) buildBankNav(nav,nm); else buildRootNav(nav);
 
     var mapRoot={'index.html':'home','legions.html':'legions','councils.html':'councils','division.html':'legions'};
-    var mapBank={'guilds.html':'guilds','guild.html':'guilds','forms.html':'forms','profile.html':'profile','avatars.html':'profile'};
+    var mapBank={'guilds.html':'guilds','guild.html':'guilds','forms.html':'forms','profile.html':'profile','guilds.html':'profile'};
     var active=(inBank?mapBank[path]:mapRoot[path])||'home';
 
     nav.querySelectorAll('a.nav-item').forEach(function(a){
