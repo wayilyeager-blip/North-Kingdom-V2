@@ -2,6 +2,7 @@
   var D=window.NORTH_DATA||{},cur=D.currency||'بيلي ¥';
   var params=new URLSearchParams(location.search),key=params.get('g')||'',gs=D.guilds||{},g=gs[key];
   if(!g){for(var kk in gs){var sl=(gs[kk].slug||'').toLowerCase();if(sl===String(key).toLowerCase()){g=gs[kk];key=kk;break;}}}
+  if(!g&&String(key).toLowerCase()==='soul'){g={name:'نقابة سول',slug:'soul',members:[]};gs[key]=g;}
   if(!g)return;
   var slug=g.slug||String(key).toLowerCase(),bot=D.botNumber||'';
   var members=g.members||[],lord='-';
@@ -80,6 +81,7 @@
         rr(c,W/2-tw/2,386,tw,56,28);c.fillStyle='rgba(0,212,255,.14)';c.fill();c.strokeStyle='rgba(123,224,255,.65)';c.lineWidth=2;c.stroke();
         c.fillStyle='#7BE0FF';c.fillText(t,W/2,415);
         c.fillStyle='#8A9BB0';c.font='500 26px "IBM Plex Sans Arabic",sans-serif';c.fillText('خزينة النقابة',W/2,500);
+        c.fillStyle='#C9D6E3';c.font='500 22px "IBM Plex Sans Arabic",sans-serif';c.fillText('نقابة سول',W/2,455);
         c.fillStyle='#7BE0FF';c.font='700 64px "IBM Plex Sans Arabic",sans-serif';c.fillText(Number(g.treasury||0).toLocaleString('en-US')+' '+cur,W/2,570);
         c.strokeStyle='rgba(201,214,227,.22)';c.beginPath();c.moveTo(200,630);c.lineTo(W-200,630);c.stroke();
         c.fillStyle='#EDEDED';c.font='700 44px "IBM Plex Sans Arabic",sans-serif';c.fillText('اللورد: '+lord,W/2,700);
