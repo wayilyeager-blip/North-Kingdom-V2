@@ -453,13 +453,13 @@ window.NORTH_DATA = {
           "id": "m_9e04c365ae",
           "name": "جين",
           "role": "مشرد",
-          "balance": 175000
+          "balance": 200000
         },
         {
           "id": "m_862e452542",
           "name": "كاغويا",
           "role": "مشرد",
-          "balance": 175000
+          "balance": 200000
         },
         {
           "id": "m_f6d45ae456",
@@ -494,7 +494,7 @@ window.NORTH_DATA = {
           "id": "m_38ee44e82a",
           "name": "سول",
           "role": "عضو",
-          "balance": 25000
+          "balance": 50000
         },
         {
           "id": "m_4df1c73268",
@@ -517,7 +517,7 @@ window.NORTH_DATA = {
           "id": "m_2157a9c956",
           "name": "سوغيموتو",
           "role": "عضو",
-          "balance": 175000
+          "balance": 200000
         }
       ]
     },
@@ -534,7 +534,7 @@ window.NORTH_DATA = {
           "id": "m_c0f702514e",
           "name": "موساشي",
           "role": "عضو",
-          "balance": 175000
+          "balance": 200000
         }
       ]
     },
@@ -574,7 +574,7 @@ window.NORTH_DATA = {
           "id": "m_d5c11f8042",
           "name": "اكاشي",
           "role": "عضو",
-          "balance": 175000
+          "balance": 200000
         },
         {
           "id": "m_d5a0bc825e",
@@ -720,7 +720,7 @@ window.NORTH_DATA = {
           "id": "m_9b6d42c2f6",
           "name": "كايدو",
           "role": "عضو",
-          "balance": 175000
+          "balance": 200000
         },
         {
           "id": "m_546691db0e",
@@ -881,60 +881,20 @@ window.NORTH_DATA = {
   },
   "pending_prizes": [
     {
-      "member_name": "جين",
+      "member_name": "ماوماو",
       "member_guild": "بدون نقابة",
       "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.457Z"
+      "amount": 40000,
+      "reason": "فعالية: الفائز",
+      "ts": "2026-12-29T18:55:34.094Z"
     },
     {
-      "member_name": "سوغيموتو",
-      "member_guild": "Uranus",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.465Z"
-    },
-    {
-      "member_name": "كايدو",
+      "member_name": "ايرين",
       "member_guild": "Valyria",
       "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.468Z"
-    },
-    {
-      "member_name": "اكاشي",
-      "member_guild": "Valyria",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.471Z"
-    },
-    {
-      "member_name": "موساشي",
-      "member_guild": "Koji",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.474Z"
-    },
-    {
-      "member_name": "كاغويا",
-      "member_guild": "بدون نقابة",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.477Z"
-    },
-    {
-      "member_name": "سول",
-      "member_guild": "Hellsing",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:46:53.479Z"
+      "amount": 50000,
+      "reason": "فعالية: المقدم",
+      "ts": "2026-12-29T18:55:34.094Z"
     }
   ]
 };
