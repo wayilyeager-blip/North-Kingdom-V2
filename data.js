@@ -19,6 +19,15 @@ window.NORTH_DATA = {
         "amount": 25000,
         "type": "in",
         "date": "2026-12-29",
+        "id": "NRTH-2026-856MV",
+        "status": "مكتملة"
+      },
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
         "id": "NRTH-2026-R22BW",
         "status": "مكتملة"
       },
@@ -33,6 +42,15 @@ window.NORTH_DATA = {
       }
     ],
     "سوغيموتو": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
+        "id": "NRTH-2026-SWPED",
+        "status": "مكتملة"
+      },
       {
         "title": "جائزة توزيع",
         "subtitle": "خزينة مجلس الإسبادا",
@@ -59,6 +77,15 @@ window.NORTH_DATA = {
         "amount": 25000,
         "type": "in",
         "date": "2026-12-29",
+        "id": "NRTH-2026-L3LC2",
+        "status": "مكتملة"
+      },
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
         "id": "NRTH-2026-HUVTU",
         "status": "مكتملة"
       },
@@ -73,6 +100,15 @@ window.NORTH_DATA = {
       }
     ],
     "اكاشي": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
+        "id": "NRTH-2026-4NF8F",
+        "status": "مكتملة"
+      },
       {
         "title": "جائزة توزيع",
         "subtitle": "خزينة مجلس الإسبادا",
@@ -99,6 +135,15 @@ window.NORTH_DATA = {
         "amount": 25000,
         "type": "in",
         "date": "2026-12-29",
+        "id": "NRTH-2026-LDJGV",
+        "status": "مكتملة"
+      },
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
         "id": "NRTH-2026-3X8TG",
         "status": "مكتملة"
       },
@@ -119,6 +164,15 @@ window.NORTH_DATA = {
         "amount": 25000,
         "type": "in",
         "date": "2026-12-29",
+        "id": "NRTH-2026-RJY84",
+        "status": "مكتملة"
+      },
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
         "id": "NRTH-2026-HRQ0K",
         "status": "مكتملة"
       },
@@ -129,6 +183,17 @@ window.NORTH_DATA = {
         "type": "in",
         "date": "2026-12-27",
         "id": "NRTH-2026-VWDTC",
+        "status": "مكتملة"
+      }
+    ],
+    "سول": [
+      {
+        "title": "جائزة توزيع",
+        "subtitle": "خزينة مجلس الإسبادا",
+        "amount": 25000,
+        "type": "in",
+        "date": "2026-12-29",
+        "id": "NRTH-2026-Z3GGM",
         "status": "مكتملة"
       }
     ]
@@ -179,7 +244,7 @@ window.NORTH_DATA = {
       "slug": "espa",
       "icon": "⚔️",
       "desc": "المجلس العام للمسابقات والفعاليات",
-      "treasury": 99216000,
+      "treasury": 99041000,
       "members": []
     },
     "مجلس الريوكاي": {
@@ -296,7 +361,13 @@ window.NORTH_DATA = {
       "name": "Hellsing",
       "locked": false,
       "femaleOnly": false,
-      "members": []
+      "members": [
+        {
+          "id": "m_38ee44e82a",
+          "name": "سول",
+          "role": "عضو"
+        }
+      ]
     },
     "Uranus": {
       "slug": "uranus",
@@ -673,5 +744,62 @@ window.NORTH_DATA = {
       "members": []
     }
   },
-  "pending_prizes": []
+  "pending_prizes": [
+    {
+      "member_name": "جين",
+      "member_guild": "بدون نقابة",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.305Z"
+    },
+    {
+      "member_name": "سوغيموتو",
+      "member_guild": "Uranus",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.313Z"
+    },
+    {
+      "member_name": "كايدو",
+      "member_guild": "Valyria",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.316Z"
+    },
+    {
+      "member_name": "اكاشي",
+      "member_guild": "Valyria",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.318Z"
+    },
+    {
+      "member_name": "موساشي",
+      "member_guild": "Koji",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.319Z"
+    },
+    {
+      "member_name": "كاغويا",
+      "member_guild": "بدون نقابة",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.321Z"
+    },
+    {
+      "member_name": "سول",
+      "member_guild": "Hellsing",
+      "source_guild": "مجلس الإسبادا",
+      "amount": 25000,
+      "reason": "فعالية: مشارك",
+      "ts": "2026-12-29T18:35:21.323Z"
+    }
+  ]
 };
