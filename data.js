@@ -557,13 +557,13 @@ window.NORTH_DATA = {
           "id": "m_38ee44e82a",
           "name": "سول",
           "role": "عضو",
-          "balance": 50000
+          "balance": 0
         },
         {
           "id": "m_4df1c73268",
           "name": "مشعل",
           "role": "عضو",
-          "balance": 25000
+          "balance": 0
         }
       ]
     },
@@ -580,7 +580,7 @@ window.NORTH_DATA = {
           "id": "m_2157a9c956",
           "name": "سوغيموتو",
           "role": "عضو",
-          "balance": 200000
+          "balance": 0
         }
       ]
     },
@@ -597,14 +597,14 @@ window.NORTH_DATA = {
           "id": "m_c0f702514e",
           "name": "موساشي",
           "role": "عضو",
-          "balance": 200000
+          "balance": 0
         }
       ]
     },
     "Valyria": {
       "slug": "valyria",
       "icon": "🧭",
-      "treasury": 100000000,
+      "treasury": 0,
       "lord": "ميساكي",
       "leader": "ميساكي",
       "owner": "ميساكي",
@@ -616,275 +616,326 @@ window.NORTH_DATA = {
         {
           "id": "m_1106bfe41f",
           "name": "",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_666d5c4b2a",
           "name": "ارثر دين",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_4b8b0edf55",
           "name": "استا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_78f08d0e28",
           "name": "اسونا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_d5c11f8042",
           "name": "اكاشي",
           "role": "عضو",
-          "balance": 200000
+          "balance": 0
         },
         {
           "id": "m_d5a0bc825e",
           "name": "اكاي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_66cf8a06b4",
           "name": "انيا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_f66ab548dd",
           "name": "اولمايت",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_ce530ecbe4",
           "name": "ايبانيز",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_598b84a76c",
           "name": "باتشيرا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_83e82b5ff6",
           "name": "برادلي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_73af9057ac",
           "name": "جوني",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_c0fadf6511",
           "name": "جينتوكي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_f19e3c729c",
           "name": "حليب",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_9ac2a80faa",
           "name": "داروين",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_a6ce782b1b",
           "name": "ديابلو",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_fa7e447bb7",
           "name": "دين",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_6233b895bf",
           "name": "ديو",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_7ef10dbd40",
           "name": "روبين",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_249eb07783",
           "name": "روكيا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_b81feac286",
           "name": "رون",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_ac08cab1b7",
           "name": "ريك",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_1671b11c1e",
           "name": "زاك",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_53e4a3c698",
           "name": "زوزو",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_04d4a134bd",
           "name": "سانجي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_7dfaadbb84",
           "name": "سبرانو",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_41df7da48e",
           "name": "سيرا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_61c0e3a5d1",
           "name": "شارلوك",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_6bac675169",
           "name": "غابان",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_fc089889dd",
           "name": "غاتس",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_98300d78df",
           "name": "غامبول",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_e87d45b9f4",
           "name": "غريمر",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_ce35ea9bfe",
           "name": "كاسيدي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_9b6d42c2f6",
           "name": "كايدو",
           "role": "عضو",
-          "balance": 200000
+          "balance": 0
         },
         {
           "id": "m_546691db0e",
           "name": "كب كيك",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_e10fb79a97",
           "name": "كيرا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_029b02fdf7",
           "name": "كينو",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_1f199ea2b3",
           "name": "لوفي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_fa2970ca97",
           "name": "لومير",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_93ad79198f",
           "name": "ليفاي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_75055e8460",
           "name": "ليوليا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_ea1f9f5178",
           "name": "مارني",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_2d1eeb169e",
           "name": "مايكي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_f896ea6c52",
           "name": "ميساكي",
-          "role": "لورد"
+          "role": "لورد",
+          "balance": 0
         },
         {
           "id": "m_67eb3c282d",
           "name": "ميكاسا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_152e62a1b6",
           "name": "نير",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_c98779b472",
           "name": "نيل",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_580c5920c9",
           "name": "هارفي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_240a699414",
           "name": "هاغورومو",
           "role": "عضو",
-          "balance": 20000
+          "balance": 0
         },
         {
           "id": "m_6b4cbb4845",
           "name": "هاك",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_179d2d1b4a",
           "name": "هيتوكا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_fa17535679",
           "name": "يونا",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_61ffeba55c",
           "name": "يوها",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         },
         {
           "id": "m_dcb7c2e444",
           "name": "يويتشي",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 0
         }
       ]
     },
