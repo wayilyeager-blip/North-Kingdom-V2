@@ -212,6 +212,34 @@ window.NORTH_DATA = {
   },
   "claims": [
     {
+      "id": "ESPA-1798569478181-HLAD",
+      "guild": "espa",
+      "guildKey": "espa",
+      "member": "هاغورومو",
+      "tag": "هاغورومو╎🧭",
+      "amount": 50000,
+      "reason": "من مجلس الإسبادا | فعالية: مقدم",
+      "source": "espa",
+      "status": "pending",
+      "pending": true,
+      "date": "2026-12-29T18:37:58.000Z",
+      "createdAt": 1798569478181
+    },
+    {
+      "id": "ESPA-1798569478180-LHOG",
+      "guild": "espa",
+      "guildKey": "espa",
+      "member": "ماوماو",
+      "tag": "ماوماو╎🌐",
+      "amount": 40000,
+      "reason": "من مجلس الإسبادا | فعالية: فائز",
+      "source": "espa",
+      "status": "pending",
+      "pending": true,
+      "date": "2026-12-29T18:37:58.000Z",
+      "createdAt": 1798569478180
+    },
+    {
       "id": "ESPA-1797772716055-VWXX",
       "guild": "espa",
       "guildKey": "espa",
