@@ -7,9 +7,6 @@
   var params = new URLSearchParams(location.search);
   var key = params.get('g') || '';
   var guilds = D.guilds || {};
-  if (!guilds['نقابة سول'] && !guilds['سول']) {
-    guilds['نقابة سول'] = { slug: 'sol', icon: '☀️', treasury: 0, members: [] };
-  }
   var g = guilds[key];
 
   if (!g) {
@@ -206,7 +203,7 @@
         } catch (e) {}
       }
 
-      var icon = /توزيع/.test(o.type) ? '🎁' : (/سحب|صرف/.test(o.type) ? '💸' : (/مرفوض/.test(o.type) ? '⛔' : (/سول/.test(o.type) ? '🏛️' : '📄')));
+      var icon = /توزيع/.test(o.type) ? '🎁' : (/سحب|صرف/.test(o.type) ? '💸' : (/مرفوض/.test(o.type) ? '⛔' : '📄'));
 
       row.innerHTML =
         '<div class="ledger-left">' +

@@ -101,9 +101,6 @@
   var totalEl = document.getElementById('guilds-total');
   var grid = document.getElementById('guilds-grid');
   var guilds = D.guilds || {};
-  if (!guilds['نقابة سول']) {
-    guilds['نقابة سول'] = { icon: '🌙', treasury: 0, members: [] };
-  }
   var keys = Object.keys(guilds);
   var totalGuilds = 0;
   keys.forEach(function(k){ totalGuilds += Number((guilds[k] && guilds[k].treasury) || 0); });
