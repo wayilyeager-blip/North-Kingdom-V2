@@ -212,34 +212,6 @@ window.NORTH_DATA = {
   },
   "claims": [
     {
-      "id": "ESPA-1798569478181-HLAD",
-      "guild": "espa",
-      "guildKey": "espa",
-      "member": "هاغورومو",
-      "tag": "هاغورومو╎🧭",
-      "amount": 50000,
-      "reason": "من مجلس الإسبادا | فعالية: مقدم",
-      "source": "espa",
-      "status": "pending",
-      "pending": true,
-      "date": "2026-12-29T18:37:58.000Z",
-      "createdAt": 1798569478181
-    },
-    {
-      "id": "ESPA-1798569478180-LHOG",
-      "guild": "espa",
-      "guildKey": "espa",
-      "member": "ماوماو",
-      "tag": "ماوماو╎🌐",
-      "amount": 40000,
-      "reason": "من مجلس الإسبادا | فعالية: فائز",
-      "source": "espa",
-      "status": "pending",
-      "pending": true,
-      "date": "2026-12-29T18:37:58.000Z",
-      "createdAt": 1798569478180
-    },
-    {
       "id": "ESPA-1797772716055-VWXX",
       "guild": "espa",
       "guildKey": "espa",
@@ -353,13 +325,13 @@ window.NORTH_DATA = {
           "id": "m_9e04c365ae",
           "name": "جين",
           "role": "مشرد",
-          "balance": 125000
+          "balance": 150000
         },
         {
           "id": "m_862e452542",
           "name": "كاغويا",
           "role": "مشرد",
-          "balance": 125000
+          "balance": 150000
         },
         {
           "id": "m_f6d45ae456",
@@ -393,7 +365,8 @@ window.NORTH_DATA = {
         {
           "id": "m_38ee44e82a",
           "name": "سول",
-          "role": "عضو"
+          "role": "عضو",
+          "balance": 25000
         }
       ]
     },
@@ -410,7 +383,7 @@ window.NORTH_DATA = {
           "id": "m_2157a9c956",
           "name": "سوغيموتو",
           "role": "عضو",
-          "balance": 125000
+          "balance": 150000
         }
       ]
     },
@@ -427,7 +400,7 @@ window.NORTH_DATA = {
           "id": "m_c0f702514e",
           "name": "موساشي",
           "role": "عضو",
-          "balance": 125000
+          "balance": 150000
         }
       ]
     },
@@ -467,7 +440,7 @@ window.NORTH_DATA = {
           "id": "m_d5c11f8042",
           "name": "اكاشي",
           "role": "عضو",
-          "balance": 125000
+          "balance": 150000
         },
         {
           "id": "m_d5a0bc825e",
@@ -613,7 +586,7 @@ window.NORTH_DATA = {
           "id": "m_9b6d42c2f6",
           "name": "كايدو",
           "role": "عضو",
-          "balance": 125000
+          "balance": 150000
         },
         {
           "id": "m_546691db0e",
@@ -772,62 +745,5 @@ window.NORTH_DATA = {
       "members": []
     }
   },
-  "pending_prizes": [
-    {
-      "member_name": "جين",
-      "member_guild": "بدون نقابة",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.305Z"
-    },
-    {
-      "member_name": "سوغيموتو",
-      "member_guild": "Uranus",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.313Z"
-    },
-    {
-      "member_name": "كايدو",
-      "member_guild": "Valyria",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.316Z"
-    },
-    {
-      "member_name": "اكاشي",
-      "member_guild": "Valyria",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.318Z"
-    },
-    {
-      "member_name": "موساشي",
-      "member_guild": "Koji",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.319Z"
-    },
-    {
-      "member_name": "كاغويا",
-      "member_guild": "بدون نقابة",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.321Z"
-    },
-    {
-      "member_name": "سول",
-      "member_guild": "Hellsing",
-      "source_guild": "مجلس الإسبادا",
-      "amount": 25000,
-      "reason": "فعالية: مشارك",
-      "ts": "2026-12-29T18:35:21.323Z"
-    }
-  ]
+  "pending_prizes": []
 };
